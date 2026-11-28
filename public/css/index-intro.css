@@ -76,6 +76,10 @@ main.content {
 }
 
 .game .front h1 {
+   display: grid;
+   grid-template-columns: auto auto;
+   justify-items: center;
+   gap: var(--space-2xs);
    position: relative;
    z-index: 1;
    margin: 0;
@@ -83,6 +87,42 @@ main.content {
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
    margin-block-start: var(--space-s-m);
+}
+
+.game .front h1 span:first-of-type {
+   position: relative;
+   opacity: 0;
+   animation: word-from-left 1.8s var(--card-ease) 250ms forwards;
+}
+
+.game .front h1 span:nth-of-type(2) {
+   position: relative;
+   opacity: 0;
+   animation: word-from-right 1.8s var(--card-ease) 250ms forwards;
+}
+
+@keyframes word-from-left {
+   0% {
+      opacity: 0;
+      transform: translateX(-100vw);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateX(0);
+   }
+}
+
+@keyframes word-from-right {
+   0% {
+      opacity: 0;
+      transform: translateX(100vw);
+   }
+
+   100% {
+      opacity: 1;
+      transform: translateX(0);
+   }
 }
 
 .stats {
@@ -226,11 +266,18 @@ footer {
    .front,
    .game .front>img,
    .game .front h1,
+   .game .front h1 span,
    .stats,
    .back,
    .background,
    .background img {
       transition: none;
+   }
+
+   .game .front h1 span {
+      opacity: 1;
+      animation: none;
+      transform: none;
    }
 
    .game-stat {
