@@ -12,8 +12,6 @@
   grid-template-columns: minmax(0, 1fr);
   justify-content: center;
   align-items: center;
-  block-size: 100vh;
-  block-size: 100svh;
   grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
@@ -97,7 +95,7 @@ body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) footer {
   min-width: 0;
   white-space: nowrap;
   overflow: visible;
-  letter-spacing: -0.02em;
+  letter-spacing: var(--letter-spacing-small);
   margin-inline-end: 0;
 }
 

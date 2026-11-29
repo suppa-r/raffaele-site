@@ -6,7 +6,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
-  font-size: var(--fs-0);
 }
 
 /* --------------------------------------- */
@@ -21,10 +20,8 @@ header {
   z-index: 2002;
   position: relative;
   isolation: isolate;
-  font-size: clamp(0.75rem, 4vw, var(--fs-0));
   line-height: 1;
   background: transparent;
-  letter-spacing: clamp(0px, 1vw - 2px, var(--letter-spacing-small));
   padding-block-start: var(--space-2xs-xs);
 }
 
@@ -53,7 +50,7 @@ main {
 }
 
 .text-with-animation {
-  font-size: clamp(0.75rem, 5vw, var(--fs-2));
+  font-size: var(--fs-2);
   line-height: 1.2;
   text-align: center;
   width: 100%;
@@ -93,7 +90,7 @@ main {
   font-size: var(--fs-3);
   text-align: center;
   width: 100%;
-  letter-spacing: 4px;
+  letter-spacing: var(--letter-spacing-small);
   user-select: none;
 }
 
