@@ -68,10 +68,6 @@
     flex: 0 0 auto;
 }
 
-/* ============================================
-   HIDE ACTIVE BUTTON  /* Active/pressed state
-   ============================================ */
-
 /* Hide the currently active theme button */
 .theme-switcher button[aria-pressed="true"] {
     display: none;

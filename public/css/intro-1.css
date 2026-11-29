@@ -68,11 +68,6 @@ body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) footer {
   transition: opacity var(--intro-nav-fade-in-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-nav-fade-in-delay);
 }
 
-body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before {
-  opacity: 1;
-  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .header-inner {
   display: flex;
   align-items: center;
@@ -452,9 +447,6 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   display: block;
   height: auto;
   border-radius: 50%;
-}
-
-.row-img-ryerson img {
   max-inline-size: 200px;
 }
 
@@ -503,7 +495,6 @@ footer {
 
 .back-to-top:hover {
   box-shadow:
-    0 -14px 14px var(--text-span),
     0 -14px 14px var(--text-span);
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -511,11 +502,11 @@ footer {
     background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  /* box-shadow: 0.0001px 0.0001px 15px var(--text-color, rgba(0 0 0 0.5%)); */
   z-index: 100;
 }
 
-.back-to-top:hover p {
+.back-to-top:hover p,
+.back-to-top:hover svg {
   will-change: transform;
   animation: fade 1s ease-out both;
   z-index: 100;
@@ -526,12 +517,6 @@ footer {
   width: 40%;
   height: auto;
   margin-inline: auto;
-}
-
-.back-to-top:hover svg {
-  will-change: transform;
-  animation: fade 1s ease-out both;
-  z-index: 100;
 }
 
 @keyframes fade {
@@ -593,6 +578,10 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     align-self: stretch;
   }
 
+  .intro-1-page-title {
+    line-height: 1.5;
+  }
+
   main>section[id] {
     place-content: center;
     align-items: center;
@@ -600,11 +589,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   main>section[id]> :is(.section-container-early, .section-container-ryerson) {
     align-self: stretch;
-  }
-
-  .intro-1-page-title {
-    font-size: var(--fs-2);
-    line-height: 1.5;
   }
 
   .intro-1-page-title-trigger .title-emphasis {
