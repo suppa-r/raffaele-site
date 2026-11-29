@@ -32,7 +32,7 @@ header {
   padding: var(--space-2xs-xs) var(--space-s-m);
 }
 
-body[data-page="intro"] header {
+body[data-page="intro-1"] header {
   opacity: 0;
   transform: translateY(-18vh);
 }
@@ -42,26 +42,27 @@ header::before {
   position: absolute;
   inset: 0;
   z-index: -1;
+  opacity: 0;
   border-radius: var(--space-xl-2xl);
   background: var(--gradient-header);
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
   pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before {
+body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="true"])::before {
   opacity: 1;
-  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) main,
-body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) footer {
+body[data-page="intro-1"]:has(.intro-1-page-title-trigger[aria-expanded="true"]) main,
+body[data-page="intro-1"]:has(.intro-1-page-title-trigger[aria-expanded="true"]) footer {
   opacity: 0;
   transition: opacity var(--intro-nav-fade-out-duration) cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) main,
-body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) footer {
+body[data-page="intro-1"]:has(.intro-1-page-title-trigger[aria-expanded="false"]) main,
+body[data-page="intro-1"]:has(.intro-1-page-title-trigger[aria-expanded="false"]) footer {
   opacity: 1;
   transition: opacity var(--intro-nav-fade-in-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-nav-fade-in-delay);
 }
@@ -227,6 +228,7 @@ html.intro-1-nav-title-visible body:has(.intro-1-page-title-trigger[aria-expande
 main,
 main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   display: grid;
+  grid-auto-flow: row;
   align-self: stretch;
   min-height: 0;
 }
@@ -325,12 +327,10 @@ html:not(.intro-1-section-active) main>section[id],
   pointer-events: none;
 }
 
-@media (width < 48rem) {
-  html.intro-1-nav-closing main>section[id] {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+html.intro-1-nav-closing main>section[id] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .section-container,
@@ -574,6 +574,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 @media (width >=48rem) {
   main {
     align-self: stretch;
+    grid-auto-flow: column;
   }
 
   .intro-1-page-title {

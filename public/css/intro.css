@@ -44,18 +44,6 @@ body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before 
     transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) main,
-body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) footer {
-    opacity: 0;
-    transition: opacity var(--intro-nav-fade-out-duration) cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) main,
-body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) footer {
-    opacity: 1;
-    transition: opacity var(--intro-nav-fade-in-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-nav-fade-in-delay);
-}
-
 .header-inner {
     display: flex;
     align-items: center;
