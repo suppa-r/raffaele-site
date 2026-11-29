@@ -426,6 +426,10 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   font-size: var(--fs-01);
 }
 
+.prose .smallest {
+  font-size: var(--fs-02);
+}
+
 
 .row-img-ryerson-title {
   text-align: center;
@@ -464,24 +468,33 @@ footer {
 ======================================================== */
 
 .back-to-top {
-  display: grid;
-  grid-auto-flow: row;
-  place-content: center;
+  display: block;
   inline-size: var(--back-to-top-width);
   block-size: var(--back-to-top-height);
   min-inline-size: var(--back-to-top-width);
   min-block-size: var(--back-to-top-height);
-  padding: 0;
-  background-color: var(--base-color);
   color: var(--text-color);
   border-radius: 50%;
-  box-shadow: none;
   z-index: 10;
   visibility: hidden;
   opacity: 0;
   transform: scale(0);
   pointer-events: none;
   text-decoration: none;
+}
+
+.back-to-top-inner {
+  display: grid;
+  grid-auto-flow: row;
+  place-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--base-color);
+  border-radius: 50%;
+  box-shadow: none;
+  transition:
+    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .back-to-top p {
@@ -493,25 +506,16 @@ footer {
 }
 
 .back-to-top:hover {
+  z-index: 100;
+}
+
+.back-to-top:hover .back-to-top-inner {
   background-color: color-mix(in srgb, var(--text-color) 10%, transparent);
-  color: var(--base-color);
   box-shadow:
     0 0 0 0.0001px var(--text-color),
     0 0 0.5rem var(--text-span),
     0 0 1.5rem var(--text-span);
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 100;
-}
-
-.back-to-top:hover p,
-.back-to-top:hover svg {
-  will-change: transform;
-  animation: fade 1s ease-out both;
-  z-index: 100;
+  animation: back-to-top-spin-and-scale 1s infinite;
 }
 
 .back-to-top svg {
@@ -519,24 +523,6 @@ footer {
   width: 40%;
   height: auto;
   margin-inline: auto;
-}
-
-@keyframes fade {
-  0% {
-    transform: scale(0);
-    color: var(--text-color);
-
-  }
-
-  50% {
-    transform: scale(0.5);
-    color: var(--text-color);
-  }
-
-  100% {
-    transform: scale(1);
-    color: var(--text-color);
-  }
 }
 
 .intro-1-nav-open .back-to-top {
@@ -551,6 +537,28 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   opacity: 1 !important;
   transform: scale(1) !important;
   pointer-events: auto !important;
+}
+
+@keyframes back-to-top-spin-and-scale {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: scale(1) rotate(45deg);
+  }
+
+  50% {
+    transform: scale(1) rotate(-45deg);
+  }
+
+  75% {
+    transform: scale(1) rotate(45deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
 }
 
 /* ========================================================
@@ -571,8 +579,12 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     animation: none;
   }
 
-  .back-to-top:hover {
-    transform: none;
+  .back-to-top-inner {
+    transition: none;
+  }
+
+  .back-to-top:hover .back-to-top-inner {
+    animation: none;
   }
 }
 
@@ -622,7 +634,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     font-size: var(--fs-2);
   }
 
-  .back-to-top {
+  .back-to-top-inner {
     padding: var(--space-3xs);
   }
 
