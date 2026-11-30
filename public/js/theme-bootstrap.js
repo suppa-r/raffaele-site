@@ -27,4 +27,9 @@
   if (current !== actualTheme) {
     document.documentElement.setAttribute("data-theme", actualTheme);
   }
+
+  const manifest = document.querySelector("[data-theme-manifest]");
+  if (manifest) {
+    manifest.href = `favicons/site-${actualTheme}.webmanifest`;
+  }
 })();

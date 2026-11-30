@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raffaele Suppa</title>
   <meta name="apple-mobile-web-app-title" content="raffaele.site" />
-  <link rel="manifest" href="favicons/site.webmanifest" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="manifest" href="favicons/site.webmanifest" data-theme-manifest />
   <!-- Theme bootstrap script-->
   <script src="js/theme-bootstrap.js"></script>
   <!-- Preload critical stylesheets -->
@@ -28,11 +30,10 @@
   <link rel="stylesheet" href="css/intro.css" />
   <link rel="stylesheet" href="css/nav-intro.css" />
   <!-- Favicons -->
-  <link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg" />
-  <link rel="shortcut icon" href="favicons/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="favicons/light-1.png" sizes="192x192" media="(prefers-color-scheme: light)" data-theme-favicon />
+  <link rel="icon" type="image/png" href="favicons/dark-1.png" sizes="192x192" media="(prefers-color-scheme: dark)" data-theme-favicon />
+  <link rel="shortcut icon" type="image/png" href="favicons/light-1.png" data-theme-favicon />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon-light.png" data-theme-apple-touch-icon />
   <!-- Javascript files -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/split-type@0/umd/index.min.js" defer></script>

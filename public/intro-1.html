@@ -6,7 +6,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>Raffaele Suppa</title>
 	<meta name="apple-mobile-web-app-title" content="raffaele.site" />
-	<link rel="manifest" href="favicons/site.webmanifest" />
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+	<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+	<link rel="manifest" href="favicons/site.webmanifest" data-theme-manifest />
 	<script src="js/theme-bootstrap.js"></script>
 	<!-- Preload critical stylesheets -->
 	<link rel="preload" href="css/tokens.css" as="style" />
@@ -28,10 +30,12 @@
 	<!-- Navigation stylesheet -->
 	<link rel="stylesheet" href="css/nav-intro-1.css" />
 	<!-- Favicons -->
-	<link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96" />
-	<link rel="icon" type="image/svg+xml" href="favicons/favicon.svg" />
-	<link rel="shortcut icon" href="favicons/favicon.ico" />
-	<link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
+	<link rel="icon" type="image/png" href="favicons/light-1.png" sizes="192x192" media="(prefers-color-scheme: light)"
+		data-theme-favicon />
+	<link rel="icon" type="image/png" href="favicons/dark-1.png" sizes="192x192" media="(prefers-color-scheme: dark)"
+		data-theme-favicon />
+	<link rel="shortcut icon" type="image/png" href="favicons/light-1.png" data-theme-favicon />
+	<link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon-light.png" data-theme-apple-touch-icon />
 	<!-- Page scripts -->
 	<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
 	<script src="https://cdn.jsdelivr.net/npm/split-type@0/umd/index.min.js" defer></script>
@@ -165,6 +169,8 @@
 						<p>(tracing homes as they appeared .. and reinventing them</p>
 						<p>in the Homes Section of The Toronto Star as a kid)</p>
 						<p>Then continued at Toronto's Ryerson Polytechnical University</p>
+						<p class="smallest">I made straight C's by the seat of my pants, but that remains a secret only on my degree
+						</p>
 						<p>The University's name became Politically Incorrect very fast</p>
 						<p class="small">(fickle crowd)</p>
 						<p>when it's founder became a problem</p>
@@ -215,11 +221,13 @@
 		</main>
 		<footer role="contentinfo" class="footer">
 			<a href="#site_nav_links" class="back-to-top" title="Open navigation">
-				<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
-					<!-- Icon downloaded from https://icon-sets.iconify.design/material-symbols-light/arrow-upward/ -->
-					<path fill="currentColor" d="M11.5 19V6.921l-5.792 5.793L5 12l7-7l7 7l-.708.714L12.5 6.92V19z" />
-				</svg>
-				<p>menu</p>
+				<div class="back-to-top-inner">
+					<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+						<!-- Icon downloaded from https://icon-sets.iconify.design/material-symbols-light/arrow-upward/ -->
+						<path fill="currentColor" d="M11.5 19V6.921l-5.792 5.793L5 12l7-7l7 7l-.708.714L12.5 6.92V19z" />
+					</svg>
+					<p>menu</p>
+				</div>
 			</a>
 			<!-- ✅ fieldset/legend is the correct pattern for grouped buttons -->
 			<fieldset class="theme-switcher">

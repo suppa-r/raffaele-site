@@ -45,10 +45,6 @@
   --body-grid-line: rgba(113, 113, 113, 0.25);
 }
 
-/* =======================================================
-            Fallback for older browsers - RGB/HEX
-   ===================================================== */
-
 [data-theme="light"] {
   color-scheme: light;
   --text-color: #000000;
@@ -167,11 +163,6 @@
   z-index: 0;
 }
 
-
-/* =======================================================
-                        LIGHT THEME-OKLCH
-   ===================================================== */
-
 [data-theme="light"] body {
   --text-color: oklch(18% 0 0deg);
   font-weight: 500;
@@ -186,6 +177,4 @@
 [data-theme="light"] .theme-option-label,
 [data-theme="light"] .theme-selector-native {
   font-weight: 500;
-  /* shadow blooms light in light mode; remove it and go heavier */
-  text-rendering: optimizelegibility;
 }

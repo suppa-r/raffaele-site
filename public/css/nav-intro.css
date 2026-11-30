@@ -1,6 +1,3 @@
-/* ====================================
-Navigation
-==================================== */
 body[data-page="intro"] nav {
   font-size: var(--fs-0);
 }
@@ -94,9 +91,7 @@ body[data-page="intro"] .nav-links li {
   inline-size: 60vw;
   aspect-ratio: 5 / 2;
   margin: 0 var(--space-xs-s);
-  /* top, right, bottom, left */
   padding: 0 var(--space-xs-s);
-  /* space inside each li */
   border-radius: 50%;
   text-align: center;
   transition: all .2s linear;
@@ -133,13 +128,12 @@ body[data-page="intro"] .nav-links li a {
 }
 
 body[data-page="intro"] .nav-links li:nth-of-type(1) {
-  background-color: #7594a05d
+  background-color: #7594a05d;
 }
 
 body[data-page="intro"] .nav-links li:nth-of-type(2) {
-  background-color: #2145535d
+  background-color: #2145535d;
 }
-
 
 body[data-page="intro"] .slide-in-nav-item {
   animation: slide-in-nav-item 0.4s linear 1 .2s both;
@@ -156,10 +150,6 @@ body[data-page="intro"] .slide-in-nav-item-reverse {
 body[data-page="intro"] .slide-in-nav-item-delay-1-reverse {
   animation: slide-in-nav-item-reverse .3s linear 1 .4s both;
 }
-
-/* ====================================
-Burger king
-==================================== */
 
 body[data-page="intro"] .open-overlay {
   z-index: 100;
@@ -189,8 +179,7 @@ html.intro-page-nav-closing body[data-page="intro"]:has(.open-overlay[aria-expan
 }
 
 body[data-page="intro"] .open-overlay[aria-expanded="true"] span {
-  display: block;
-  background-color: var(--text-color)
+  background-color: var(--text-color);
 }
 
 body[data-page="intro"] .open-overlay:focus-visible {
@@ -241,25 +230,21 @@ Animation keyframes
 
 @keyframes slide-in-nav-item {
   from {
-    -webkit-transform: translateY(-100%);
-    transform: translateY(-100%)
+    transform: translateY(-100%);
   }
 
   to {
-    -webkit-transform: translateY(0);
-    transform: translateY(0)
+    transform: translateY(0);
   }
 }
 
 @keyframes slide-in-nav-item-reverse {
   from {
-    -webkit-transform: translateY(0);
-    transform: translateY(0)
+    transform: translateY(0);
   }
 
   to {
-    -webkit-transform: translateY(-100%);
-    transform: translateY(-100%)
+    transform: translateY(-100%);
   }
 }
 

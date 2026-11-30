@@ -3,12 +3,7 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     grid-template-rows: auto 1fr auto;
-    font-size: var(--fs-0);
 }
-
-/* --------------------------------------- */
-/* ----- Header ----- */
-/* --------------------------------------- */
 
 /* ========================================================
                         header
@@ -49,23 +44,6 @@ body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before 
     transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) main,
-body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) footer {
-    opacity: 0;
-    transition: opacity var(--intro-nav-fade-out-duration) cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) main,
-body[data-page="intro"]:has(.open-overlay[aria-expanded="false"]) footer {
-    opacity: 1;
-    transition: opacity var(--intro-nav-fade-in-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--intro-nav-fade-in-delay);
-}
-
-body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before {
-    opacity: 1;
-    transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .header-inner {
     display: flex;
     align-items: center;
@@ -95,7 +73,7 @@ body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before 
     min-width: 0;
     white-space: nowrap;
     overflow: visible;
-    letter-spacing: -0.02em;
+    letter-spacing: var(--letter-spacing-small);
     margin-inline-end: 0;
 }
 
@@ -136,7 +114,7 @@ main {
     font-family: var(--primary-font-secondary);
     font-size: var(--fs-4);
     font-weight: 400;
-    letter-spacing: -0.04em;
+    letter-spacing: var(--letter-spacing-small);
     white-space: nowrap;
     margin-inline: auto;
     width: fit-content;
@@ -184,31 +162,41 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .text-break {
-    /* Override SplitType's inline display style on nested spans. */
     display: inline !important;
     padding-inline-start: var(--space-xs);
     white-space: normal;
 }
 
+.fancy-quote,
+.fancy-quote-author {
+    font-family: var(--primary-font-secondary);
+    font-style: italic;
+}
+
 .fancy-quote {
     margin-inline: auto;
     display: block;
-    font-family: var(--primary-font-secondary);
     font-size: var(--fs-1);
-    font-style: italic;
     white-space: normal;
 }
 
 .fancy-quote-author {
     display: inline-block;
-    font-family: var(--primary-font-secondary);
-    font-size: var(--fs-0);
-    font-style: italic;
     padding-inline-start: var(--space-xs-s);
 }
 
 .fancy-small {
     font-size: var(--fs-01);
+}
+
+.intro-single-line {
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.intro-single-line .text-break,
+.intro-single-line .fancy-quote-author {
+    padding-inline-start: 0.5em;
 }
 
 /* ========================================================
@@ -226,31 +214,6 @@ footer {
 /* ========================================================
                       @media queries
 ======================================================== */
-
-@media (width < 48rem) {
-    .intro-single-line {
-        font-size: var(--fs-0);
-        letter-spacing: 0.03em;
-    }
-
-    .intro-single-line.fancy-quote {
-        font-size: min(var(--fs-1), 6vw);
-    }
-
-    .intro-single-line .fancy-quote-author {
-        font-size: min(var(--fs-0), 5vw);
-    }
-
-    .intro-single-line,
-    .intro-single-line .text-break {
-        white-space: nowrap;
-    }
-
-    .intro-single-line .text-break,
-    .intro-single-line .fancy-quote-author {
-        padding-inline-start: 0.5em;
-    }
-}
 
 @media (width >=48rem) {
     header {
@@ -274,7 +237,6 @@ footer {
     }
 
     .fancy-quote-author {
-
         font-size: var(--fs-0);
         padding-inline-start: var(--space-xs);
     }

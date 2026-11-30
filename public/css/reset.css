@@ -1,6 +1,5 @@
 html {
     box-sizing: border-box;
-    -webkit-box-sizing: border-box;
 }
 
 *,
@@ -44,13 +43,9 @@ select {
     font-size: inherit;
 }
 
-ul[role="list"],
-ol[role="list"] {
-    list-style: none
-}
-
-ul {
-    list-style: none
+ul,
+ol {
+    list-style: none;
 }
 
 @media (prefers-reduced-motion:reduce) {

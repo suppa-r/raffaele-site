@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Raffaele Suppa</title>
   <meta name="apple-mobile-web-app-title" content="raffaele.site" />
-  <link rel="manifest" href="favicons/site.webmanifest" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)" />
+  <link rel="manifest" href="favicons/site.webmanifest" data-theme-manifest />
   <script src="js/theme-bootstrap.js"></script>
   <!-- Preload critical stylesheets -->
   <link rel="preload" href="css/tokens.css" as="style" />
@@ -26,10 +28,12 @@
   <link rel="stylesheet" href="css/theme-switcher.css" />
   <link rel="stylesheet" href="css/index-intro.css" />
   <!-- Favicons -->
-  <link rel="icon" type="image/png" href="favicons/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg" />
-  <link rel="shortcut icon" href="favicons/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="favicons/light-1.png" sizes="192x192" media="(prefers-color-scheme: light)"
+    data-theme-favicon />
+  <link rel="icon" type="image/png" href="favicons/dark-1.png" sizes="192x192" media="(prefers-color-scheme: dark)"
+    data-theme-favicon />
+  <link rel="shortcut icon" type="image/png" href="favicons/light-1.png" data-theme-favicon />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon-light.png" data-theme-apple-touch-icon />
   <!-- Page scripts -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js" defer></script>
   <script src="js/animation-constants.js" defer></script>
@@ -42,7 +46,10 @@
     <main id="main-content" class="content" tabindex="-1">
       <a class="game" href="intro.html" aria-label="Open the intro page">
         <div class="front">
-          <img src="images/squooshed/genius-mobile.png" alt="raffaele" />
+          <picture>
+            <source media="(min-width: 768px)" srcset="images/squooshed/genius-desktop.png" />
+            <img src="images/squooshed/genius-mobile.png" alt="raffaele" />
+          </picture>
           <h1 class="name"><span>raffaele</span><span>SUPPA</span></h1>
           <div class="stats">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">

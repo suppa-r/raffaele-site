@@ -4,12 +4,11 @@
    --card-ease: cubic-bezier(0.22, 1, 0.36, 1);
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1.2;
-   --card-portrait-max-height: 20vh;
+   --card-portrait-max-height: 30svh;
    --card-front-active-transform: translateY(-8%) scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
    --card-background-active-transform: scale(1);
-   --card-background-image-active-transform: scale(1);
 }
 
 .wrapper {
@@ -64,7 +63,12 @@ main.content {
    transition: transform var(--card-transition);
 }
 
-.game .front>img {
+.game .front picture {
+   position: relative;
+   z-index: 1;
+}
+
+.game .front picture img {
    position: relative;
    z-index: 1;
    display: block;
@@ -79,7 +83,6 @@ main.content {
    display: grid;
    grid-template-columns: auto auto;
    justify-items: center;
-   gap: var(--space-2xs);
    position: relative;
    z-index: 1;
    margin: 0;
@@ -89,14 +92,17 @@ main.content {
    margin-block-start: var(--space-s-m);
 }
 
-.game .front h1 span:first-of-type {
+.game .front h1 span:first-of-type,
+.game .front h1 span:nth-of-type(2) {
    position: relative;
+}
+
+.game .front h1 span:first-of-type {
    opacity: 0;
    animation: word-from-left 1.8s var(--card-ease) 250ms forwards;
 }
 
 .game .front h1 span:nth-of-type(2) {
-   position: relative;
    opacity: 0;
    animation: word-from-right 1.8s var(--card-ease) 250ms forwards;
 }
@@ -157,7 +163,7 @@ main.content {
    margin: 0;
    color: var(--text-color);
    font-size: var(--fs-2);
-   font-weight: 700;
+   font-weight: 600;
    text-align: center;
    margin-block-start: var(--space-xl-2xl);
 }
@@ -196,53 +202,40 @@ main.content {
 footer {
    display: grid;
    justify-items: end;
-   margin-inline: 0;
 }
 
-.game.is-revealed,
-.game:is(:hover, :focus-visible) {
+.game:is(.is-revealed, :hover, :focus-visible) {
    transform: scale(var(--card-active-scale));
 }
 
-.game.is-revealed .front,
-.game:is(:hover, :focus-visible) .front {
+.game:is(.is-revealed, :hover, :focus-visible) .front {
    transform: var(--card-front-active-transform);
 }
 
-.game.is-revealed .front>img,
-.game:is(:hover, :focus-visible) .front>img {
+.game:is(.is-revealed, :hover, :focus-visible) .front picture img {
    opacity: var(--card-portrait-active-opacity);
    transform: var(--card-portrait-active-transform);
 }
 
-.game.is-revealed :is(.name, .stats),
-.game:is(:hover, :focus-visible) :is(.name, .stats) {
+.game:is(.is-revealed, :hover, :focus-visible) :is(.name, .stats) {
    visibility: hidden;
    opacity: 0;
 }
 
-.game.is-revealed .back,
-.game:is(:hover, :focus-visible) .back {
+.game:is(.is-revealed, :hover, :focus-visible) .back {
    opacity: 1;
    transform: translateY(0);
 }
 
-.game.is-revealed .game-stat,
-.game:is(:hover, :focus-visible) .game-stat {
+.game:is(.is-revealed, :hover, :focus-visible) .game-stat {
    animation: fade 2s ease-in-out infinite alternate;
 }
 
-.game.is-revealed .background,
-.game:is(:hover, :focus-visible) .background {
+.game:is(.is-revealed, :hover, :focus-visible) .background {
    opacity: 1;
    visibility: visible;
    transform: var(--card-background-active-transform);
    transition-delay: 0s;
-}
-
-.game.is-revealed .background img,
-.game:is(:hover, :focus-visible) .background img {
-   transform: var(--card-background-image-active-transform);
 }
 
 @keyframes fade {
@@ -264,7 +257,8 @@ footer {
 @media (prefers-reduced-motion: reduce) {
    .game,
    .front,
-   .game .front>img,
+   .game .front picture,
+   .game .front picture img,
    .game .front h1,
    .game .front h1 span,
    .stats,
@@ -286,6 +280,10 @@ footer {
 }
 
 @media (width >=48rem) {
+   :root {
+      --card-portrait-max-height: 50svh;
+   }
+
    .game-stat {
       font-size: var(--fs-3);
    }

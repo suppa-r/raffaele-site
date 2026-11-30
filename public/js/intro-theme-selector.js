@@ -8,8 +8,16 @@ const INTRO_THEME_SELECTOR_TRIGGER = "[data-theme-selector-trigger]";
 const INTRO_THEME_SELECTOR_OPTION = "[data-theme-option]";
 const INTRO_THEME_SELECTOR_MENU = "[data-theme-selector-menu]";
 const INTRO_THEME_FAVICONS = {
-  dark: "/favicons/web-app-manifest-192x192.png",
-  light: "/favicons/favicon-96x96.png",
+  dark: "favicons/dark-1.png",
+  light: "favicons/light-1.png",
+};
+const INTRO_THEME_APPLE_TOUCH_ICONS = {
+  dark: "favicons/apple-touch-icon-dark.png",
+  light: "favicons/apple-touch-icon-light.png",
+};
+const INTRO_THEME_COLORS = {
+  dark: "#111111",
+  light: "#ffffff",
 };
 
 let introThemeTransitionTimeoutId = null;
@@ -185,13 +193,28 @@ function hideHomeTextAnimations() {
 }
 
 function updateIntroThemeFavicon(resolvedTheme) {
-  const favicon =
-    document.getElementById("favicon") ||
-    document.querySelector('link[rel="icon"]');
-  if (favicon) {
-    favicon.href =
-      INTRO_THEME_FAVICONS[resolvedTheme] || INTRO_THEME_FAVICONS.light;
+  const theme = resolvedTheme === "dark" ? "dark" : "light";
+  const favicon = INTRO_THEME_FAVICONS[theme];
+
+  document.querySelectorAll("[data-theme-favicon]").forEach((icon) => {
+    icon.href = favicon;
+  });
+
+  const appleTouchIcon = document.querySelector(
+    "[data-theme-apple-touch-icon]",
+  );
+  if (appleTouchIcon) {
+    appleTouchIcon.href = INTRO_THEME_APPLE_TOUCH_ICONS[theme];
   }
+
+  const manifest = document.querySelector("[data-theme-manifest]");
+  if (manifest) {
+    manifest.href = `favicons/site-${theme}.webmanifest`;
+  }
+
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.content = INTRO_THEME_COLORS[theme];
+  });
 }
 
 function updateIntroWelcomeImage(resolvedTheme) {
@@ -228,6 +251,7 @@ function setIntroTheme(theme, options = {}) {
     document.documentElement.getAttribute("data-theme") === resolvedTheme &&
     getIntroStoredTheme() === theme
   ) {
+    updateIntroThemeFavicon(resolvedTheme);
     updateIntroWelcomeImage(resolvedTheme);
     updateIntroThemeControls(theme);
     return;
