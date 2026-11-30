@@ -97,6 +97,11 @@ main.content {
    position: relative;
 }
 
+.game .front h1 span:first-of-type,
+.game .front h1 span:nth-of-type(2) {
+   position: relative;
+}
+
 .game .front h1 span:first-of-type {
    opacity: 0;
    animation: word-from-left 1.8s var(--card-ease) 250ms forwards;
@@ -205,86 +210,98 @@ footer {
 }
 
 .game:is(.is-revealed, :hover, :focus-visible) {
-   transform: scale(var(--card-active-scale));
-}
-
-.game:is(.is-revealed, :hover, :focus-visible) .front {
-   transform: var(--card-front-active-transform);
-}
-
-.game:is(.is-revealed, :hover, :focus-visible) .front picture img {
-   opacity: var(--card-portrait-active-opacity);
-   transform: var(--card-portrait-active-transform);
-}
-
-.game:is(.is-revealed, :hover, :focus-visible) :is(.name, .stats) {
-   visibility: hidden;
-   opacity: 0;
-}
-
-.game:is(.is-revealed, :hover, :focus-visible) .back {
-   opacity: 1;
-   transform: translateY(0);
-}
-
-.game:is(.is-revealed, :hover, :focus-visible) .game-stat {
-   animation: fade 2s ease-in-out infinite alternate;
-}
-
-.game:is(.is-revealed, :hover, :focus-visible) .background {
-   opacity: 1;
-   visibility: visible;
-   transform: var(--card-background-active-transform);
-   transition-delay: 0s;
-}
-
-@keyframes fade {
-   from {
-      opacity: 0;
-      transform: scale(0.5);
+   .game:is(.is-revealed, :hover, :focus-visible) {
+      transform: scale(var(--card-active-scale));
    }
 
-   to {
-      opacity: 1;
-      transform: scale(1.2);
-   }
-}
+   .game:is(.is-revealed, :hover, :focus-visible) .front {
+      .game:is(.is-revealed, :hover, :focus-visible) .front {
+         transform: var(--card-front-active-transform);
+      }
 
-/* ========================================================
+      .game:is(.is-revealed, :hover, :focus-visible) .front picture img {
+         opacity: var(--card-portrait-active-opacity);
+         transform: var(--card-portrait-active-transform);
+      }
+
+      .game:is(.is-revealed, :hover, :focus-visible) :is(.name, .stats) {
+         .game:is(.is-revealed, :hover, :focus-visible) :is(.name, .stats) {
+            visibility: hidden;
+            opacity: 0;
+         }
+
+         .game:is(.is-revealed, :hover, :focus-visible) .back {
+            .game:is(.is-revealed, :hover, :focus-visible) .back {
+               opacity: 1;
+               transform: translateY(0);
+            }
+
+            .game:is(.is-revealed, :hover, :focus-visible) .game-stat {
+               .game:is(.is-revealed, :hover, :focus-visible) .game-stat {
+                  animation: fade 2s ease-in-out infinite alternate;
+               }
+
+               .game:is(.is-revealed, :hover, :focus-visible) .background {
+                  .game:is(.is-revealed, :hover, :focus-visible) .background {
+                     opacity: 1;
+                     visibility: visible;
+                     transform: var(--card-background-active-transform);
+                     transition-delay: 0s;
+                  }
+
+                  @keyframes fade {
+                     from {
+                        opacity: 0;
+                        transform: scale(0.5);
+                     }
+
+                     to {
+                        opacity: 1;
+                        transform: scale(1.2);
+                     }
+                  }
+
+                  /* ========================================================
                   @media queries
 ======================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-   .game,
-   .front,
-   .game .front picture,
-   .game .front picture img,
-   .game .front h1,
-   .game .front h1 span,
-   .stats,
-   .back,
-   .background,
-   .background img {
-      transition: none;
-   }
+                  @media (prefers-reduced-motion: reduce) {
+                     .game,
+                     .front,
+                     .game .front picture,
+                     .game .front picture img,
+                     .game .front h1,
+                     .game .front h1 span,
+                     .stats,
+                     .back,
+                     .background,
+                     .background img {
+                        transition: none;
+                     }
 
-   .game .front h1 span {
-      opacity: 1;
-      animation: none;
-      transform: none;
-   }
+                     .game .front h1 span {
+                        opacity: 1;
+                        animation: none;
+                        transform: none;
+                     }
 
-   .game-stat {
-      animation: none !important;
-   }
-}
+                     .game-stat {
+                        animation: none !important;
+                     }
+                  }
 
-@media (width >=48rem) {
-   :root {
-      --card-portrait-max-height: 50svh;
-   }
+                  @media (width >=48rem) {
+                     :root {
+                        --card-portrait-max-height: 50svh;
+                     }
 
-   .game-stat {
-      font-size: var(--fs-3);
+                     .game-stat {
+                        font-size: var(--fs-3);
+                     }
+                  }
+               }
+            }
+         }
+      }
    }
 }
