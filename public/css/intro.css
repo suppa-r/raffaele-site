@@ -19,7 +19,8 @@ header {
     isolation: isolate;
     line-height: 1;
     background: transparent;
-    padding: var(--space-2xs-xs) var(--space-s-m);
+    font-size: var(--fs-01);
+    padding: var(--space-2xs-xs) var(--page-inline-padding);
 }
 
 body[data-page="intro"] header {
@@ -47,7 +48,7 @@ body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before 
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--space-2xs-xs);
+    gap: var(--space-3xs-2xs);
 }
 
 .logo {
@@ -218,9 +219,6 @@ footer {
 @media (width >=48rem) {
     header {
         padding: var(--space-2xs-xs) var(--space-m);
-    }
-
-    .header-title {
         font-size: var(--fs-0);
     }
 
