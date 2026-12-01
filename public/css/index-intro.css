@@ -4,7 +4,7 @@
    --card-ease: cubic-bezier(0.22, 1, 0.36, 1);
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1.2;
-   --card-portrait-max-height: 20svh;
+   --card-portrait-max-height: 30svh;
    --card-front-active-transform: translateY(-8%) scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
@@ -156,7 +156,7 @@ main.content {
 .back {
    position: absolute;
    inset: auto 0 0;
-   block-size: 10%;
+   block-size: 15%;
    z-index: 2;
    display: grid;
    place-items: center;
@@ -166,7 +166,7 @@ main.content {
 }
 
 .game-stat {
-   margin: 0;
+   margin-block-start: var(--space-xl-2xl);
    color: var(--text-color);
    font-size: var(--fs-2);
    font-weight: 600;
@@ -203,7 +203,6 @@ main.content {
    width: var(--space-l-xl);
    height: var(--space-l-xl);
    fill: currentcolor;
-   margin-block: var(--space-m-l);
 }
 
 /* ========================================================
@@ -292,7 +291,7 @@ footer {
 
 @media (width >=48rem) {
    :root {
-      --card-portrait-max-height: 25svh;
+      --card-portrait-max-height: 30svh;
    }
 
    .game-stat {
