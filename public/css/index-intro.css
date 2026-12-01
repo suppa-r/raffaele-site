@@ -4,7 +4,7 @@
    --card-ease: cubic-bezier(0.22, 1, 0.36, 1);
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1.2;
-   --card-portrait-max-height: 30svh;
+   --card-portrait-max-height: 40svh;
    --card-front-active-transform: translateY(-8%) scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
@@ -78,7 +78,7 @@ main.content {
    max-width: 100%;
    height: auto;
    max-height: var(--card-portrait-max-height);
-   object-fit: cover;
+   object-fit: contain;
    transition: opacity var(--card-transition), transform var(--card-transition);
 }
 
@@ -156,7 +156,7 @@ main.content {
 .back {
    position: absolute;
    inset: auto 0 0;
-   block-size: 15%;
+   block-size: 20%;
    z-index: 2;
    display: grid;
    place-items: center;
