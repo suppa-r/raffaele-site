@@ -4,7 +4,7 @@
    --card-ease: cubic-bezier(0.22, 1, 0.36, 1);
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1.2;
-   --card-portrait-max-height: 40svh;
+   --card-portrait-max-height: 20svh;
    --card-front-active-transform: translateY(-8%) scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
@@ -56,6 +56,7 @@ main.content {
 
 .front {
    display: grid;
+   row-gap: var(--space-m-l);
    place-items: center;
    position: relative;
    height: 100%;
@@ -91,7 +92,6 @@ main.content {
    font-size: var(--fs-1);
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
-   margin-block-start: var(--space-s-m);
 }
 
 .game .front h1 span:first-of-type,
@@ -151,13 +151,12 @@ main.content {
    width: var(--space-l-xl);
    height: var(--space-l-xl);
    fill: currentcolor;
-   margin-block-start: var(--space-m-l);
 }
 
 .back {
    position: absolute;
    inset: auto 0 0;
-   block-size: 20%;
+   block-size: 10%;
    z-index: 2;
    display: grid;
    place-items: center;
@@ -172,13 +171,15 @@ main.content {
    font-size: var(--fs-2);
    font-weight: 600;
    text-align: center;
-   margin-block-start: var(--space-xl-2xl);
 }
 
 .background {
    position: absolute;
    inset: 0 4% 20%;
    z-index: 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
    background: transparent;
    opacity: 0;
    visibility: hidden;
@@ -187,15 +188,22 @@ main.content {
 }
 
 .background>img {
-   position: absolute;
-   inset: 0;
+   position: relative;
    z-index: 1;
    display: block;
+   flex: 1 1 0;
+   min-height: 0;
    width: 100%;
-   height: 100%;
    object-fit: contain;
    transform-origin: center center;
    mix-blend-mode: var(--blend-mode, normal);
+}
+
+.background svg {
+   width: var(--space-l-xl);
+   height: var(--space-l-xl);
+   fill: currentcolor;
+   margin-block: var(--space-m-l);
 }
 
 /* ========================================================
@@ -284,10 +292,10 @@ footer {
 
 @media (width >=48rem) {
    :root {
-      --card-portrait-max-height: 40svh;
+      --card-portrait-max-height: 25svh;
    }
 
    .game-stat {
-      font-size: var(--fs-3);
+      font-size: var(--fs-2);
    }
 }
