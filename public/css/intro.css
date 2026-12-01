@@ -20,7 +20,7 @@ header {
     line-height: 1;
     background: transparent;
     font-size: var(--fs-01);
-    padding: var(--space-2xs-xs) var(--page-inline-padding);
+    padding-block: var(--space-2xs-xs);
 }
 
 body[data-page="intro"] header {
@@ -48,7 +48,8 @@ body[data-page="intro"] header:has(.open-overlay[aria-expanded="true"])::before 
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--space-3xs-2xs);
+    justify-content: flex-start;
+    gap: var(--space-2xs);
 }
 
 .logo {
@@ -218,16 +219,7 @@ footer {
 
 @media (width >=48rem) {
     header {
-        padding: var(--space-2xs-xs) var(--space-m);
         font-size: var(--fs-0);
-    }
-
-    .header-title span {
-        padding-inline-end: var(--space-2xs);
-    }
-
-    .logo {
-        padding-inline-end: var(--space-xs);
     }
 
     .fancy-quote {
