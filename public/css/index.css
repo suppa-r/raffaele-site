@@ -23,6 +23,8 @@ header {
   line-height: 1;
   background: transparent;
   padding-block-start: var(--space-2xs-xs);
+  letter-spacing: var(--letter-spacing-header);
+  word-spacing: var(--word-spacing-header);
 }
 
 .header-text-quote {
@@ -50,7 +52,7 @@ main {
   word-spacing: var(--letter-spacing-small);
 }
 
-main > * {
+main>* {
   margin-block: var(--space-xs-s);
 }
 

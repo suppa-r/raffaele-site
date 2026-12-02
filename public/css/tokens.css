@@ -235,19 +235,31 @@
 @property --letter-spacing-small {
    syntax: '<length>';
    inherits: true;
-   initial-value: 3px;
+   initial-value: 3.2px;
 }
 
 @property --letter-spacing-body {
    syntax: '<length>';
    inherits: true;
-   initial-value: 3.8px;
+   initial-value: 4px;
 }
 
 @property --letter-spacing-wide {
    syntax: '<length>';
    inherits: true;
-   initial-value: 6px;
+   initial-value: 10px;
+}
+
+@property --word-spacing-header {
+   syntax: '<length>';
+   inherits: true;
+   initial-value: 4px;
+}
+
+@property --letter-spacing-header {
+   syntax: '<length>';
+   inherits: true;
+   initial-value: 4px;
 }
 
 @property --fs-02 {
@@ -376,9 +388,14 @@
                ========================================================== */
    --primary-font: "poiret_oneregular", sans-serif;
    --primary-font-secondary: "cormorant_uprightlight", sans-serif;
-   --letter-spacing-small: clamp(0.1875rem, 0.1771rem + 0.1042vw, 0.2rem);
-   --letter-spacing-body: clamp(0.2375rem, 0.2292rem + 0.1042vw, 0.25rem);
-   --letter-spacing-wide: clamp(0.375rem, 0.2917rem + 0.4167vw, 0.625rem);
+   /* Fluid 320px -> 1280px ramps: tight on phones so display text
+      avoids wraps/line breaks, relaxing to the original desktop values */
+   --letter-spacing-small: clamp(0.0781rem, 0.0375rem + 0.2031vw, 0.2rem);
+   --letter-spacing-body: clamp(0.125rem, 0.0833rem + 0.2083vw, 0.25rem);
+   --letter-spacing-wide: clamp(0.1875rem, 0.0417rem + 0.7292vw, 0.625rem);
+   /* Tight at 320px (1px) so the nowrap header quote fits, up to 4px at 1280px */
+   --word-spacing-header: clamp(0.0625rem, 0.3125vw, 0.25rem);
+   --letter-spacing-header: clamp(0.0625rem, 0.3125vw, 0.25rem);
    --mix-blend-mode: normal;
    --transition-duration: 400ms;
    --reveal-duration: 4s;

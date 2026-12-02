@@ -30,6 +30,8 @@ header {
   line-height: 1;
   background: transparent;
   padding: var(--space-2xs-xs) var(--space-s-m);
+  letter-spacing: var(--letter-spacing-header);
+  word-spacing: var(--word-spacing-header);
 }
 
 body[data-page="intro-1"] header {
@@ -84,7 +86,6 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   min-width: 0;
   white-space: nowrap;
   overflow: visible;
-  letter-spacing: var(--letter-spacing-small);
   margin-inline-end: 0;
 }
 
