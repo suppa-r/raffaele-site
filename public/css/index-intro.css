@@ -31,6 +31,7 @@ main.content {
    position: relative;
    display: block;
    inline-size: min(100%, clamp(16rem, 42vw, 28rem));
+   block-size: max-content;
    border-radius: var(--card-radius);
    text-decoration: none;
    cursor: pointer;
@@ -56,10 +57,10 @@ main.content {
 
 .front {
    display: grid;
-   row-gap: var(--space-m-l);
+   row-gap: var(--space-s-m);
    place-items: center;
    position: relative;
-   height: 100%;
+   block-size: 100%;
    pointer-events: none;
    transition: transform var(--card-transition);
 }
@@ -155,27 +156,27 @@ main.content {
 
 .back {
    position: absolute;
-   inset: auto 0 0;
-   block-size: 20%;
+   inset: 0;
    z-index: 2;
    display: grid;
-   place-items: center;
+   grid-template-rows: minmax(0, 1fr) auto;
+   justify-items: center;
    opacity: 0;
    transform: translateY(8%);
    transition: opacity 180ms ease, transform var(--card-transition);
 }
 
 .game-stat {
-   margin-block-start: var(--space-xl-2xl);
-   color: var(--text-color);
    font-size: var(--fs-2);
    font-weight: 600;
    text-align: center;
+   margin-block-start: var(--space-s-m);
 }
 
 .background {
-   position: absolute;
-   inset: 0 4% 20%;
+   position: relative;
+   inline-size: 92%;
+   min-block-size: 0;
    z-index: 0;
    display: flex;
    flex-direction: column;
