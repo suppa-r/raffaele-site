@@ -81,14 +81,6 @@ main > * {
   animation-delay: 0.16s;
 }
 
-:root.theme-text-transitioning [data-theme-transition-text] {
-  visibility: hidden;
-}
-
-:root.theme-text-transitioning .title-letters>span {
-  animation: none !important;
-}
-
 .subtext-with-animation,
 .subtext-with-animation-1 {
   font-size: var(--fs-3);
@@ -118,6 +110,23 @@ main > * {
 
 .subtext-with-animation-1 span:nth-of-type(2) {
   animation: word-animation-1 0.8s ease-out 3.45s forwards;
+}
+
+/* Quicker word choreography when replaying after a theme switch */
+:root.theme-text-replay .subtext-with-animation span:first-of-type {
+  animation-delay: 0.2s;
+}
+
+:root.theme-text-replay .subtext-with-animation span:nth-of-type(2) {
+  animation-delay: 0.45s;
+}
+
+:root.theme-text-replay .subtext-with-animation-1 span:first-of-type {
+  animation-delay: 0.7s;
+}
+
+:root.theme-text-replay .subtext-with-animation-1 span:nth-of-type(2) {
+  animation-delay: 0.95s;
 }
 
 @keyframes main-text-animation {

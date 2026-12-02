@@ -1,7 +1,7 @@
 @property --space-4xs {
    syntax: '<length>';
    inherits: true;
-   initial-value: 4px;
+   initial-value: 3px;
 }
 
 @property --space-3xs {
@@ -43,97 +43,85 @@
 @property --space-xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 45px;
+   initial-value: 54px;
 }
 
 @property --space-2xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 54px;
+   initial-value: 72px;
 }
 
 @property --space-3xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 63px;
+   initial-value: 108px;
 }
 
 @property --space-4xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 72px;
+   initial-value: 126px;
 }
 
 @property --space-5xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 81px;
+   initial-value: 144px;
 }
 
 @property --space-6xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 90px;
+   initial-value: 162px;
 }
 
 @property --space-7xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 99px;
+   initial-value: 180px;
 }
 
 @property --space-8xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 108px;
+   initial-value: 198px;
 }
 
 @property --space-9xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 117px;
+   initial-value: 216px;
 }
 
 @property --space-10xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 126px;
+   initial-value: 234px;
 }
 
 @property --space-11xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 135px;
+   initial-value: 252px;
 }
 
 @property --space-12xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 144px;
+   initial-value: 270px;
 }
 
 @property --space-13xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 153px;
-}
-
-@property --space-14xl {
-   syntax: '<length>';
-   inherits: true;
-   initial-value: 162px;
-}
-
-@property --space-15xl {
-   syntax: '<length>';
-   inherits: true;
-   initial-value: 162px;
+   initial-value: 288px;
 }
 
 @property --space-4xs-3xs {
    syntax: '<length>';
    inherits: true;
-   initial-value: 4px;
+   initial-value: 3px;
 }
 
 @property --space-3xs-2xs {
@@ -175,85 +163,73 @@
 @property --space-xl-2xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 45px;
+   initial-value: 54px;
 }
 
 @property --space-2xl-3xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 54px;
+   initial-value: 72px;
 }
 
 @property --space-3xl-4xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 63px;
+   initial-value: 108px;
 }
 
 @property --space-4xl-5xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 72px;
+   initial-value: 126px;
 }
 
 @property --space-5xl-6xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 81px;
+   initial-value: 144px;
 }
 
 @property --space-6xl-7xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 90px;
+   initial-value: 162px;
 }
 
 @property --space-7xl-8xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 99px;
+   initial-value: 180px;
 }
 
 @property --space-8xl-9xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 108px;
+   initial-value: 198px;
 }
 
 @property --space-9xl-10xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 117px;
+   initial-value: 216px;
 }
 
 @property --space-10xl-11xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 126px;
+   initial-value: 234px;
 }
 
 @property --space-11xl-12xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 135px;
+   initial-value: 252px;
 }
 
 @property --space-12xl-13xl {
    syntax: '<length>';
    inherits: true;
-   initial-value: 144px;
-}
-
-@property --space-13xl-14xl {
-   syntax: '<length>';
-   inherits: true;
-   initial-value: 153px;
-}
-
-@property --space-14xl-15xl {
-   syntax: '<length>';
-   inherits: true;
-   initial-value: 162px;
+   initial-value: 270px;
 }
 
 @property --letter-spacing-small {
@@ -295,115 +271,105 @@
 @property --fs-1 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 21.6px;
+   initial-value: 23.9936px;
 }
 
 @property --fs-2 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 25.92px;
+   initial-value: 31.984px;
 }
 
 @property --fs-3 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 31.104px;
+   initial-value: 42.6352px;
 }
 
 @property --fs-4 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 37.3248px;
+   initial-value: 56.832px;
 }
 
 @property --fs-5 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 44.7904px;
+   initial-value: 75.7568px;
 }
 
 @property --fs-6 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 53.7472px;
+   initial-value: 100.984px;
 }
 
 @property --fs-7 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 64.4976px;
-}
-
-@property --fs-8 {
-   syntax: '<length>';
-   inherits: true;
-   initial-value: 77.3968px;
+   initial-value: 134.6112px;
 }
 
 :root {
    /* =======================================================
          SPACING SIZES
 ========================================================== */
-   --space-4xs: clamp(0.25rem, 0.2283rem + 0.1087vw, 0.3125rem);
-   --space-3xs: clamp(0.3125rem, 0.2908rem + 0.1087vw, 0.375rem);
-   --space-2xs: clamp(0.5625rem, 0.5408rem + 0.1087vw, 0.625rem);
-   --space-xs: clamp(0.875rem, 0.8533rem + 0.1087vw, 0.9375rem);
-   --space-s: clamp(1.125rem, 1.0815rem + 0.2174vw, 1.25rem);
-   --space-m: clamp(1.6875rem, 1.6223rem + 0.3261vw, 1.875rem);
-   --space-l: clamp(2.25rem, 2.163rem + 0.4348vw, 2.5rem);
-   --space-xl: clamp(2.8125rem, 2.7038rem + 0.5435vw, 3.125rem);
-   --space-2xl: clamp(3.375rem, 3.2446rem + 0.6522vw, 3.75rem);
-   --space-3xl: clamp(3.9375rem, 3.7853rem + 0.7609vw, 4.375rem);
-   --space-4xl: clamp(4.5rem, 4.3261rem + 0.8696vw, 5rem);
-   --space-5xl: clamp(5.0625rem, 4.8668rem + 0.9783vw, 5.625rem);
-   --space-6xl: clamp(5.625rem, 5.4076rem + 1.087vw, 6.25rem);
-   --space-7xl: clamp(6.1875rem, 5.9484rem + 1.1957vw, 6.875rem);
-   --space-8xl: clamp(6.75rem, 6.4891rem + 1.3043vw, 7.5rem);
-   --space-9xl: clamp(7.3125rem, 7.0299rem + 1.413vw, 8.125rem);
-   --space-10xl: clamp(7.875rem, 7.5707rem + 1.5217vw, 8.75rem);
-   --space-11xl: clamp(8.4375rem, 8.1114rem + 1.6304vw, 9.375rem);
-   --space-12xl: clamp(9rem, 8.6522rem + 1.7391vw, 10rem);
-   --space-13xl: clamp(9.5625rem, 9.1929rem + 1.8478vw, 10.625rem);
-   --space-14xl: clamp(10.125rem, 9.7337rem + 1.9565vw, 11.25rem);
-   --space-15xl: clamp(10.125rem, 9.7337rem + 1.9565vw, 11.25rem);
+   --space-4xs: clamp(0.125rem, 0.1033rem + 0.1087vw, 0.1875rem);
+   --space-3xs: clamp(0.25rem, 0.2283rem + 0.1087vw, 0.3125rem);
+   --space-2xs: clamp(0.5rem, 0.4783rem + 0.1087vw, 0.5625rem);
+   --space-xs: clamp(0.75rem, 0.7065rem + 0.2174vw, 0.875rem);
+   --space-s: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
+   --space-m: clamp(1.5rem, 1.4348rem + 0.3261vw, 1.6875rem);
+   --space-l: clamp(2rem, 1.913rem + 0.4348vw, 2.25rem);
+   --space-xl: clamp(3rem, 2.8696rem + 0.6522vw, 3.375rem);
+   --space-2xl: clamp(4rem, 3.8261rem + 0.8696vw, 4.5rem);
+   --space-3xl: clamp(6rem, 5.7391rem + 1.3043vw, 6.75rem);
+   --space-4xl: clamp(7rem, 6.6957rem + 1.5217vw, 7.875rem);
+   --space-5xl: clamp(8rem, 7.6522rem + 1.7391vw, 9rem);
+   --space-6xl: clamp(9rem, 8.6087rem + 1.9565vw, 10.125rem);
+   --space-7xl: clamp(10rem, 9.5652rem + 2.1739vw, 11.25rem);
+   --space-8xl: clamp(11rem, 10.5217rem + 2.3913vw, 12.375rem);
+   --space-9xl: clamp(12rem, 11.4783rem + 2.6087vw, 13.5rem);
+   --space-10xl: clamp(13rem, 12.4348rem + 2.8261vw, 14.625rem);
+   --space-11xl: clamp(14rem, 13.3913rem + 3.0435vw, 15.75rem);
+   --space-12xl: clamp(15rem, 14.3478rem + 3.2609vw, 16.875rem);
+   --space-13xl: clamp(16rem, 15.3043rem + 3.4783vw, 18rem);
 
    /* One-up pairs */
-   --space-4xs-3xs: clamp(0.25rem, 0.2065rem + 0.2174vw, 0.375rem);
-   --space-3xs-2xs: clamp(0.3125rem, 0.2038rem + 0.5435vw, 0.625rem);
-   --space-2xs-xs: clamp(0.5625rem, 0.4321rem + 0.6522vw, 0.9375rem);
-   --space-xs-s: clamp(0.875rem, 0.7446rem + 0.6522vw, 1.25rem);
-   --space-s-m: clamp(1.125rem, 0.8641rem + 1.3043vw, 1.875rem);
-   --space-m-l: clamp(1.6875rem, 1.4049rem + 1.413vw, 2.5rem);
-   --space-l-xl: clamp(2.25rem, 1.9457rem + 1.5217vw, 3.125rem);
-   --space-xl-2xl: clamp(2.8125rem, 2.4864rem + 1.6304vw, 3.75rem);
-   --space-2xl-3xl: clamp(3.375rem, 3.0272rem + 1.7391vw, 4.375rem);
-   --space-3xl-4xl: clamp(3.9375rem, 3.5679rem + 1.8478vw, 5rem);
-   --space-4xl-5xl: clamp(4.5rem, 4.1087rem + 1.9565vw, 5.625rem);
-   --space-5xl-6xl: clamp(5.0625rem, 4.6495rem + 2.0652vw, 6.25rem);
-   --space-6xl-7xl: clamp(5.625rem, 5.1902rem + 2.1739vw, 6.875rem);
-   --space-7xl-8xl: clamp(6.1875rem, 5.731rem + 2.2826vw, 7.5rem);
-   --space-8xl-9xl: clamp(6.75rem, 6.2717rem + 2.3913vw, 8.125rem);
-   --space-9xl-10xl: clamp(7.3125rem, 6.8125rem + 2.5vw, 8.75rem);
-   --space-10xl-11xl: clamp(7.875rem, 7.3533rem + 2.6087vw, 9.375rem);
-   --space-11xl-12xl: clamp(8.4375rem, 7.894rem + 2.7174vw, 10rem);
-   --space-12xl-13xl: clamp(9rem, 8.4348rem + 2.8261vw, 10.625rem);
-   --space-13xl-14xl: clamp(9.5625rem, 8.9755rem + 2.9348vw, 11.25rem);
-   --space-14xl-15xl: clamp(10.125rem, 9.7337rem + 1.9565vw, 11.25rem);
+   --space-4xs-3xs: clamp(0.125rem, 0.0598rem + 0.3261vw, 0.3125rem);
+   --space-3xs-2xs: clamp(0.25rem, 0.1413rem + 0.5435vw, 0.5625rem);
+   --space-2xs-xs: clamp(0.5rem, 0.3696rem + 0.6522vw, 0.875rem);
+   --space-xs-s: clamp(0.75rem, 0.6196rem + 0.6522vw, 1.125rem);
+   --space-s-m: clamp(1rem, 0.7609rem + 1.1957vw, 1.6875rem);
+   --space-m-l: clamp(1.5rem, 1.2391rem + 1.3043vw, 2.25rem);
+   --space-l-xl: clamp(2rem, 1.5217rem + 2.3913vw, 3.375rem);
+   --space-xl-2xl: clamp(3rem, 2.4783rem + 2.6087vw, 4.5rem);
+   --space-2xl-3xl: clamp(4rem, 3.0435rem + 4.7826vw, 6.75rem);
+   --space-3xl-4xl: clamp(6rem, 5.3478rem + 3.2609vw, 7.875rem);
+   --space-4xl-5xl: clamp(7rem, 6.3043rem + 3.4783vw, 9rem);
+   --space-5xl-6xl: clamp(8rem, 7.2609rem + 3.6957vw, 10.125rem);
+   --space-6xl-7xl: clamp(9rem, 8.2174rem + 3.913vw, 11.25rem);
+   --space-7xl-8xl: clamp(10rem, 9.1739rem + 4.1304vw, 12.375rem);
+   --space-8xl-9xl: clamp(11rem, 10.1304rem + 4.3478vw, 13.5rem);
+   --space-9xl-10xl: clamp(12rem, 11.087rem + 4.5652vw, 14.625rem);
+   --space-10xl-11xl: clamp(13rem, 12.0435rem + 4.7826vw, 15.75rem);
+   --space-11xl-12xl: clamp(14rem, 13rem + 5vw, 16.875rem);
+   --space-12xl-13xl: clamp(15rem, 13.9565rem + 5.2174vw, 18rem);
 
    /* =======================================================
            FONT SIZES
 ========================================================== */
-   --fs-02: clamp(0.6331rem, 0.8328rem + -0.2576vw, 0.7813rem);
-   --fs-01: clamp(0.844rem, 0.97rem + -0.1627vw, 0.9375rem);
-   --fs-0: clamp(1.125rem, 1.125rem + 0vw, 1.125rem);
-   --fs-1: clamp(1.35rem, 1.298rem + 0.2602vw, 1.4996rem);
-   --fs-2: clamp(1.62rem, 1.4882rem + 0.6591vw, 1.999rem);
-   --fs-3: clamp(1.944rem, 1.6933rem + 1.2533vw, 2.6647rem);
-   --fs-4: clamp(2.3328rem, 1.9087rem + 2.1204vw, 3.552rem);
-   --fs-5: clamp(2.7994rem, 2.1262rem + 3.366vw, 4.7348rem);
-   --fs-6: clamp(3.3592rem, 2.3324rem + 5.1344vw, 6.3115rem);
-   --fs-7: clamp(4.0311rem, 2.5068rem + 7.6212vw, 8.4132rem);
-   --fs-8: clamp(4.8373rem, 2.619rem + 11.0914vw, 11.2149rem);
+   --fs-02: clamp(0.6331rem, 0.7158rem + -0.1066vw, 0.6944rem);
+   --fs-01: clamp(0.8333rem, 0.8296rem + 0.0185vw, 0.844rem);
+   --fs-0: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
+   --fs-1: clamp(1.2rem, 1.0958rem + 0.5211vw, 1.4996rem);
+   --fs-2: clamp(1.44rem, 1.2456rem + 0.9722vw, 1.999rem);
+   --fs-3: clamp(1.728rem, 1.4022rem + 1.629vw, 2.6647rem);
+   --fs-4: clamp(2.0736rem, 1.5594rem + 2.5711vw, 3.552rem);
+   --fs-5: clamp(2.4883rem, 1.7069rem + 3.907vw, 4.7348rem);
+   --fs-6: clamp(2.986rem, 1.8293rem + 5.7835vw, 6.3115rem);
+   --fs-7: clamp(3.5832rem, 1.9032rem + 8.4001vw, 8.4132rem);
+
 
    /* =======================================================
                TYPOGRAPHY & TRANSITIONS

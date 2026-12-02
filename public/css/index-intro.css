@@ -24,7 +24,7 @@
 
 main.content {
    display: grid;
-   justify-items: center;
+   justify-content: center;
 }
 
 .game {
@@ -58,7 +58,7 @@ main.content {
 .front {
    display: grid;
    row-gap: var(--space-s-m);
-   place-items: center;
+   align-items: center;
    position: relative;
    block-size: 100%;
    pointer-events: none;
@@ -67,7 +67,7 @@ main.content {
 
 .game .front picture {
    display: grid;
-   justify-items: center;
+   align-items: center;
    position: relative;
    z-index: 1;
 }
@@ -86,7 +86,7 @@ main.content {
 .game .front h1 {
    display: grid;
    grid-template-columns: auto auto;
-   justify-items: center;
+   align-items: center;
    position: relative;
    z-index: 1;
    margin: 0;
@@ -142,7 +142,7 @@ main.content {
 .stats {
    position: relative;
    display: grid;
-   justify-items: center;
+   align-items: center;
    z-index: 1;
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
@@ -152,6 +152,7 @@ main.content {
    width: var(--space-l-xl);
    height: var(--space-l-xl);
    fill: currentcolor;
+   margin-inline: auto;
 }
 
 .back {
@@ -159,27 +160,18 @@ main.content {
    inset: 0;
    z-index: 2;
    display: grid;
-   grid-template-rows: minmax(0, 1fr) auto;
-   justify-items: center;
+   grid-template-rows: minmax(0, 1fr);
+   align-items: center;
    opacity: 0;
    transform: translateY(8%);
    transition: opacity 180ms ease, transform var(--card-transition);
 }
 
-.game-stat {
-   font-size: var(--fs-2);
-   font-weight: 600;
-   text-align: center;
-   margin-block-start: var(--space-s-m);
-}
-
 .background {
    position: relative;
-   inline-size: 92%;
-   min-block-size: 0;
+   inline-size: 100%;
    z-index: 0;
-   display: flex;
-   flex-direction: column;
+   display: grid;
    align-items: center;
    background: transparent;
    opacity: 0;
@@ -192,8 +184,6 @@ main.content {
    position: relative;
    z-index: 1;
    display: block;
-   flex: 1 1 0;
-   min-height: 0;
    width: 100%;
    object-fit: contain;
    transform-origin: center center;
@@ -204,6 +194,13 @@ main.content {
    width: var(--space-l-xl);
    height: var(--space-l-xl);
    fill: currentcolor;
+   margin-inline: auto;
+}
+
+.game-stat {
+   font-size: var(--fs-2);
+   font-weight: 600;
+   text-align: center;
 }
 
 /* ========================================================

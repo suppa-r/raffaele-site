@@ -265,6 +265,7 @@ function adoptNewBody(newDocument) {
     "intro-1-nav-closing",
     "intro-1-section-active",
     "intro-1-nav-title-visible",
+    "theme-text-replay",
   );
   document.title = newDocument.title;
 

@@ -3,6 +3,10 @@ const INTRO_THEME_COLOR_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 const INTRO_THEME_REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 const INTRO_THEME_TRANSITION_CLASS = "theme-transitioning";
 const INTRO_THEME_VISUAL_TOGGLE_CLASS = "theme-visual-swap";
+// Replay class can only be removed safely once the words would be done
+// animating under the original delays too (3.45s + 0.8s), otherwise the
+// delay remap visibly restarts the animations.
+const INTRO_THEME_REPLAY_DURATION_MS = 4500;
 const INTRO_THEME_SELECTOR_ROOT = "[data-theme-selector]";
 const INTRO_THEME_SELECTOR_TRIGGER = "[data-theme-selector-trigger]";
 const INTRO_THEME_SELECTOR_OPTION = "[data-theme-option]";
@@ -21,6 +25,7 @@ const INTRO_THEME_COLORS = {
 };
 
 let introThemeTransitionTimeoutId = null;
+let introThemeReplayTimeoutId = null;
 let introThemeVisualSwapState = false;
 let introThemeDocumentEventsAttached = false;
 let introThemeSystemQueryAttached = false;
@@ -182,8 +187,20 @@ function announceIntroTheme(theme) {
       : `Theme set to ${theme}`;
 }
 
-function replayHomeTextAnimations() {
-  document.documentElement.classList.remove("theme-text-transitioning");
+function replayHomeTextAnimations(event) {
+  const root = document.documentElement;
+
+  // Use the quicker word delays only when an animated theme switch replays
+  // the text; initial page-load choreography keeps its original timing.
+  if (event?.detail?.animated && root.classList.contains("theme-text-transitioning")) {
+    root.classList.add("theme-text-replay");
+    clearTimeout(introThemeReplayTimeoutId);
+    introThemeReplayTimeoutId = setTimeout(() => {
+      root.classList.remove("theme-text-replay");
+    }, INTRO_THEME_REPLAY_DURATION_MS);
+  }
+
+  root.classList.remove("theme-text-transitioning");
 }
 
 function hideHomeTextAnimations() {
@@ -260,7 +277,9 @@ function setIntroTheme(theme, options = {}) {
   if (!withTransition || isIntroThemeReducedMotionPreferred()) {
     document.dispatchEvent(new Event("theme:transition:start"));
     applyIntroThemeState(resolvedTheme, theme, announce);
-    document.dispatchEvent(new Event("theme:transitioned"));
+    document.dispatchEvent(
+      new CustomEvent("theme:transitioned", { detail: { animated: false } }),
+    );
     return;
   }
 
@@ -282,7 +301,9 @@ function setIntroTheme(theme, options = {}) {
       transition.finished
         .catch(() => { })
         .finally(() => {
-          document.dispatchEvent(new Event("theme:transitioned"));
+          document.dispatchEvent(
+            new CustomEvent("theme:transitioned", { detail: { animated: true } }),
+          );
           introThemeTransitionTimeoutId = setTimeout(() => {
             document.documentElement.classList.remove(
               INTRO_THEME_TRANSITION_CLASS,
@@ -296,7 +317,9 @@ function setIntroTheme(theme, options = {}) {
   }
 
   applyIntroThemeState(resolvedTheme, theme, announce);
-  document.dispatchEvent(new Event("theme:transitioned"));
+  document.dispatchEvent(
+    new CustomEvent("theme:transitioned", { detail: { animated: false } }),
+  );
   introThemeTransitionTimeoutId = setTimeout(() => {
     document.documentElement.classList.remove(INTRO_THEME_TRANSITION_CLASS);
   }, 0);
