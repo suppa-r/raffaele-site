@@ -78,11 +78,11 @@ body[data-page="intro-1"] .nav-item .nav-close {
   border: 0;
   color: inherit;
   background-color: transparent;
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
 }
 
 body[data-page="intro-1"] .nav-item a span {
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
   margin-inline: auto;
 }
 
@@ -95,30 +95,6 @@ body[data-page="intro-1"] .nav-item svg {
 }
 
 @media (min-width: 48rem) {
-  body[data-page="intro-1"] .site-header {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0;
-    padding-inline: clamp(1rem, 1.5vw, var(--space-s-m));
-  }
-
-  body[data-page="intro-1"] .header-inner {
-    gap: 0.4em;
-    font-size: clamp(0.8125rem, 1.1vw, var(--fs-0));
-  }
-
-  body[data-page="intro-1"] .header-title {
-    margin-inline-end: 0;
-  }
-
-  body[data-page="intro-1"] .header-title span {
-    margin-inline-end: clamp(0.28rem, 1vw - 0.23rem, var(--space-2xs));
-  }
-
-  body[data-page="intro-1"] .logo img {
-    width: clamp(1.75rem, 2.5vw, 2.8rem);
-    height: clamp(1.75rem, 2.5vw, 2.8rem);
-  }
-
   body[data-page="intro-1"] nav {
     block-size: auto;
     grid-column: 2;
