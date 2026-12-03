@@ -86,6 +86,7 @@ main.content {
 .game .front h1 {
    display: grid;
    grid-template-columns: auto auto;
+   justify-content: center;
    align-items: center;
    position: relative;
    z-index: 1;
@@ -160,7 +161,7 @@ main.content {
    inset: 0;
    z-index: 2;
    display: grid;
-   grid-template-rows: minmax(0, 1fr);
+   container-type: size;
    align-items: center;
    opacity: 0;
    transform: translateY(8%);
@@ -170,6 +171,10 @@ main.content {
 .background {
    position: relative;
    inline-size: 100%;
+   block-size: 60%;
+   block-size: 60cqb;
+   min-block-size: 0;
+   overflow: visible;
    z-index: 0;
    display: grid;
    align-items: center;
@@ -187,7 +192,6 @@ main.content {
    width: 100%;
    object-fit: contain;
    transform-origin: center center;
-   mix-blend-mode: var(--blend-mode, normal);
 }
 
 .background svg {
@@ -195,6 +199,7 @@ main.content {
    height: var(--space-l-xl);
    fill: currentcolor;
    margin-inline: auto;
+   margin-block-end: var(--space-m);
 }
 
 .game-stat {
