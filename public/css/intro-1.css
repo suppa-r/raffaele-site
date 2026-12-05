@@ -77,8 +77,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   display: block;
   object-fit: cover;
   background-color: var(--base-color);
-  width: clamp(1.3125rem, 1.125rem + 1.5vw, 2.8rem);
-  height: clamp(1.3125rem, 1.125rem + 1.5vw, 2.8rem);
+  width: var(--space-xl-2xl);
+  height: var(--space-xl-2xl);
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 0 0.5rem var(--text-color);

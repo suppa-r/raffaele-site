@@ -239,7 +239,7 @@ function updateIntroWelcomeImage(resolvedTheme) {
     image.src =
       resolvedTheme === "light"
         ? "images/squooshed/light-welcome.png"
-        : "images/squooshed/welcome-dark.png";
+        : "images/squooshed/welcome-dark.jpg";
   });
 }
 
