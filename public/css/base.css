@@ -6,7 +6,7 @@
 The width still grows gradually;
 it reaches the new cap at a 4160px viewport */
     --max-inline-size: min(95vw, calc(30rem + 50vw), 160rem);
-    --page-inline-padding: clamp(0.75rem, 2vw, 2rem);
+    --page-inline-padding: clamp(0.5rem, 2vw, 2rem);
     --scroll-offset: max(3rem, env(safe-area-inset-top, 0px));
 }
 
