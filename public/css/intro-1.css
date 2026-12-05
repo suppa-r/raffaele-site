@@ -3,8 +3,8 @@
   --intro-nav-fade-in-duration: 0.4s;
   --intro-nav-fade-in-delay: 0.2s;
   --profile-title-inline-size: clamp(18rem, 42vw, 36rem);
-  --back-to-top-width: var(--space-2xl-3xl);
-  --back-to-top-height: var(--space-2xl-3xl);
+  --back-to-top-width: var(--space-xl-2xl);
+  --back-to-top-height: var(--space-xl-2xl);
 }
 
 .wrapper {
@@ -76,6 +76,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .logo img {
   display: block;
   object-fit: cover;
+  background-color: var(--base-color);
   width: clamp(1.3125rem, 1.125rem + 1.5vw, 2.8rem);
   height: clamp(1.3125rem, 1.125rem + 1.5vw, 2.8rem);
   border-radius: 50%;
@@ -515,14 +516,15 @@ footer {
   background-color: color-mix(in srgb, var(--text-color) 10%, transparent);
   box-shadow:
     0 0 0 0.0001px var(--text-color),
-    0 0 0.5rem var(--text-span),
-    0 0 1.5rem var(--text-span);
-  animation: back-to-top-spin-and-scale 1s infinite;
+    0 0 0.5rem var(--text-color),
+    0 0 1.5rem var(--text-color);
+  animation: back-to-top-scale 1s ease-in-out forwards;
+  padding: var(--space-xs);
 }
 
 .back-to-top svg {
   display: block;
-  width: 40%;
+  width: 35%;
   height: auto;
   margin-inline: auto;
 }
@@ -541,25 +543,25 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   pointer-events: auto !important;
 }
 
-@keyframes back-to-top-spin-and-scale {
+@keyframes back-to-top-scale {
   0% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 
   25% {
-    transform: scale(1) rotate(45deg);
+    transform: scale(0.8);
   }
 
   50% {
-    transform: scale(1) rotate(-45deg);
+    transform: scale(0.6);
   }
 
   75% {
-    transform: scale(1) rotate(45deg);
+    transform: scale(0.8);
   }
 
   100% {
-    transform: scale(1) rotate(0deg);
+    transform: scale(1);
   }
 }
 
@@ -621,7 +623,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .section-container-ryerson,
   .section-container-architecture {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 350px 1fr;
   }
 
   .row-img-early img {
@@ -629,11 +631,12 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   }
 
   .row-img-ryerson img {
-    max-inline-size: min(100%, 400px);
+    max-inline-size: min(100%, 275px);
   }
 
   .row-img-ryerson-title {
     font-size: var(--fs-2);
+    white-space: nowrap;
   }
 
   .back-to-top-inner {

@@ -235,13 +235,12 @@ function updateIntroThemeFavicon(resolvedTheme) {
 }
 
 function updateIntroWelcomeImage(resolvedTheme) {
-  const image = document.querySelector(".welcome-image");
-  if (image) {
+  document.querySelectorAll(".welcome-image, .logo-img").forEach((image) => {
     image.src =
       resolvedTheme === "light"
         ? "images/squooshed/light-welcome.png"
-        : "images/squooshed/dark-welcome.png";
-  }
+        : "images/squooshed/welcome-dark.png";
+  });
 }
 
 function applyIntroThemeState(resolvedTheme, theme, announce) {

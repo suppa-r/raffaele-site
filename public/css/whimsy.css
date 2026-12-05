@@ -1,21 +1,21 @@
 .btn[data-btn-type="whimsical"] {
   --border-default: oklch(from var(--text-color) l c h / 35%);
-  --main-color: var(--text-span);
+  --main-color: var(--text-color);
   --deco-size: 7px;
   --deco-timing: 1.5s;
   --deco-1-color: rgb(150 150 165);
   --deco-1-end-translate: 0 30px;
   --deco-1-end-offset: 80%;
-  --deco-2-color: rgb(118 166 200);
+  --deco-2-color: rgb(226, 232, 236);
   --deco-2-scale: 0.85;
   --deco-2-end-translate: 0 -30px;
   --deco-2-end-offset: 60%;
-  --deco-3-color: rgb(55 110 125);
+  --deco-3-color: rgb(217, 228, 231);
   --deco-3-speed-variation: 0.85;
   --deco-3-scale: 1.15;
   --deco-3-end-translate: 0 -10px;
   --deco-3-end-offset: 70%;
-  --deco-4-color: rgb(35 75 82);
+  --deco-4-color: rgb(214, 226, 228);
   --deco-4-speed-variation: 1.2;
   --deco-4-scale: 0.7;
   --deco-4-end-translate: -20px 50px;
@@ -59,7 +59,7 @@
 }
 
 [data-theme="light"] .btn[data-btn-type="whimsical"] {
-  --main-color: oklch(from var(--text-span) l c h / 1);
+  --main-color: oklch(from var(--text-color) l c h / 1);
   --deco-brightness: 1.05;
 }
 

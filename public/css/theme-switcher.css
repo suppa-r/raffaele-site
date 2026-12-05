@@ -80,8 +80,8 @@
     color: var(--text-color);
     box-shadow:
         0 0 0 0.0001px var(--text-color),
-        0 0 0.5rem var(--text-span),
-        0 0 1.5rem var(--text-span);
+        0 0 0.5rem var(--text-color),
+        0 0 1.5rem var(--text-color);
     transition:
         transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
