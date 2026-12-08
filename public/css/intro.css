@@ -12,36 +12,40 @@
 header {
     display: grid;
     grid-template-columns: 1fr auto;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding-inline: 0;
     z-index: 2002;
     position: relative;
     isolation: isolate;
     line-height: 1;
     background: transparent;
-    padding-block: var(--space-2xs-xs);
+    padding: var(--space-3xs-2xs) var(--space-m-l);
     letter-spacing: var(--letter-spacing-header);
     word-spacing: var(--word-spacing-header);
-}
-
-body[data-page="intro-1"] header {
-    opacity: 0;
-    transform: translateY(-18vh);
 }
 
 header::before {
     content: "";
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    opacity: 0;
+    inset-block: 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    box-sizing: border-box;
+    z-index: 0;
+    opacity: 1;
     border-radius: var(--space-xl-2xl);
     background: var(--gradient-header);
     -webkit-backdrop-filter: var(--backdrop-blur);
     backdrop-filter: var(--backdrop-blur);
     pointer-events: none;
     transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-inner,
+header nav {
+    position: relative;
+    z-index: 1;
 }
 
 body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="true"])::before {
