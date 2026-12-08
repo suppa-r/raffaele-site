@@ -14,12 +14,13 @@ header {
     grid-template-columns: 1fr auto;
     justify-content: space-between;
     align-items: center;
+    padding-inline: 0;
     z-index: 2002;
     position: relative;
     isolation: isolate;
     line-height: 1;
     background: transparent;
-    padding: var(--space-2xs-xs) var(--space-s-m);
+    padding-block: var(--space-2xs-xs);
     letter-spacing: var(--letter-spacing-header);
     word-spacing: var(--word-spacing-header);
 }
@@ -50,7 +51,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--space-2xs-xs);
+    gap: 0.5rem;
 }
 
 .logo {
@@ -83,7 +84,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-title span {
     font-family: var(--primary-font-secondary);
     font-style: italic;
-    margin-inline-end: var(--space-2xs-xs);
+    margin-inline-end: 0;
     color: var(--text-span);
 }
 /* ========================================================
