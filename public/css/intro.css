@@ -173,7 +173,6 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
     display: block !important;
     padding-inline-start: var(--space-xs);
     white-space: normal;
-    margin-block-start: var(--space-2xs);
 }
 
 .fancy-quote,
@@ -200,12 +199,12 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 
 .intro-single-line {
     letter-spacing: 0.03em;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .intro-single-line .text-break,
 .intro-single-line .fancy-quote-author {
-    padding-inline-start: 0.5em;
+    padding-inline-start: 0.2em;
 }
 
 .large {
@@ -252,8 +251,8 @@ footer {
     }
 
     .text-break {
-        padding-inline-start: var(--space-s);
-        margin-block-start: 0;
+        display: inline-block !important;
+        white-space: normal;
     }
 
     .wrapper-gradient-text {
