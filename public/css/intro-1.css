@@ -29,9 +29,19 @@ header {
   isolation: isolate;
   line-height: 1;
   background: transparent;
-  padding: var(--space-3xs-2xs) var(--space-s-m);
-  letter-spacing: var(--letter-spacing-header);
+  padding-inline: var(--space-4xs);
+  padding-block: var(--space-2xs-xs);
+  letter-spacing: var(--letter-spacing-small);
   word-spacing: var(--word-spacing-header);
+}
+
+body[data-page="intro-1"] header.site-header {
+  max-inline-size: 100%;
+
+}
+
+html.intro-1-nav-open body[data-page="intro-1"] header.site-header {
+  padding-inline: var(--space-3xs);
 }
 
 header::before {
@@ -64,9 +74,12 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 
 .header-inner {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: var(--space-2xs-xs);
+  gap: var(--space-4xs-3xs);
+}
+
+html.intro-1-nav-open body[data-page="intro-1"] .header-inner {
+  font-size: clamp(0.75rem, 0.85vw, 0.875rem);
 }
 
 .logo {
@@ -99,7 +112,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-title span {
   font-family: var(--primary-font-secondary);
   font-style: italic;
-  margin-inline-end: var(--space-2xs-xs);
+  margin-inline-end: 0;
   color: var(--text-span);
 }
 
@@ -598,6 +611,10 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 }
 
 @media (width >=48rem) {
+  body[data-page="intro-1"] header.site-header {
+    padding-inline: var(--space-l);
+  }
+
   main {
     align-self: stretch;
     grid-auto-flow: column;
