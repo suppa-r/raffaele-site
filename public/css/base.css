@@ -33,7 +33,6 @@ body {
     color: var(--text-color);
     font-family: var(--primary-font);
     font-size: var(--fs-0);
-    letter-spacing: var(--letter-spacing-body);
     text-rendering: optimizelegibility;
     -webkit-font-smoothing: antialiased;
     hyphens: auto;
@@ -162,6 +161,7 @@ h6 {
     line-height: 1.2;
     max-inline-size: var(--max-inline-size);
     margin-inline: auto;
+    letter-spacing: var(--letter-spacing-display);
 }
 
 h1,

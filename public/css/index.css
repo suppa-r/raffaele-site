@@ -17,14 +17,9 @@ header {
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: var(--space-2xs-xs);
-  z-index: 2002;
-  position: relative;
-  isolation: isolate;
   line-height: 1;
   background: transparent;
   padding-block-start: var(--space-2xs-xs);
-  letter-spacing: var(--letter-spacing-header);
-  word-spacing: var(--word-spacing-header);
 }
 
 .header-text-quote {
@@ -48,12 +43,12 @@ main {
   justify-items: center;
   gap: 0;
   margin-inline: auto;
-  letter-spacing: var(--letter-spacing-small);
-  word-spacing: var(--letter-spacing-small);
+
 }
 
 main>* {
   margin-block: var(--space-xs-s);
+  word-spacing: var(--letter-spacing-small);
 }
 
 .text-with-animation {
@@ -88,7 +83,6 @@ main>* {
   font-size: var(--fs-3);
   text-align: center;
   width: 100%;
-  letter-spacing: var(--letter-spacing-small);
   user-select: none;
 }
 

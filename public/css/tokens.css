@@ -388,15 +388,16 @@
                ========================================================== */
    --primary-font: "poiret_oneregular", sans-serif;
    --primary-font-secondary: "cormorant_uprightlight", sans-serif;
-   /* Fluid 320px -> 1280px ramps: tight on phones so display text
-      avoids wraps/line breaks, relaxing to the original desktop values */
-   --letter-spacing-small: clamp(0.0781rem, 0.0375rem + 0.2031vw, 0.2rem);
-   --letter-spacing-body: clamp(0.125rem, 0.0833rem + 0.2083vw, 0.25rem);
-   --letter-spacing-wide: clamp(0.1875rem, 0.0417rem + 0.7292vw, 0.625rem);
-   /* Tight at 320px (1px) so the nowrap header quote fits, up to 4px at 1280px */
-   --word-spacing-header: clamp(0.0625rem, 0.3125vw, 0.25rem);
-   --letter-spacing-header: clamp(0.0625rem, 0.3125vw, 0.25rem);
    --mix-blend-mode: normal;
    --transition-duration: 400ms;
    --reveal-duration: 4s;
+   /* =======================================================
+               letter and word spacing
+   ========================================================== */
+   --letter-spacing-normal: 0;
+   --letter-spacing-small: 0.015em;
+   --letter-spacing-wide: 0.08em;
+   --letter-spacing-display: -0.02em;
+   --word-spacing-normal: normal;
+   --word-spacing-header: 0.02em;
 }
