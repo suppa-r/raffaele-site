@@ -1,7 +1,7 @@
 .btn[data-btn-type="whimsical"] {
   --border-default: oklch(from var(--text-color) l c h / 35%);
   --main-color: var(--text-color);
-  --deco-size: 7px;
+  --deco-size: clamp(3px, 1vw, 7px);
   --deco-timing: 1.5s;
   --deco-1-color: rgb(150 150 165);
   --deco-1-end-translate: 0 30px;
@@ -167,7 +167,7 @@
 @media (hover: none) and (pointer: coarse) {
   .btn[data-btn-type="whimsical"] {
     /* Touch devices never resolve :hover, so a tap adds .is-playing to run the same effect. */
-    --deco-size: 9px;
+    --deco-size: clamp(3px, 1vw, 6px);
     --deco-timing: 1.8s;
 
     touch-action: manipulation;

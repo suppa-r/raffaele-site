@@ -29,7 +29,6 @@ header {
   isolation: isolate;
   line-height: 1;
   background: transparent;
-  padding-inline: var(--space-4xs);
   padding-block: var(--space-2xs-xs);
   letter-spacing: var(--letter-spacing-small);
   word-spacing: var(--word-spacing-header);
@@ -612,7 +611,11 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
 @media (width >=48rem) {
   body[data-page="intro-1"] header.site-header {
-    padding-inline: var(--space-l);
+    padding-inline-start: var(--space-l);
+  }
+
+  html.intro-1-nav-open body[data-page="intro-1"] header.site-header {
+    padding-inline: var(--space-s);
   }
 
   main {
