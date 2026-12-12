@@ -19,10 +19,9 @@ header {
     isolation: isolate;
     line-height: 1;
     background: transparent;
-    padding-block: var(--space-3xs-2xs);
-    letter-spacing: var(--letter-spacing-header);
+    padding-block: var(--space-2xs-xs);
+    letter-spacing: var(--letter-spacing-small);
     word-spacing: var(--word-spacing-header);
-    font-size: var(--fs-01);
 }
 
 header::before {
@@ -56,7 +55,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: 0.2rem;
+    gap: var(--space-2xs-xs);
 }
 
 .logo {
@@ -231,14 +230,7 @@ footer {
 
 @media (width >=48rem) {
     header {
-        font-size: var(--fs-0);
         justify-content: space-between;
-    }
-
-    .header-inner {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
     }
 
     .fancy-quote {
