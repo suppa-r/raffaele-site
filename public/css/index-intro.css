@@ -163,6 +163,7 @@ main.content {
    display: grid;
    container-type: size;
    align-items: center;
+   justify-content: center;
    opacity: 0;
    transform: translateY(8%);
    transition: opacity 180ms ease, transform var(--card-transition);
@@ -204,7 +205,7 @@ main.content {
 
 .game-stat {
    font-size: var(--fs-1);
-   font-weight: 600;
+   font-weight: 400;
    text-align: center;
    white-space: nowrap;
    margin-block-start: 20svh;
@@ -311,7 +312,7 @@ footer {
 
    .game-stat {
       font-size: var(--fs-2);
-      font-weight: 600;
+      font-weight: 400;
       text-align: center;
       white-space: nowrap;
       margin-block-start: 20svh;

@@ -434,13 +434,10 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 }
 
 .prose .small {
-  font-size: var(--fs-01);
-}
-
-.prose .smallest {
   font-size: var(--fs-02);
+  font-weight: 500;
+  line-height: 1.35;
 }
-
 
 .row-img-ryerson-title {
   text-align: center;

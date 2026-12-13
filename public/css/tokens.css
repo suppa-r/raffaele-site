@@ -265,7 +265,7 @@
 @property --fs-02 {
    syntax: '<length>';
    inherits: true;
-   initial-value: 10.1296px;
+   initial-value: 12px;
 }
 
 @property --fs-01 {
@@ -371,7 +371,7 @@
    /* =======================================================
            FONT SIZES
 ========================================================== */
-   --fs-02: clamp(0.6331rem, 0.7158rem + -0.1066vw, 0.6944rem);
+   --fs-02: clamp(0.75rem, 0.75rem + 0.08vw, 0.8125rem);
    --fs-01: clamp(0.8333rem, 0.8296rem + 0.0185vw, 0.844rem);
    --fs-0: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
    --fs-1: clamp(1.2rem, 1.0958rem + 0.5211vw, 1.4996rem);
