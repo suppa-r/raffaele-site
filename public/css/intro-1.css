@@ -34,10 +34,9 @@ header {
   word-spacing: var(--word-spacing-header);
 }
 
-body[data-page="intro-1"] header.site-header {
+/* body[data-page="intro-1"] header.site-header {
   max-inline-size: 100%;
-
-}
+} */
 
 html.intro-1-nav-open body[data-page="intro-1"] header.site-header {
   padding-inline: var(--space-3xs);
@@ -609,15 +608,28 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   }
 }
 
-@media (width >=48rem) {
-  body[data-page="intro-1"] header.site-header {
-    padding-inline-start: var(--space-l);
-  }
-
+@media (width >=48rem) and (width <64rem) {
   html.intro-1-nav-open body[data-page="intro-1"] header.site-header {
-    padding-inline: var(--space-s);
+    padding-inline: clamp(0.25rem, 1vw, 1rem);
   }
+}
 
+@media (width >=64rem) {
+  html.intro-1-nav-open body[data-page="intro-1"] header.site-header {
+    padding-inline: var(--page-inline-padding);
+  }
+}
+
+@media (width >=48rem) {
+  html.intro-1-nav-open body[data-page="intro-1"] .header-inner {
+    font-size: var(--fs-0);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+}
+
+@media (width >=48rem) {
   main {
     align-self: stretch;
     grid-auto-flow: column;

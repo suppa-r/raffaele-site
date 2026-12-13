@@ -362,6 +362,10 @@ function hideIntroContent() {
 }
 
 function initPage() {
+  if (document.body.classList.contains("page-entering")) {
+    return;
+  }
+
   if (introInitState === "running") {
     return;
   }

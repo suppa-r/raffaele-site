@@ -94,7 +94,7 @@ body[data-page="intro-1"] .nav-item svg {
   fill: var(--text-color);
 }
 
-@media (min-width: 48rem) {
+@media (width >= 54rem) {
   body[data-page="intro-1"] nav {
     block-size: auto;
     grid-column: 2;
@@ -109,7 +109,7 @@ body[data-page="intro-1"] .nav-item svg {
     justify-content: center;
     padding-inline-end: clamp(0.20rem, 4.2vw - 2.086rem, var(--space-m));
     gap: clamp(0.25rem, 1vw, var(--space-xs));
-    padding-block: var(--space-xs);
+    padding-block: 0;
   }
 
   body[data-page="intro-1"] .nav-item {
