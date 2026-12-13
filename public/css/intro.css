@@ -24,6 +24,13 @@ header {
     word-spacing: var(--word-spacing-header);
 }
 
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    html.js-intro-anim body[data-page="intro"] header {
+        opacity: 0;
+        transform: translateY(-18vh);
+    }
+}
+
 header::before {
     content: "";
     position: absolute;
