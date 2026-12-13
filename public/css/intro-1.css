@@ -34,10 +34,6 @@ header {
   word-spacing: var(--word-spacing-header);
 }
 
-/* body[data-page="intro-1"] header.site-header {
-  max-inline-size: 100%;
-} */
-
 header::before {
   content: "";
   position: absolute;
@@ -274,7 +270,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   word-break: keep-all;
   font-family: var(--primary-font-secondary);
   font-weight: 400;
-  color: var(--base-color);
+  color: transparent;
   border-radius: var(--space-l-xl);
   display: block;
   z-index: 1000;
@@ -296,7 +292,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   background-size: 200% 100%;
   animation: none;
   border-radius: var(--space-l-xl);
-  box-shadow: var(--shadow);
+box-shadow: 0 0 0.5rem var(--text-color);
   display: block;
   inline-size: 100%;
   max-inline-size: 100%;
