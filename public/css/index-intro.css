@@ -207,7 +207,7 @@ main.content {
    font-weight: 600;
    text-align: center;
    white-space: nowrap;
-   margin-block-start: 10svh;
+   margin-block-start: 20svh;
    animation: fade 2s ease-in-out infinite alternate;
 }
 
@@ -300,8 +300,21 @@ footer {
       --card-portrait-max-height: 30svh;
    }
 
+
+   .background svg {
+      width: var(--space-l-xl);
+      height: var(--space-l-xl);
+      fill: currentcolor;
+      margin-inline: auto;
+      margin-block-end: var(--space-xl);
+   }
+
    .game-stat {
       font-size: var(--fs-2);
+      font-weight: 600;
+      text-align: center;
+      white-space: nowrap;
       margin-block-start: 20svh;
+      animation: fade 2s ease-in-out infinite alternate;
    }
 }
