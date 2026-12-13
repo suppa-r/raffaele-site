@@ -259,6 +259,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   width: 100%;
   display: grid;
   place-items: center;
+  padding-block-start: var(--space-s-m);
 }
 
 .profile-title {
@@ -270,13 +271,15 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   word-break: keep-all;
   font-family: var(--primary-font-secondary);
   font-weight: 400;
-  color: transparent;
+  background: var(--gradient-header);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  backdrop-filter: var(--backdrop-blur);
+  background-size: 200% 100%;
   border-radius: var(--space-l-xl);
   display: block;
   z-index: 1000;
   isolation: isolate;
   margin-inline: auto;
-  padding-block-start: var(--space-s-m);
 }
 
 .profile-title span {
@@ -288,11 +291,8 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   white-space: nowrap;
   text-align: center;
   color: var(--text-color);
-  background: var(--gradient-header);
-  background-size: 200% 100%;
-  animation: none;
   border-radius: var(--space-l-xl);
-box-shadow: 0 0 0.5rem var(--text-color);
+  box-shadow: 0 0 0.5rem var(--text-color);
   display: block;
   inline-size: 100%;
   max-inline-size: 100%;
@@ -303,7 +303,7 @@ box-shadow: 0 0 0.5rem var(--text-color);
   padding-block: var(--space-2xs);
 }
 
-main>section[id]:target .profile-title span {
+main>section[id]:target .profile-title {
   animation: gradientAnimation 8s ease-in-out infinite;
 }
 
@@ -430,7 +430,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 }
 
 .prose .small {
-  font-size: var(--fs-02);
+  font-size: var(--fs-01);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -571,7 +571,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 ======================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  main>section[id]:target .profile-title span {
+  main>section[id]:target .profile-title {
     animation: none;
   }
 
