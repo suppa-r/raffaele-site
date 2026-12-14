@@ -340,67 +340,61 @@
    initial-value: 0.32px;
 }
 
-@property --word-spacing-normal {
-   syntax: '<length> | normal';
-   inherits: true;
-   initial-value: normal;
-}
-
-@property --step-02 {
+@property --fs-02 {
    syntax: '<length>';
    inherits: true;
    initial-value: 10.1296px;
 }
 
-@property --step-01 {
+@property --fs-01 {
    syntax: '<length>';
    inherits: true;
    initial-value: 13.504px;
 }
 
-@property --step-0 {
+@property --fs-0 {
    syntax: '<length>';
    inherits: true;
    initial-value: 17px;
 }
 
-@property --step-1 {
+@property --fs-1 {
    syntax: '<length>';
    inherits: true;
    initial-value: 20.4px;
 }
 
-@property --step-2 {
+@property --fs-2 {
    syntax: '<length>';
    inherits: true;
    initial-value: 24.48px;
 }
 
-@property --step-3 {
+@property --fs-3 {
    syntax: '<length>';
    inherits: true;
    initial-value: 29.376px;
 }
 
-@property --step-4 {
+@property --fs-4 {
    syntax: '<length>';
    inherits: true;
    initial-value: 35.2512px;
 }
 
-@property --step-5 {
+@property --fs-5 {
    syntax: '<length>';
    inherits: true;
    initial-value: 42.3008px;
 }
 
-@property --step-6 {
+@property --fs-6 {
    syntax: '<length>';
    inherits: true;
    initial-value: 50.7616px;
 }
 
-@property --step-7 {
+@property --fs-7 {
    syntax: '<length>';
    inherits: true;
    initial-value: 60.9136px;
@@ -437,8 +431,9 @@
    --space-17xl: clamp(19.125rem, 18.8199rem + 1.5254vw, 20.25rem);
    --space-18xl: clamp(20.1875rem, 19.8655rem + 1.6102vw, 21.375rem);
    --space-19xl: clamp(21.25rem, 20.911rem + 1.6949vw, 22.5rem);
-
-   /* One-up pairs */
+   /* =======================================================
+                  One-up pairs
+========================================================== */
    --space-5xs-4xs: clamp(0.125rem, 0.0911rem + 0.1695vw, 0.25rem);
    --space-4xs-3xs: clamp(0.1875rem, 0.1536rem + 0.1695vw, 0.3125rem);
    --space-3xs-2xs: clamp(0.25rem, 0.1653rem + 0.4237vw, 0.5625rem);
@@ -478,11 +473,9 @@
    --fs-5: clamp(2.6438rem, 2.0768rem + 2.8352vw, 4.7348rem);
    --fs-6: clamp(3.1726rem, 2.3214rem + 4.2561vw, 6.3115rem);
    --fs-7: clamp(3.8071rem, 2.558rem + 6.2456vw, 8.4132rem);
-
-
    /* =======================================================
                TYPOGRAPHY & TRANSITIONS
-               ========================================================== */
+ ========================================================== */
    --primary-font: "poiret_oneregular", sans-serif;
    --primary-font-secondary: "cormorant_uprightlight", sans-serif;
    --mix-blend-mode: normal;
@@ -490,7 +483,7 @@
    --reveal-duration: 4s;
    /* =======================================================
                letter and word spacing
-   ========================================================== */
+========================================================== */
    --letter-spacing-normal: 0;
    --letter-spacing-small: 0.015em;
    --letter-spacing-wide: 0.08em;
