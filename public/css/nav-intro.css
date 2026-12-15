@@ -66,7 +66,7 @@ body[data-page="intro"] nav ul {
   height: 100%;
   margin: 0;
   padding: 0;
-  background-color: #00000000;
+  background-color: transparent;
   overflow: hidden;
 }
 
@@ -128,11 +128,11 @@ body[data-page="intro"] .nav-links li a {
 }
 
 body[data-page="intro"] .nav-links li:nth-of-type(1) {
-  background-color: #7594a05d;
+  background-color: color-mix(in srgb, var(--text-span) 36%, transparent);
 }
 
 body[data-page="intro"] .nav-links li:nth-of-type(2) {
-  background-color: #2145535d;
+  background-color: color-mix(in srgb, var(--text-span) 36%, var(--base-color));
 }
 
 body[data-page="intro"] .slide-in-nav-item {
@@ -159,6 +159,7 @@ body[data-page="intro"] .open-overlay {
   background: transparent;
   border: 0;
   padding: 0;
+  color: var(--text-color);
 }
 
 body[data-page="intro"]:has(.open-overlay[aria-expanded="true"]) main,
@@ -251,92 +252,92 @@ Animation keyframes
 @keyframes animate-top-bar {
   0% {
     transform: translateY(0);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 
   60% {
     transform: translateY(5px);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 
   100% {
     transform: translateY(0);
-    background-color: #a0adb3;
+    background-color: color-mix(in srgb, var(--text-color) 65%, var(--base-color));
   }
 }
 
 @keyframes animate-bottom-bar {
   0% {
     transform: translateY(0);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 
   60% {
     transform: translateY(-5px);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 
   100% {
     transform: translateY(0);
-    background-color: #cfdadf;
+    background-color: color-mix(in srgb, var(--text-color) 45%, var(--base-color));
   }
 }
 
 @keyframes animate-middle-bar {
   0% {
     transform: translateY(0);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 
   100% {
     transform: translateY(0);
-    background-color: #e1e8eb;
+    background-color: color-mix(in srgb, var(--text-color) 25%, var(--base-color));
   }
 }
 
 @keyframes animate-out-top-bar {
   0% {
     transform: translateY(0);
-    background-color: #dde4e7
+    background-color: color-mix(in srgb, var(--text-color) 25%, var(--base-color));
   }
 
   60% {
     transform: translateY(5px);
-    background-color: #d6dfe2
+    background-color: color-mix(in srgb, var(--text-color) 35%, var(--base-color));
   }
 
   100% {
     transform: translateY(0);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 }
 
 @keyframes animate-out-bottom-bar {
   0% {
     transform: translateY(0);
-    background-color: #e2e8eb
+    background-color: color-mix(in srgb, var(--text-color) 20%, var(--base-color));
   }
 
   60% {
     transform: translateY(-5px);
-    background-color: #cfd8db;
+    background-color: color-mix(in srgb, var(--text-color) 45%, var(--base-color));
   }
 
   100% {
     transform: translateY(0);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 }
 
 @keyframes animate-out-middle-bar {
   0% {
     transform: translateY(0);
-    background-color: #e4e9eb
+    background-color: color-mix(in srgb, var(--text-color) 15%, var(--base-color));
   }
 
   100% {
     transform: translateY(0);
-    background-color: #ffffff;
+    background-color: var(--text-color);
   }
 }
 

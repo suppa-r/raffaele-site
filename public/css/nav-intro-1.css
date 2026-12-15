@@ -94,10 +94,13 @@ body[data-page="intro-1"] .nav-item svg {
   fill: var(--text-color);
 }
 
-@media (width >= 54rem) {
+@media (width >= 48rem) {
   body[data-page="intro-1"] nav {
     block-size: auto;
     grid-column: 2;
+    align-self: center;
+    display: grid;
+    align-items: center;
   }
 
   body[data-page="intro-1"] .nav-links {
@@ -151,6 +154,12 @@ body[data-page="intro-1"] .nav-item svg {
     flex-shrink: 0;
     width: clamp(1.125rem, 2.1vw, 1.5rem);
     height: clamp(1.125rem, 2.1vw, 1.5rem);
+  }
+}
+
+@media (width >= 75rem) {
+  body[data-page="intro-1"] .nav-links {
+    gap: var(--space-s-m);
   }
 }
 
