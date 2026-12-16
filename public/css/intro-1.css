@@ -56,6 +56,7 @@ header::before {
 header nav {
   position: relative;
   z-index: 1;
+  align-items: center;
 }
 
 body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="true"])::before {
@@ -455,8 +456,6 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 .img-container p {
   position: relative;
   z-index: 1;
-  /* width: 100%;
-  max-width: 80%; */
   text-align: center;
   margin: 0;
   padding: 0;
@@ -632,12 +631,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   }
 }
 
-@media (width >=48rem) and (width <64rem) {
-  body[data-page="intro-1"] header.site-header {
-    padding-inline: clamp(0.25rem, 1vw, 1rem);
-  }
-}
-
 @media (width >=48rem) {
   html.intro-1-nav-open body[data-page="intro-1"] .header-inner {
     font-size: var(--fs-0);
@@ -645,9 +638,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     justify-content: flex-start;
     align-items: center;
   }
-}
 
-@media (width >=48rem) {
   main {
     align-self: stretch;
     grid-auto-flow: column;
@@ -709,5 +700,19 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     width: 60%;
     height: auto;
     margin-inline: auto;
+  }
+}
+
+@media (width >=48rem) and (width <64rem) {
+  body[data-page="intro-1"] header.site-header {
+    padding-inline: clamp(0.25rem, 1vw, 1rem);
+    font-size: var(--fs-01);
+  }
+
+  html.intro-1-nav-open body[data-page="intro-1"] header.site-header .header-inner {
+    font-size: var(--fs-01);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
   }
 }
