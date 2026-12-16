@@ -1,0 +1,50 @@
+To generate true alpha-channel PNGs at 150×150 px and 400×400 px on your own computer, run the Python script below using the Pillow (PIL) library.
+
+1. Install Pillow
+
+Open your terminal or command prompt and install Pillow:
+bash
+pip install pillow
+Use code with caution.
+
+2. Run the Python Script
+
+Save your original image (with the solid white circle background) as input.png in the same folder as this script, then run the code:
+python
+from PIL import Image, ImageOps
+
+# 1. Load the original image and convert to grayscale
+img = Image.open("input.png").convert("L")
+
+# 2. Crop to the inner circle area (removes the outer blue border)
+width, height = img.size
+margin = int(width * 0.12)
+cropped = img.crop((margin, margin, width - margin, height - margin))
+
+# 3. Create an alpha mask: dark strokes become opaque, light background becomes transparent
+# Thresholding cleans up light shadows while keeping smooth anti-aliased edges
+mask = ImageOps.invert(cropped).point(lambda p: 0 if p < 80 else min(255, int((p - 80) * 1.8)))
+
+# 4. Build a pure black (#000000) RGBA image using the alpha mask
+rgba = Image.new("RGBA", cropped.size, (0, 0, 0, 0))
+rgba.putalpha(mask)
+
+# 5. Resize with high-quality Lanczos resampling and save exact PNGs
+for size in (150, 400):
+    resized = rgba.resize((size, size), Image.Resampling.LANCZOS)
+    resized.save(f"welcome-sun-black-transparent-{size}x{size}.png", "PNG")
+Use code with caution.
+
+How It Works
+
+• Grayscale & Crop (Steps 1–2): Removes the dark outer border so only the white circle with the dark lettering remains.
+• Alpha Mask (Step 3): Inverts brightness values so dark ink becomes opaque (255) and the white background becomes fully transparent (0).
+• RGBA Export (Steps 4–5): Applies that transparency mask to a pure black layer and resizes cleanly using Lanczos filtering.
+(Tip: Change (0, 0, 0, 0) in Step 4 to (255, 255, 255, 0) if you ever want to export the pure white version instead.)
+If you'd like the script modified to auto-crop all extra transparent padding around the graphic or batch-process a folder of images, let me know!
+ 
+
+
+
+
+

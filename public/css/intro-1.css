@@ -420,13 +420,51 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   padding-block: 0;
 }
 
-.img-early {
-  display: block;
-  height: auto;
+.img-container {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--text-color);
   border-radius: 50%;
-  max-inline-size: 175px;
-  padding-block: var(--space-xs-s);
+  isolation: isolate;
+  inline-size: min(170px, 100%);
+  aspect-ratio: 1;
+  text-align: center;
+  font-size: var(--fs-0);
+  font-weight: 500;
+  line-height: 1.35;
+  box-shadow: 0 0 0.5rem var(--text-color);
+  margin-block: var(--space-s-m);
+  overflow: hidden;
   margin-inline: auto;
+
+}
+
+.img-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/28.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.img-container p {
+  position: relative;
+  z-index: 1;
+  /* width: 100%;
+  max-width: 80%; */
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-wrap: pretty;
+  transform: translateY(var(--space-l-xl));
+  transition: transform 0.3s ease-in-out;
 }
 
 .prose .small {
@@ -454,6 +492,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   height: auto;
   border-radius: 50%;
   max-inline-size: 200px;
+  margin-inline: auto;
 }
 
 /* ========================================================
@@ -642,8 +681,14 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     grid-template-columns: 350px 1fr;
   }
 
-  .row-img-early img {
-    max-inline-size: min(100%, 250px);
+  .img-container {
+    inline-size: min(275px, 100%);
+    margin-block-end: 0;
+  }
+
+  .img-container p {
+    width: 100%;
+    max-width: 80%;
   }
 
   .row-img-ryerson img {

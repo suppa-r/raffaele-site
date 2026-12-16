@@ -1,0 +1,65 @@
+Industry standards don’t prescribe one universal spacing value. The key is to scale spacing proportionally with type size and only depart from normal spacing when needed for a specific role.
+
+### Recommended defaults
+
+| Token | Typical range | Best practice |
+|---|---:|---|
+| Body letter-spacing | `0` to `0.01em` | Usually `normal` |
+| Small text letter-spacing | `0.01em` to `0.025em` | Slightly open tracking improves 12–14 px readability |
+| Uppercase/labels | `0.05em` to `0.12em` | Use semantically, not for every heading |
+| Display/headline letter-spacing | `-0.03em` to `0em` | Slight negative spacing for very large text |
+| Word spacing | `normal` | Rarely customize |
+| Quote/header word spacing | `0.02em` to `0.04em` | Only where layout requires it |
+
+WCAG 1.4.12 is a useful accessibility floor, not a default: users must be able to override styles to approximately:
+
+- Letter spacing: **`0.12em`**
+- Word spacing: **`0.16em`**
+- Line height: **`1.5em`**
+- Paragraph spacing: **`2em`**
+
+### How this applies to your tokens
+
+- `--letter-spacing-small: clamp(0.0781rem, 0.0375rem + 0.2031vw, 0.2rem);`  
+  This is roughly **1.25–3.2 px**. At a 16 px root it works out to **~0.078–0.2 em**, which is excessively wide for body/small text. The WCAG minimum is 0.12em for text spacing overrides, but that is not a sensible default.
+
+- `--letter-spacing-body: clamp(0.125rem, 0.0833rem + 0.2083vw, 0.25rem);`  
+  At 16 px root this is **2–4 px**, or approximately **0.125–0.25 em**—also unusually wide for normal body copy.
+
+- `--letter-spacing-wide: clamp(0.1875rem, 0.0417rem + 0.7292vw, 0.625rem);`  
+  This is **3–10 px**, or up to **0.625 em**. It may suit very short uppercase labels or decorative text, but not paragraph content.
+
+- `--word-spacing-header: clamp(0.0625rem, 0.3125vw,...);`  
+  `1–4 px` is layout-dependent. Word spacing should generally be `normal` rather than increased artificially, since it can reduce readability and harm wrapping.
+
+### Safer approach
+
+Prefer `em` units tied to each element’s type size:
+
+```css
+:--letter-spacing-normal {
+  letter-spacing: 0;
+}
+
+:--letter-spacing-small {
+  letter-spacing: 0.015em;
+}
+
+:--letter-spacing-wide {
+  letter-spacing: 0.08em;
+}
+
+:--letter-spacing-display {
+  letter-spacing: -0.02em;
+}
+
+:--word-spacing-normal {
+  word-spacing: normal;
+}
+
+:--word-spacing-header {
+  word-spacing: 0.02em;
+}
+```
+
+Let the text role determine the spacing rather than the viewport. Add responsive adjustments only when measuring a real layout problem—for example, a header that would otherwise overflow. For an accessibility-safe implementation, preserve user text-spacing overrides instead of using `!important` or fixed pixel spacing.
