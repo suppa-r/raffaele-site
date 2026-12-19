@@ -9,9 +9,17 @@
 }
 
 @font-face {
-  font-family: "poiret_oneregular";
+  font-family: "Poiret One Regular";
   src: url("../fonts/Woff2/poiretone-regular-webfont.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Poiret One Italic";
+  src: url("../fonts/Woff2/poiretone-italic-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
