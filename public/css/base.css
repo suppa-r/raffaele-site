@@ -16,10 +16,8 @@ it reaches the new cap at a 4160px viewport */
 
 }
 
-html,
-body {
+html {
     interpolate-size: allow-keywords;
-    overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: no-preference) {

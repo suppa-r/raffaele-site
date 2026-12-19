@@ -161,9 +161,17 @@ main.content {
    inset: 0;
    z-index: 2;
    display: grid;
-   container-type: size;
-   align-items: center;
    justify-content: center;
+   align-items: center;
+   text-align: center;
+   padding: var(--space-m);
+   border-radius: var(--card-radius);
+   background: var(--color-background);
+   color: var(--color-text);
+   box-shadow: var(--shadow-elevation-medium);
+   transform-origin: center;
+   container-type: size;
+   row-gap: var(--space-s-m);
    opacity: 0;
    transform: translateY(8%);
    transition: opacity 180ms ease, transform var(--card-transition);
@@ -208,7 +216,6 @@ main.content {
    font-weight: 400;
    text-align: center;
    white-space: nowrap;
-   margin-block-start: 20svh;
    animation: fade 2s ease-in-out infinite alternate;
 }
 
@@ -312,10 +319,5 @@ footer {
 
    .game-stat {
       font-size: var(--fs-2);
-      font-weight: 400;
-      text-align: center;
-      white-space: nowrap;
-      margin-block-start: 20svh;
-      animation: fade 2s ease-in-out infinite alternate;
    }
 }
