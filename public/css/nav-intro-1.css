@@ -53,7 +53,9 @@ body[data-page="intro-1"] .nav-item {
 
 body[data-page="intro-1"] .nav-item a,
 body[data-page="intro-1"] .nav-item .nav-close {
-  font-family: var(--primary-font-secondary);
+  font-family: var(--primary-font);
+  font-style: italic;
+  font-weight: 100;
   display: flex;
   flex: 0 0 100%;
   inline-size: 100%;

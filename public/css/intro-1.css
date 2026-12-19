@@ -417,7 +417,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 }
 
 .prose>*+* {
-  margin-block-start: var(--prose-flow, var(--space-3xs-2xs));
+  margin-block-start: var(--prose-flow, var(--space-2xs-xs));
   padding-block: 0;
 }
 
@@ -458,15 +458,14 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   line-height: 1.35;
   margin: 0;
   padding: 0;
-  overflow-wrap: anywhere;
   white-space: normal;
-  text-wrap: pretty;
+  overflow-wrap: anywhere;
   transform: translateY(var(--space-l-xl));
   transition: transform 0.3s ease-in-out;
 }
 
-.img-container + p {
-  margin-block-start: 0;
+.img-container+p {
+  margin-block-start: var(--space-2xs-xs);
 }
 
 .prose .small {
@@ -673,11 +672,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .section-container-architecture {
     display: grid;
     grid-template-columns: 350px 1fr;
-  }
-
-  .img-container p {
-    width: 100%;
-    max-width: 80%;
   }
 
   .row-img-ryerson img {
