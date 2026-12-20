@@ -162,7 +162,6 @@ main.content {
    z-index: 2;
    display: grid;
    justify-content: center;
-   align-items: center;
    text-align: center;
    padding: var(--space-m);
    border-radius: var(--card-radius);
@@ -186,6 +185,7 @@ main.content {
    overflow: visible;
    z-index: 0;
    display: grid;
+   justify-content: center;
    align-items: center;
    background: transparent;
    opacity: 0;
@@ -308,12 +308,7 @@ footer {
       --card-portrait-max-height: 30svh;
    }
 
-
    .background svg {
-      width: var(--space-l-xl);
-      height: var(--space-l-xl);
-      fill: currentcolor;
-      margin-inline: auto;
       margin-block-end: var(--space-xl);
    }
 

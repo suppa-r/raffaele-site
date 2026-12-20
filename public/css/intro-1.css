@@ -417,7 +417,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 }
 
 .prose>*+* {
-  margin-block-start: var(--prose-flow, var(--space-2xs-xs));
+  margin-block-start: var(--prose-flow, var(--space-4xs-3xs));
   padding-block: 0;
 }
 
