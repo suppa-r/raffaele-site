@@ -93,8 +93,9 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .header-title span {
-    font-family: var(--primary-font-secondary);
-    font-style: italic;
+    font-family: var(--secondary-font);
+    font-style: var(--secondary-font-style);
+    font-weight: var(--secondary-font-weight);
     margin-inline-end: 0;
     color: var(--text-span);
 }
@@ -125,9 +126,9 @@ main {
     place-content: center;
     justify-content: center;
     text-align: center;
-    font-family: var(--primary-font-secondary);
+    font-family: var(--secondary-font);
     font-size: var(--fs-4);
-    font-weight: 400;
+    font-weight: var(--secondary-font-weight);
     letter-spacing: var(--letter-spacing-small);
     white-space: nowrap;
     margin-inline: auto;
@@ -183,7 +184,7 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 
 .fancy-quote,
 .fancy-quote-author {
-    font-family: var(--primary-font-secondary);
+    font-family: var(--secondary-font);
     font-style: italic;
 }
 
@@ -214,7 +215,7 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .large {
-    font-family: var(--primary-font-secondary);
+    font-family: var(--secondary-font);
     font-size: var(--fs-2);
 }
 

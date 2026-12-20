@@ -3,8 +3,8 @@
   --intro-nav-fade-in-duration: 0.4s;
   --intro-nav-fade-in-delay: 0.2s;
   --profile-title-inline-size: clamp(18rem, 42vw, 36rem);
-  --back-to-top-width: var(--space-xl-2xl);
-  --back-to-top-height: var(--space-xl-2xl);
+  --back-to-top-width: var(--space-2xl-3xl);
+  --back-to-top-height: var(--space-2xl-3xl);
 }
 
 .wrapper {
@@ -97,7 +97,6 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .header-title span {
-  font-family: var(--primary-font-secondary);
   font-style: italic;
   margin-inline-end: 0;
   color: var(--text-span);
@@ -145,8 +144,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .intro-1-page-title svg {
-  width: var(--space-xl-2xl);
-  height: var(--space-xl-2xl);
+  width: var(--space-2xl-3xl);
+  height: var(--space-2xl-3xl);
   fill: currentcolor;
   margin-block-start: var(--space-s-m);
 }
@@ -163,9 +162,10 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .intro-1-page-title-trigger .title-emphasis {
   display: block;
   padding-inline-start: 0;
-  font-family: var(--primary-font-secondary);
+  font-family: var(--secondary-font);
+  font-weight: var(--secondary-font-weight);
   font-size: var(--fs-3);
-  font-style: italic;
+  font-style: var(--secondary-font-style);
   padding-block-start: var(--stack-gap, var(--space-5xs-4xs));
 }
 
@@ -270,8 +270,9 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   text-align: center;
   white-space: nowrap;
   word-break: keep-all;
-  font-family: var(--primary-font-secondary);
-  font-weight: 400;
+  font-family: var(--secondary-font);
+  font-weight: var(--secondary-font-weight);
+  font-style: var(--secondary-font-style);
   background: var(--gradient-header);
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
@@ -557,7 +558,7 @@ footer {
     0 0 0.5rem var(--text-color),
     0 0 1.5rem var(--text-color);
   animation: back-to-top-scale 1s ease-in-out forwards;
-  padding: var(--space-xs);
+  padding: 0;
 }
 
 .back-to-top svg {
@@ -659,9 +660,9 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .intro-1-page-title-trigger .title-emphasis {
     display: inline-block;
     padding-inline-start: var(--space-3xs-2xs);
-    font-family: var(--primary-font-secondary);
+    font-family: var(--secondary-font);
     font-size: var(--fs-3);
-    font-style: italic;
+    font-style: var(--secondary-font-style);
   }
 
   .section-container,
@@ -681,12 +682,12 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   }
 
   .back-to-top-inner {
-    padding: var(--space-3xs);
+    padding: 0;
   }
 
   .back-to-top svg {
     display: block;
-    width: 60%;
+    width: 50%;
     height: auto;
     margin-inline: auto;
   }

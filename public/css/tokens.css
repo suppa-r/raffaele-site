@@ -476,10 +476,12 @@
    /* =======================================================
                TYPOGRAPHY & TRANSITIONS
  ========================================================== */
-   --primary-font: 'Montserrat', sans-serif;
-   --font-weight: 400;
-   --font-style: italic;
-   --primary-font-secondary: 'Cormorant Upright', sans-serif;
+   --primary-font: "montserratthin_italic", sans-serif;
+   --primary-font-weight: 500;
+   --primary-font-style: italic;
+   --secondary-font: "cormorant_uprightlight", sans-serif;
+   --secondary-font-weight: 300;
+   --secondary-font-style: normal;
    --mix-blend-mode: normal;
    --transition-duration: 400ms;
    --reveal-duration: 4s;

@@ -30,8 +30,8 @@ body {
     background-color: var(--base-color);
     color: var(--text-color);
     font-family: var(--primary-font);
-    font-weight: var(--font-weight);
-    font-style: var(--font-style);
+    font-weight: var(--primary-font-weight);
+    font-style: var(--primary-font-style);
     font-size: var(--fs-0);
     text-rendering: optimizelegibility;
     -webkit-font-smoothing: antialiased;
@@ -119,8 +119,8 @@ main>p {
     background: var(--text-color);
     border-radius: 0 0 0.4rem 0.4rem;
     text-decoration: none;
-    font-family: var(--primary-font-secondary);
-    font-weight: 400;
+    font-family: var(--primary-font);
+    font-weight: var(--primary-font-weight);
     letter-spacing: 0.04em;
     opacity: 0;
     pointer-events: none;
