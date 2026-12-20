@@ -417,7 +417,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 }
 
 .prose>*+* {
-  margin-block-start: var(--prose-flow, var(--space-4xs-3xs));
+  margin-block-start: var(--prose-flow, var(--space-2xs-xs));
   padding-block: 0;
 }
 
@@ -450,17 +450,14 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 
 .img-container p {
   position: relative;
-  z-index: 1;
-  color: var(--text-color);
-  text-align: center;
-  font-size: var(--fs-0);
+  z-index: 1000;
+  font-size: var(--fs-01);
   font-weight: 500;
   line-height: 1.35;
   margin: 0;
   padding: 0;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  transform: translateY(var(--space-l-xl));
+  white-space: nowrap;
+  transform: translateY(var(--space-m-l));
   transition: transform 0.3s ease-in-out;
 }
 
