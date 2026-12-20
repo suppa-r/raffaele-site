@@ -32,6 +32,7 @@ header {
   padding-block: var(--space-2xs-xs);
   letter-spacing: var(--letter-spacing-small);
   word-spacing: var(--word-spacing-header);
+  font-size: var(--fs-01);
 }
 
 header::before {
@@ -162,11 +163,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .intro-1-page-title-trigger .title-emphasis {
   display: block;
   padding-inline-start: 0;
-  font-family: var(--secondary-font);
-  font-weight: var(--secondary-font-weight);
   font-size: var(--fs-3);
-  font-style: var(--secondary-font-style);
-  padding-block-start: var(--stack-gap, var(--space-5xs-4xs));
+  padding-block-start: var(--stack-gap, var(--space-4xs-3xs));
 }
 
 ::view-transition-old(intro1-page-title) {
@@ -270,9 +268,6 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   text-align: center;
   white-space: nowrap;
   word-break: keep-all;
-  font-family: var(--secondary-font);
-  font-weight: var(--secondary-font-weight);
-  font-style: var(--secondary-font-style);
   background: var(--gradient-header);
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
@@ -410,6 +405,15 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   visibility: hidden;
 }
 
+.prose>*+*,
+.prose p .line+.line {
+  margin-block-start: var(--prose-flow, var(--space-2xs));
+}
+
+.prose>*+* {
+  padding-block: 0;
+}
+
 .prose {
   display: grid;
   max-inline-size: min(100%, 75ch);
@@ -417,27 +421,22 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   align-content: center;
 }
 
-.prose>*+* {
-  margin-block-start: var(--prose-flow, var(--space-2xs-xs));
-  padding-block: 0;
-}
-
-.img-container {
+.prose .img-container {
   position: relative;
   display: grid;
   place-items: center;
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
-  margin-block: var(--space-m-l);
-  inline-size: min(clamp(170px, 26vw, 200px), 100%);
+  margin-block: var(--space-s-m);
+  inline-size: min(clamp(180px, 26vw, 200px), 100%);
   aspect-ratio: 1;
   box-shadow: 0 0 0.5rem var(--text-color);
   overflow: hidden;
   margin-inline: auto;
 }
 
-.img-container::before {
+.prose .img-container::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -449,7 +448,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   z-index: 0;
 }
 
-.img-container p {
+.prose .img-container p {
   position: relative;
   z-index: 1000;
   font-size: var(--fs-01);
@@ -462,8 +461,8 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   transition: transform 0.3s ease-in-out;
 }
 
-.img-container+p {
-  margin-block-start: var(--space-2xs-xs);
+.prose .img-container+p {
+  margin-block-start: var(--space-3xs-2xs);
 }
 
 .prose .small {
@@ -632,6 +631,10 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 }
 
 @media (width >=48rem) {
+  header {
+    font-size: var(--fs-0);
+  }
+
   html.intro-1-nav-open body[data-page="intro-1"] .header-inner {
     font-size: var(--fs-0);
     display: flex;
@@ -673,7 +676,9 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   }
 
   .row-img-ryerson img {
-    max-inline-size: min(100%, 200px);
+    max-inline-size: min(100%, 400px);
+    height: auto;
+    align-self: center;
   }
 
   .row-img-ryerson-title {
