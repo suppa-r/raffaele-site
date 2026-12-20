@@ -25,6 +25,8 @@
 main.content {
    display: grid;
    justify-content: center;
+   align-items: center;
+   inline-size: 100%;
 }
 
 .game {
@@ -57,8 +59,15 @@ main.content {
 
 .front {
    display: grid;
-   row-gap: var(--space-s-m);
+   justify-content: center;
    align-items: center;
+   text-align: center;
+   padding: var(--space-m);
+   border-radius: var(--card-radius);
+   background: var(--color-background);
+   color: var(--color-text);
+   box-shadow: var(--shadow-elevation-medium);
+   row-gap: var(--space-s-m);
    position: relative;
    block-size: 100%;
    pointer-events: none;
@@ -161,7 +170,7 @@ main.content {
    inset: 0;
    z-index: 2;
    display: grid;
-   justify-content: center;
+   place-items: center;
    text-align: center;
    padding: var(--space-m);
    border-radius: var(--card-radius);
@@ -179,8 +188,8 @@ main.content {
 .background {
    position: relative;
    inline-size: 100%;
-   block-size: 25%;
-   block-size: 25cqb;
+   block-size: 100%;
+   block-size: 100cqb;
    min-block-size: 0;
    overflow: visible;
    z-index: 0;
@@ -208,7 +217,6 @@ main.content {
    height: var(--space-l-xl);
    fill: currentcolor;
    margin-inline: auto;
-   margin-block-end: var(--space-m);
 }
 
 .game-stat {
@@ -308,11 +316,7 @@ footer {
       --card-portrait-max-height: 30svh;
    }
 
-   .background svg {
-      margin-block-end: var(--space-xl);
-   }
-
-   .game-stat {
+.game-stat {
       font-size: var(--fs-2);
    }
 }
