@@ -39,6 +39,13 @@ body {
     line-height: 1.5;
 }
 
+
+.secondary-text {
+    font-family: var(--secondary-font);
+    font-weight: var(--secondary-font-weight);
+    font-style: var(--secondary-font-style);
+}
+
 .wrapper {
     position: relative;
     min-block-size: 100vh;
