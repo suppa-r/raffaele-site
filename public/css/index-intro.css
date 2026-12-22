@@ -62,12 +62,12 @@ main.content {
    justify-content: center;
    align-items: center;
    text-align: center;
-   padding: var(--space-m);
+   padding: var(--padding-m);
    border-radius: var(--card-radius);
    background: var(--color-background);
    color: var(--color-text);
    box-shadow: var(--shadow-elevation-medium);
-   row-gap: var(--space-s-m);
+   row-gap: var(--padding-s-m);
    position: relative;
    block-size: 100%;
    pointer-events: none;
@@ -159,8 +159,8 @@ main.content {
 }
 
 .stats svg {
-   width: var(--space-l-xl);
-   height: var(--space-l-xl);
+   width: var(--padding-l-xl);
+   height: var(--padding-l-xl);
    fill: currentcolor;
    margin-inline: auto;
 }
@@ -172,14 +172,14 @@ main.content {
    display: grid;
    place-items: center;
    text-align: center;
-   padding: var(--space-m);
+   padding: var(--padding-m);
    border-radius: var(--card-radius);
    background: var(--color-background);
    color: var(--color-text);
    box-shadow: var(--shadow-elevation-medium);
    transform-origin: center;
    container-type: size;
-   row-gap: var(--space-s-m);
+   row-gap: var(--padding-s-m);
    opacity: 0;
    transform: translateY(8%);
    transition: opacity 180ms ease, transform var(--card-transition);
@@ -213,8 +213,8 @@ main.content {
 }
 
 .background svg {
-   width: var(--space-l-xl);
-   height: var(--space-l-xl);
+   width: var(--padding-l-xl);
+   height: var(--padding-l-xl);
    fill: currentcolor;
    margin-inline: auto;
 }
@@ -312,11 +312,7 @@ footer {
 }
 
 @media (width >=48rem) {
-   :root {
-      --card-portrait-max-height: 30svh;
-   }
-
-.game-stat {
+   .game-stat {
       font-size: var(--fs-2);
    }
 }

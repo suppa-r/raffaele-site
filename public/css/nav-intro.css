@@ -75,7 +75,7 @@ body[data-page="intro"] nav ul {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: var(--space-xl-2xl);
+  gap: var(--padding-xl-2xl);
 }
 
 body[data-page="intro"] .nav-links {
@@ -90,11 +90,10 @@ body[data-page="intro"] .nav-links li {
   flex: 0 0 auto;
   inline-size: 60vw;
   aspect-ratio: 5 / 2;
-  margin: 0 var(--space-xs-s);
-  padding: 0 var(--space-xs-s);
+  margin: 0 var(--padding-xs-s);
+  padding: 0 var(--padding-xs-s);
   border-radius: 50%;
   text-align: center;
-  transition: all .2s linear;
 }
 
 body[data-page="intro"] .nav-links li a {
@@ -196,7 +195,6 @@ body[data-page="intro"] .open-overlay span {
   border-radius: 1px;
   transform-origin: center;
   transition: transform .2s ease, background-color .2s ease;
-  cursor: pointer;
   margin-top: 5px;
 }
 
@@ -341,7 +339,6 @@ Animation keyframes
   }
 }
 
-
 @media (min-width: 48rem) {
   body[data-page="intro"] nav {
     font-size: var(--fs-1);
@@ -361,8 +358,8 @@ Animation keyframes
     position: relative;
     flex: 0 1 clamp(18rem, 30vw, 24rem);
     min-inline-size: 18rem;
-    margin: var(--space-xs-s);
-    padding: var(--space-xs-s) var(--space-m-l);
+    margin: var(--padding-xs-s);
+    padding: var(--padding-xs-s) var(--padding-m-l);
   }
 
   body[data-page="intro"] .nav-links li a {
@@ -417,7 +414,7 @@ Animation keyframes
   }
 
   body[data-page="intro"] .nav-links li:hover a::after {
-    transform: translate(-50%, var(--space-xs-s));
+    transform: translate(-50%, var(--padding-xs-s));
     opacity: 1;
   }
 }

@@ -16,10 +16,10 @@ header {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: var(--space-2xs-xs);
+  gap: var(--padding-2xs-xs);
   line-height: 1;
   background: transparent;
-  padding-block-start: var(--space-2xs-xs);
+  padding-block-start: var(--padding-2xs-xs);
 }
 
 .header-text-quote {
@@ -47,7 +47,7 @@ main {
 }
 
 main>* {
-  margin-block: var(--space-xs-s);
+  margin-block: var(--padding-xs-s);
   word-spacing: var(--letter-spacing-body);
 }
 
@@ -145,7 +145,7 @@ main>* {
 
 @keyframes word-animation {
   0% {
-    top: var(--space-4xl-5xl);
+    top: var(--padding-4xl-5xl);
     opacity: 0;
   }
 
@@ -157,7 +157,7 @@ main>* {
 
 @keyframes word-animation-1 {
   0% {
-    bottom: var(--space-4xl-5xl);
+    bottom: var(--padding-4xl-5xl);
     opacity: 0;
   }
 

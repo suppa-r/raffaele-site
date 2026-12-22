@@ -3,8 +3,8 @@
   --intro-nav-fade-in-duration: 0.4s;
   --intro-nav-fade-in-delay: 0.2s;
   --profile-title-inline-size: clamp(18rem, 42vw, 36rem);
-  --back-to-top-width: var(--space-2xl-3xl);
-  --back-to-top-height: var(--space-2xl-3xl);
+  --back-to-top-width: var(--padding-2xl-3xl);
+  --back-to-top-height: var(--padding-2xl-3xl);
 }
 
 .wrapper {
@@ -29,7 +29,7 @@ header {
   isolation: isolate;
   line-height: 1;
   background: transparent;
-  padding-block: var(--space-2xs-xs);
+  padding-block: var(--padding-2xs-xs);
   letter-spacing: var(--letter-spacing-small);
   word-spacing: var(--word-spacing-header);
   font-size: var(--fs-01);
@@ -45,7 +45,7 @@ header::before {
   box-sizing: border-box;
   z-index: 0;
   opacity: 1;
-  border-radius: var(--space-xl-2xl);
+  border-radius: var(--padding-xl-2xl);
   background: var(--gradient-header);
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
@@ -67,7 +67,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--space-xs-s);
+  gap: var(--padding-xs-s);
 }
 
 .logo {
@@ -83,8 +83,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   display: block;
   object-fit: cover;
   background-color: var(--base-color);
-  width: var(--space-m-l);
-  height: var(--space-m-l);
+  width: var(--padding-m-l);
+  height: var(--padding-m-l);
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 0 0.5rem var(--text-color);
@@ -145,10 +145,10 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .intro-1-page-title svg {
-  width: var(--space-2xl-3xl);
-  height: var(--space-2xl-3xl);
+  width: var(--padding-2xl-3xl);
+  height: var(--padding-2xl-3xl);
   fill: currentcolor;
-  margin-block-start: var(--space-s-m);
+  margin-block-start: var(--padding-s-m);
 }
 
 .intro-1-page-title-trigger:focus-visible {
@@ -164,7 +164,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   display: block;
   padding-inline-start: 0;
   font-size: var(--fs-3);
-  padding-block-start: var(--stack-gap, var(--space-4xs-3xs));
+  padding-block-start: var(--stack-gap, var(--padding-4xs-3xs));
 }
 
 ::view-transition-old(intro1-page-title) {
@@ -246,7 +246,7 @@ main {
 }
 
 main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
-  gap: var(--space-xs-s);
+  gap: var(--padding-xs-s);
   position: absolute;
   inset-block: 0;
   inset-inline: var(--page-inline-padding);
@@ -258,7 +258,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   width: 100%;
   display: grid;
   place-items: center;
-  padding-block-start: var(--space-s-m);
+  padding-block-start: var(--padding-s-m);
 }
 
 .profile-title {
@@ -272,7 +272,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
   background-size: 200% 100%;
-  border-radius: var(--space-l-xl);
+  border-radius: var(--padding-l-xl);
   display: block;
   z-index: 1000;
   isolation: isolate;
@@ -288,7 +288,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   white-space: nowrap;
   text-align: center;
   color: var(--text-color);
-  border-radius: var(--space-l-xl);
+  border-radius: var(--padding-l-xl);
   box-shadow: 0 0 0.5rem var(--text-color);
   display: block;
   inline-size: 100%;
@@ -297,7 +297,7 @@ main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
   font-kerning: normal;
   margin-inline: auto;
   isolation: isolate;
-  padding-block: var(--space-2xs);
+  padding-block: var(--padding-2xs);
 }
 
 main>section[id]:target .profile-title {
@@ -392,7 +392,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   content: "scroll to read more";
   display: block;
   inline-size: 100%;
-  padding-block-end: var(--space-xs-s);
+  padding-block-end: var(--padding-xs-s);
   color: var(--text-color);
   background: transparent;
   line-height: 1;
@@ -407,7 +407,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
 
 .prose>*+*,
 .prose p .line+.line {
-  margin-block-start: var(--prose-flow, var(--space-2xs));
+  margin-block-start: var(--prose-flow, var(--padding-2xs));
 }
 
 .prose>*+* {
@@ -428,7 +428,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
-  margin-block: var(--space-s-m);
+  margin-block: var(--padding-s-m);
   inline-size: min(clamp(180px, 26vw, 200px), 100%);
   aspect-ratio: 1;
   box-shadow: 0 0 0.5rem var(--text-color);
@@ -457,12 +457,12 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   margin: 0;
   padding: 0;
   white-space: nowrap;
-  transform: translateY(var(--space-m-l));
+  transform: translateY(var(--padding-m-l));
   transition: transform 0.3s ease-in-out;
 }
 
 .prose .img-container+p {
-  margin-block-start: var(--space-3xs-2xs);
+  margin-block-start: var(--padding-3xs-2xs);
 }
 
 .prose .small {
@@ -475,14 +475,14 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   text-align: center;
   font-size: var(--fs-1);
   font-style: italic;
-  padding-block-end: var(--space-xs-s);
+  padding-block-end: var(--padding-xs-s);
 }
 
 .row-img-ryerson {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: var(--space-s-m);
+  gap: var(--padding-s-m);
 }
 
 .row-img-ryerson img {
@@ -662,7 +662,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   .intro-1-page-title-trigger .title-emphasis {
     display: inline-block;
-    padding-inline-start: var(--space-3xs-2xs);
+    padding-inline-start: var(--padding-3xs-2xs);
     font-family: var(--secondary-font);
     font-size: var(--fs-3);
     font-style: var(--secondary-font-style);
@@ -672,7 +672,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .section-container-ryerson,
   .section-container-architecture {
     display: grid;
-    grid-template-columns: 350px 1fr;
+    grid-template-columns: 21.875rem minmax(0, 1fr);
   }
 
   .row-img-ryerson img {
