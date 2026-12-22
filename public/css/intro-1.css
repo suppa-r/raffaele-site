@@ -434,7 +434,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 
 .prose>*+*,
 .prose p .line+.line {
-  margin-block-start: var(--prose-flow, var(--space-xs));
+  margin-block-start: var(--prose-flow, var(--space-2xs-xs));
 }
 
 .prose>*+* {
@@ -454,12 +454,6 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   margin-inline: auto;
 }
 
-@media (width <48rem) {
-  .img-container-intro {
-    inline-size: min(clamp(300px, 75vw, 500px), 100%);
-  }
-}
-
 .img-container-intro::before {
   content: "";
   position: absolute;
@@ -469,7 +463,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   background-size: cover;
   background-position: center;
   opacity: 0.7;
-  z-index: 0;
+  z-index: -10;
 }
 
 .img-container-intro p {
@@ -490,11 +484,12 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
-  inline-size: min(clamp(200px, 40vw, 300px), 100%);
+  inline-size: min(clamp(200px, 35vw, 300px), 100%);
   aspect-ratio: 1;
   overflow: hidden;
   margin-inline: auto;
   text-align: center;
+  box-shadow: 0 0 0.02rem var(--text-color);
 }
 
 .img-container-early::before {
@@ -505,8 +500,8 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  opacity: 0.6;
-  z-index: 0;
+  opacity: 0.5;
+  z-index: -10;
 }
 
 .img-container-early p {
@@ -516,14 +511,13 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   z-index: 1000;
   font-weight: 700;
   text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
+  transform: translateY(var(--padding-xl-2xl));
 }
 
 .large {
   font-family: var(--secondary-font);
   font-size: var(--fs-2);
 }
-
-
 
 .small {
   font-size: var(--fs-01);
@@ -743,7 +737,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .img-container-intro .large {
     font-size: var(--fs-3);
   }
-
 
   .row-img-ryerson img {
     max-inline-size: min(100%, 400px);
