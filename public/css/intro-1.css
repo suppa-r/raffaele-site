@@ -360,7 +360,7 @@ html.intro-1-nav-closing main>section[id] {
   min-block-size: 0;
   position: relative;
   scrollbar-width: thin;
-  scrollbar-color: var(--text-span) var(--base-color);
+  scrollbar-color: var(--text-color) var(--base-color);
 }
 
 .section-container {
@@ -378,16 +378,17 @@ html.intro-1-nav-closing main>section[id] {
 
 .section-container-intro::-webkit-scrollbar,
 .section-container-early::-webkit-scrollbar,
-.section-container-ryerson::-webkit-scrollbar .section-container-architecture::-webkit-scrollbar,
+.section-container-ryerson::-webkit-scrollbar,
+.section-container-architecture::-webkit-scrollbar,
 .section-container-contact::-webkit-scrollbar {
-  width: 0.6rem;
+  width: 0.2rem;
 }
 
 .section-container-intro::-webkit-scrollbar-track,
 .section-container-early::-webkit-scrollbar-track,
 .section-container-ryerson::-webkit-scrollbar-track,
 .section-container-architecture::-webkit-scrollbar-track,
-.section-container-contact::-webkit-scrollbar {
+.section-container-contact::-webkit-scrollbar-track {
   background: var(--base-color);
 }
 
@@ -396,9 +397,9 @@ html.intro-1-nav-closing main>section[id] {
 .section-container-ryerson::-webkit-scrollbar-thumb,
 .section-container-architecture::-webkit-scrollbar-thumb,
 .section-container-contact::-webkit-scrollbar-thumb {
-  border: 0.15rem solid var(--base-color);
+  border: 0.08rem solid var(--base-color);
   border-radius: 999px;
-  background: var(--text-span);
+  background: var(--text-color);
 }
 
 main>section[id]:has(> :is(.section-container, .section-container-intro, .section-container-early, .section-container-ryerson, .section-container-architecture, .section-container-contact)) {
@@ -467,8 +468,18 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  opacity: 1;
+  opacity: 0.7;
   z-index: 0;
+}
+
+.img-container-intro p {
+  font-size: var(--fs-01);
+  color: var(--text-color);
+  position: relative;
+  z-index: 1000;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
+  word-break: nowrap;
 }
 
 .img-container-early {
@@ -498,22 +509,21 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   z-index: 0;
 }
 
-.img-container-intro .large {
-  font-size: var(--fs-2);
-  font-family: var(--secondary-font);
-  font-weight: 100;
-  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
-}
-
-.img-container-intro p {
+.img-container-early p {
   font-size: var(--fs-01);
   color: var(--text-color);
   position: relative;
   z-index: 1000;
   font-weight: 700;
   text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
-  word-break: nowrap;
 }
+
+.large {
+  font-family: var(--secondary-font);
+  font-size: var(--fs-2);
+}
+
+
 
 .small {
   font-size: var(--fs-01);

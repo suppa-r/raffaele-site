@@ -4,6 +4,7 @@ body[data-page="intro-1"] nav {
   min-inline-size: 0;
   z-index: 3000;
   pointer-events: all;
+  --nav-link-font-size: clamp(0.875rem, 3.5vw, 1rem);
 }
 
 body[data-page="intro-1"] .nav-links {
@@ -46,13 +47,14 @@ body[data-page="intro-1"] .nav-item {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  inline-size: min(100vw, 8rem);
+  inline-size: min(100vw, 9rem);
   position: relative;
   pointer-events: all;
 }
 
 body[data-page="intro-1"] .nav-item a,
 body[data-page="intro-1"] .nav-item .nav-close {
+  font-size: var(--nav-link-font-size);
   font-family: var(--primary-font);
   font-style: var(--primary-font-style);
   font-weight: var(--primary-font-weight);
@@ -73,7 +75,6 @@ body[data-page="intro-1"] .nav-item a {
 
 body[data-page="intro-1"] .nav-item .nav-close {
   justify-content: center;
-  align-items: center;
   text-align: center;
   margin: 0;
   padding: 0;
@@ -81,11 +82,9 @@ body[data-page="intro-1"] .nav-item .nav-close {
   border: 0;
   color: inherit;
   background-color: transparent;
-  font-size: var(--fs-1);
 }
 
 body[data-page="intro-1"] .nav-item a span {
-  font-size: var(--fs-1);
   margin-inline: auto;
 }
 
@@ -97,13 +96,20 @@ body[data-page="intro-1"] .nav-item svg {
   fill: var(--text-color);
 }
 
-@media (width >=48rem) {
+@media (width >=48rem) and (width <75rem) {
+  body[data-page="intro-1"] nav {
+    --nav-link-font-size: clamp(1rem, 1.5vw, 1.125rem);
+  }
+}
+
+@media (width >=75rem) {
   body[data-page="intro-1"] nav {
     block-size: auto;
     grid-column: 2;
     align-self: center;
     display: grid;
     align-items: center;
+    --nav-link-font-size: clamp(0.875rem, 1vw, 1rem);
   }
 
   body[data-page="intro-1"] .nav-links {
@@ -114,7 +120,7 @@ body[data-page="intro-1"] .nav-item svg {
     flex-flow: row nowrap;
     justify-content: center;
     padding-inline-end: clamp(0.20rem, 4.2vw - 2.086rem, var(--space-m));
-    gap: clamp(0.25rem, 1vw, var(--padding-xs));
+    gap: var(--space-m-l);
     padding-block: 0;
   }
 
@@ -140,11 +146,6 @@ body[data-page="intro-1"] .nav-item svg {
     transition: background-size 0.3s ease;
   }
 
-  body[data-page="intro-1"] .nav-item a span,
-  body[data-page="intro-1"] .nav-item .nav-close {
-    font-size: clamp(0.920rem, 1.7vw, 1.125rem);
-  }
-
   body[data-page="intro-1"] .nav-item a:hover,
   body[data-page="intro-1"] .nav-item a:focus-visible,
   body[data-page="intro-1"] .nav-item a.is-current,
@@ -157,12 +158,6 @@ body[data-page="intro-1"] .nav-item svg {
     flex-shrink: 0;
     width: clamp(1.125rem, 2.1vw, 1.5rem);
     height: clamp(1.125rem, 2.1vw, 1.5rem);
-  }
-}
-
-@media (width >=75rem) {
-  body[data-page="intro-1"] .nav-links {
-    gap: var(--space-s-m);
   }
 }
 
