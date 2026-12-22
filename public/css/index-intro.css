@@ -62,12 +62,11 @@ main.content {
    justify-content: center;
    align-items: center;
    text-align: center;
-   padding: var(--padding-m);
    border-radius: var(--card-radius);
    background: var(--color-background);
    color: var(--color-text);
    box-shadow: var(--shadow-elevation-medium);
-   row-gap: var(--padding-s-m);
+   row-gap: var(--padding-m-l);
    position: relative;
    block-size: 100%;
    pointer-events: none;
@@ -76,6 +75,7 @@ main.content {
 
 .game .front picture {
    display: grid;
+   justify-content: center;
    align-items: center;
    position: relative;
    z-index: 1;
@@ -152,7 +152,7 @@ main.content {
 .stats {
    position: relative;
    display: grid;
-   align-items: center;
+   justify-content: center;
    z-index: 1;
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
@@ -168,20 +168,19 @@ main.content {
 .back {
    position: absolute;
    inset: 0;
-   z-index: 2;
+   z-index: 20;
    display: grid;
-   place-items: center;
+   justify-content: center;
+   align-items: center;
    text-align: center;
-   padding: var(--padding-m);
    border-radius: var(--card-radius);
    background: var(--color-background);
    color: var(--color-text);
    box-shadow: var(--shadow-elevation-medium);
    transform-origin: center;
    container-type: size;
-   row-gap: var(--padding-s-m);
    opacity: 0;
-   transform: translateY(8%);
+   transform: translate(0);
    transition: opacity 180ms ease, transform var(--card-transition);
 }
 
@@ -255,7 +254,7 @@ footer {
 
 .game:is(.is-revealed, :hover, :focus-visible) .back {
    opacity: 1;
-   transform: translateY(0);
+   transform: translate(0);
 }
 
 .game:is(.is-revealed, :hover, :focus-visible) .game-stat {
