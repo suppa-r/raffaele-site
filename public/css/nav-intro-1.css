@@ -1,3 +1,10 @@
+body[data-page="intro-1"] {
+  font-size: var(--fs-0);
+  font-family: var(--primary-font);
+  font-style: var(--primary-font-style);
+  font-weight: var(--primary-font-weight);
+}
+
 body[data-page="intro-1"] nav {
   block-size: 0;
   inline-size: 100%;
@@ -23,7 +30,7 @@ body[data-page="intro-1"] .nav-links {
   visibility: hidden;
   pointer-events: none;
   z-index: 4000;
-  gap: var(--padding-s);
+  gap: var(--padding-xs);
   transition:
     opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0.52s;
@@ -54,10 +61,6 @@ body[data-page="intro-1"] .nav-item {
 
 body[data-page="intro-1"] .nav-item a,
 body[data-page="intro-1"] .nav-item .nav-close {
-  font-size: var(--fs-0);
-  font-family: var(--primary-font);
-  font-style: var(--primary-font-style);
-  font-weight: var(--primary-font-weight);
   display: flex;
   flex: 0 0 100%;
   min-inline-size: 0;
@@ -100,7 +103,7 @@ body[data-page="intro-1"] .nav-item svg {
   }
 }
 
-@media (width >=75rem) {
+@media (width >=100rem) {
   body[data-page="intro-1"] nav {
     block-size: auto;
     grid-column: 2;
