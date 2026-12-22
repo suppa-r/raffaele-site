@@ -4,7 +4,7 @@ body[data-page="intro-1"] nav {
   min-inline-size: 0;
   z-index: 3000;
   pointer-events: all;
-  --nav-link-font-size: clamp(0.875rem, 3.5vw, 1rem);
+  font-size: var(--fs-0);
 }
 
 body[data-page="intro-1"] .nav-links {
@@ -47,22 +47,20 @@ body[data-page="intro-1"] .nav-item {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  inline-size: min(100vw, 9rem);
+  inline-size: min(100vw, var(--padding-7xl-8xl));
   position: relative;
   pointer-events: all;
 }
 
 body[data-page="intro-1"] .nav-item a,
 body[data-page="intro-1"] .nav-item .nav-close {
-  font-size: var(--nav-link-font-size);
+  font-size: var(--fs-0);
   font-family: var(--primary-font);
   font-style: var(--primary-font-style);
   font-weight: var(--primary-font-weight);
   display: flex;
   flex: 0 0 100%;
-  inline-size: 100%;
   min-inline-size: 0;
-  gap: var(--padding-2xs);
   justify-content: space-between;
   align-items: center;
   transition: none;
@@ -89,8 +87,8 @@ body[data-page="intro-1"] .nav-item a span {
 }
 
 body[data-page="intro-1"] .nav-item svg {
-  height: var(--padding-m);
-  width: var(--padding-m);
+  height: var(--padding-l);
+  width: var(--padding-l);
   object-fit: cover;
   border-radius: 50%;
   fill: var(--text-color);
@@ -98,7 +96,7 @@ body[data-page="intro-1"] .nav-item svg {
 
 @media (width >=48rem) and (width <75rem) {
   body[data-page="intro-1"] nav {
-    --nav-link-font-size: clamp(1rem, 1.5vw, 1.125rem);
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
   }
 }
 
@@ -109,7 +107,7 @@ body[data-page="intro-1"] .nav-item svg {
     align-self: center;
     display: grid;
     align-items: center;
-    --nav-link-font-size: clamp(0.875rem, 1vw, 1rem);
+    font-size: var(--fs-0);
   }
 
   body[data-page="intro-1"] .nav-links {
@@ -125,7 +123,6 @@ body[data-page="intro-1"] .nav-item svg {
   }
 
   body[data-page="intro-1"] .nav-item {
-    flex: 0 0 auto;
     inline-size: auto;
     min-inline-size: max-content;
   }
@@ -133,7 +130,7 @@ body[data-page="intro-1"] .nav-item svg {
   body[data-page="intro-1"] .nav-item a,
   body[data-page="intro-1"] .nav-item .nav-close {
     min-block-size: 1.5rem;
-    gap: clamp(0.30rem, 1vw - 0.125rem, var(--padding-2xs));
+    gap: clamp(0.30rem, 1vw - 0.125rem, var(--padding-3xs));
     padding-block: clamp(0.300rem, 0.7vw - 0.110rem, var(--padding-3xs));
     letter-spacing: normal;
     white-space: nowrap;
