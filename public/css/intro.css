@@ -112,7 +112,7 @@ main {
 
 .prose>*+*,
 .prose p .line+.line {
-    margin-block-start: var(--prose-flow, var(--padding-2xs));
+    margin-block-start: var(--prose-flow, var(--space-3xs-2xs));
 }
 
 .prose>*+* {
