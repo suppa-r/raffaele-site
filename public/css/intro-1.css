@@ -232,7 +232,7 @@ html.intro-1-nav-title-visible body:has(.intro-1-page-title-trigger[aria-expande
 ======================================================== */
 
 main,
-main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
+main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact) {
   display: grid;
   grid-auto-flow: row;
   align-self: stretch;
@@ -245,7 +245,7 @@ main {
   overflow: hidden;
 }
 
-main>section[id]:where(#early, #ryerson, #architecture, #stuff, #contact) {
+main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact) {
   gap: var(--padding-xs-s);
   position: absolute;
   inset-block: 0;
@@ -338,6 +338,7 @@ html.intro-1-nav-closing main>section[id] {
 }
 
 .section-container,
+.section-container-intro,
 .section-container-early,
 .section-container-ryerson,
 .section-container-architecture {
@@ -345,6 +346,7 @@ html.intro-1-nav-closing main>section[id] {
   overscroll-behavior-y: none;
 }
 
+.section-container-intro,
 .section-container-early,
 .section-container-ryerson {
   margin-inline: auto;
@@ -358,20 +360,24 @@ html.intro-1-nav-closing main>section[id] {
   scrollbar-color: var(--text-span) var(--base-color);
 }
 
+.section-container-intro,
 .section-container-early {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.section-container-intro::-webkit-scrollbar,
 .section-container-early::-webkit-scrollbar,
 .section-container-ryerson::-webkit-scrollbar {
   width: 0.6rem;
 }
 
+.section-container-intro::-webkit-scrollbar-track,
 .section-container-early::-webkit-scrollbar-track,
 .section-container-ryerson::-webkit-scrollbar-track {
   background: var(--base-color);
 }
 
+.section-container-intro::-webkit-scrollbar-thumb,
 .section-container-early::-webkit-scrollbar-thumb,
 .section-container-ryerson::-webkit-scrollbar-thumb {
   border: 0.15rem solid var(--base-color);
@@ -379,16 +385,16 @@ html.intro-1-nav-closing main>section[id] {
   background: var(--text-span);
 }
 
-main>section[id]:has(> :is(.section-container-early, .section-container-ryerson)) {
+main>section[id]:has(> :is(.section-container-intro, .section-container-early, .section-container-ryerson)) {
   grid-template-columns: minmax(0, 1fr);
 }
 
-main>section[id]:has(> :is(.section-container-early, .section-container-ryerson)),
+main>section[id]:has(> :is(.section-container-intro, .section-container-early, .section-container-ryerson)),
 main>section[id]:has(> :is(.section-container, .section-container-architecture).has-more-content) {
   grid-template-rows: auto minmax(0, 1fr);
 }
 
-main>section[id]:has(> :is(.section-container, .section-container-early, .section-container-ryerson, .section-container-architecture).has-more-content)::after {
+main>section[id]:has(> :is(.section-container, .section-container-intro, .section-container-early, .section-container-ryerson, .section-container-architecture).has-more-content)::after {
   content: "scroll to read more";
   display: block;
   inline-size: 100%;
@@ -401,13 +407,88 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   text-wrap: balance;
 }
 
-main>section[id]:has(> :is(.section-container, .section-container-early, .section-container-ryerson, .section-container-architecture).has-more-content.at-bottom)::after {
+main>section[id]:has(> :is(.section-container, .section-container-intro, .section-container-early, .section-container-ryerson, .section-container-architecture).has-more-content.at-bottom)::after {
   visibility: hidden;
+}
+
+.img-container-intro {
+  position: relative;
+  display: grid;
+  align-content: center;
+  row-gap: var(--padding-s);
+  border-radius: 50%;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: min(clamp(250px, 50vw, 625px), 100%);
+  aspect-ratio: 1;
+  box-shadow: 0 0 0.02rem var(--text-color);
+  overflow: hidden;
+  margin-inline: auto;
+}
+
+.img-container-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/27.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 1;
+  z-index: 0;
+}
+
+.img-container-early {
+  position: relative;
+  display: grid;
+  align-content: center;
+  border-radius: 50%;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: min(clamp(125px, 32vw, 312px), 100%);
+  aspect-ratio: 1;
+  box-shadow: 0 0 0.02rem var(--text-color);
+  overflow: hidden;
+  margin-inline: auto;
+}
+
+.img-container-early::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/28.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.img-container-early p {
+  font-size: var(--fs-01);
+  white-space: nowrap;
+  transform: translateY(var(--padding-l-xl));
+}
+
+.large {
+  font-size: var(--fs-2);
+  font-family: var(--secondary-font);
+  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
+}
+
+.img-container-intro p,
+.img-container-early p {
+  color: var(--text-color);
+  position: relative;
+  z-index: 1000;
+  font-weight: 700;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
 }
 
 .prose>*+*,
 .prose p .line+.line {
-  margin-block-start: var(--prose-flow, var(--padding-2xs));
+  margin-block-start: var(--prose-flow, var(--space-xs));
 }
 
 .prose>*+* {
@@ -421,51 +502,7 @@ main>section[id]:has(> :is(.section-container, .section-container-early, .sectio
   align-content: center;
 }
 
-.prose .img-container {
-  position: relative;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  isolation: isolate;
-  box-sizing: border-box;
-  margin-block: var(--padding-s-m);
-  inline-size: min(clamp(180px, 26vw, 200px), 100%);
-  aspect-ratio: 1;
-  box-shadow: 0 0 0.5rem var(--text-color);
-  overflow: hidden;
-  margin-inline: auto;
-}
-
-.prose .img-container::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("../images/28.jpg");
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.5;
-  z-index: 0;
-}
-
-.prose .img-container p {
-  position: relative;
-  z-index: 1000;
-  font-size: var(--fs-01);
-  font-weight: 500;
-  line-height: 1.35;
-  margin: 0;
-  padding: 0;
-  white-space: nowrap;
-  transform: translateY(var(--padding-m-l));
-  transition: transform 0.3s ease-in-out;
-}
-
-.prose .img-container+p {
-  margin-block-start: var(--padding-3xs-2xs);
-}
-
-.prose .small {
+.small {
   font-size: var(--fs-01);
   font-weight: 500;
   line-height: 1.35;
@@ -656,7 +693,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     align-items: center;
   }
 
-  main>section[id]> :is(.section-container-early, .section-container-ryerson) {
+  main>section[id]> :is(.section-container-intro, .section-container-early, .section-container-ryerson) {
     align-self: stretch;
   }
 
