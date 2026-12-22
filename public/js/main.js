@@ -289,7 +289,7 @@ async function fetchDocument(url) {
 }
 
 async function handleNavigation(event) {
-  if (new URL(event.destination.url).origin !== location.origin) {
+  if (!event.canIntercept || new URL(event.destination.url).origin !== location.origin) {
     return;
   }
 
