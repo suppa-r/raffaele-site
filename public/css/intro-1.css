@@ -444,6 +444,8 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 .img-container-intro {
   position: relative;
   display: grid;
+  align-content: center;
+  gap: var(--padding-2xs-xs);
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
@@ -474,6 +476,8 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   font-weight: 700;
   text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
   word-break: nowrap;
+  transform: translateY(var(--padding-xl));
+  /* transform: translateY(calc(var(--padding-2xl) * -1)); */
 }
 
 .img-container-early {
@@ -729,7 +733,18 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     grid-template-columns: 21.875rem minmax(0, 1fr);
   }
 
-  .img-container-intro p,
+  .img-container-intro p {
+    font-size: var(--fs-0);
+    color: var(--text-color);
+    position: relative;
+    z-index: 1000;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
+    word-break: nowrap;
+    transform: translateY(var(--padding-2xl));
+    /* transform: translateY(calc(var(--padding-2xl) * -1)); */
+  }
+
   .img-container-early p {
     font-size: var(--fs-0);
   }
