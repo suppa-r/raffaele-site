@@ -117,12 +117,6 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   view-transition-name: intro1-page-title;
 }
 
-@media (scripting: enabled) {
-  .intro-1-page-title:not([data-title-ready]) {
-    opacity: 0;
-  }
-}
-
 .intro-1-page-title-trigger {
   display: grid;
   place-items: center;
@@ -144,10 +138,9 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .intro-1-page-title svg {
-  width: var(--padding-2xl-3xl);
-  height: var(--padding-2xl-3xl);
+  width: var(--padding-xl-2xl);
+  height: var(--padding-xl-2xl);
   fill: currentcolor;
-  margin-block-start: var(--padding-s-m);
 }
 
 .intro-1-page-title-trigger:focus-visible {
@@ -304,20 +297,6 @@ main>section[id]:target .profile-title {
   animation: gradientAnimation 8s ease-in-out infinite;
 }
 
-@keyframes gradientAnimation {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
 main>section[id]:target {
   opacity: 1;
   visibility: visible;
@@ -423,27 +402,11 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   visibility: hidden;
 }
 
-.prose {
-  display: grid;
-  max-inline-size: min(100%, 75ch);
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  padding-inline: var(--padding-4xs-3xs);
-}
-
-.prose>*+*,
-.prose p .line+.line {
-  margin-block-start: var(--prose-flow, var(--space-3xs-2xs));
-}
-
-.prose>*+* {
-  padding-block: 0;
-}
-
 .img-container-intro {
   position: relative;
   display: grid;
   align-items: center;
+  gap: 0;
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
@@ -453,7 +416,6 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   margin-inline: auto;
   text-align: center;
   box-shadow: 0 0 0.02rem var(--text-color);
-  margin-block: var(--padding-m-l);
 }
 
 .img-container-intro::before {
@@ -491,7 +453,6 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   margin-inline: auto;
   text-align: center;
   box-shadow: 0 0 0.02rem var(--text-color);
-  margin-block: var(--padding-m-l);
 }
 
 .img-container-early::before {
@@ -547,6 +508,24 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   border-radius: 50%;
   max-inline-size: 200px;
   margin-inline: auto;
+}
+
+.prose {
+  display: grid;
+  max-inline-size: min(100%, 70ch);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-inline: var(--padding-3xs-2xs);
+}
+
+.prose p {
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
+.prose>*+*,
+.prose p .line+.line {
+  margin-block-start: var(--prose-flow, var(--padding-2xs-xs));
 }
 
 /* ========================================================
@@ -637,6 +616,24 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   pointer-events: auto !important;
 }
 
+/* ========================================================
+                    animations
+======================================================== */
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 @keyframes back-to-top-scale {
   0% {
     transform: scale(1);
@@ -662,6 +659,12 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 /* ========================================================
                     @media queries
 ======================================================== */
+
+@media (scripting: enabled) {
+  .intro-1-page-title:not([data-title-ready]) {
+    opacity: 0;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   main>section[id]:target .profile-title {
@@ -729,6 +732,10 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .section-container-architecture {
     display: grid;
     grid-template-columns: 21.875rem minmax(0, 1fr);
+  }
+
+  .img-container-intro {
+    gap: var(--padding-xs);
   }
 
   .img-container-intro p,
