@@ -422,7 +422,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("../images/me.jpg");
+  background-image: url("../images/27.jpg");
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
@@ -734,8 +734,8 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     grid-template-columns: 21.875rem minmax(0, 1fr);
   }
 
-  .img-container-intro {
-    gap: var(--padding-xs);
+  .img-container-intro p {
+    white-space: nowrap;
   }
 
   .img-container-intro p,
