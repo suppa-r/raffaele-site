@@ -439,7 +439,8 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
 }
 
-.img-container-early {
+.img-container-early,
+.img-container-ryerson {
   position: relative;
   display: grid;
   justify-self: center;
@@ -477,6 +478,28 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   transform: translateY(var(--padding-l-xl));
 }
 
+.img-container-ryerson::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/great escape.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.5;
+  z-index: -10;
+}
+
+.img-container-ryerson p {
+  font-size: var(--fs-01);
+  color: var(--text-color);
+  position: relative;
+  z-index: 1000;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgb(255 255 255 / 55%);
+  transform: translateY(var(--padding-l-xl));
+}
+
 .large {
   font-family: var(--secondary-font);
   font-size: var(--fs-2);
@@ -496,10 +519,19 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 }
 
 .row-img-ryerson {
+  position: relative;
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: var(--padding-s-m);
+  justify-self: center;
+  align-items: center;
+  border-radius: 50%;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: min(clamp(200px, 35vw, 300px), 100%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-inline: auto;
+  text-align: center;
+  box-shadow: 0 0 0.02rem var(--text-color);
 }
 
 .row-img-ryerson img {
@@ -508,6 +540,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   border-radius: 50%;
   max-inline-size: 200px;
   margin-inline: auto;
+  inline-size: min(clamp(200px, 35vw, 300px), 100%);
 }
 
 .prose {
@@ -745,12 +778,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   .img-container-intro .large {
     font-size: var(--fs-3);
-  }
-
-  .row-img-ryerson img {
-    max-inline-size: min(100%, 400px);
-    height: auto;
-    align-self: center;
   }
 
   .row-img-ryerson-title {
