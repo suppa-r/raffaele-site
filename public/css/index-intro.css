@@ -5,7 +5,7 @@
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1.2;
    --card-portrait-max-height: 25svh;
-   --card-front-active-transform: translateY(-8%) scale(0.86);
+   --card-front-active-transform: scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
    --card-background-active-transform: scale(1);
@@ -15,7 +15,6 @@
    display: grid;
    grid-template-columns: 1fr;
    grid-template-rows: 1fr auto;
-   place-items: center;
 }
 
 /* ========================================================
@@ -33,7 +32,6 @@ main.content {
    position: relative;
    display: block;
    inline-size: min(100%, clamp(16rem, 42vw, 28rem));
-   block-size: max-content;
    border-radius: var(--card-radius);
    text-decoration: none;
    cursor: pointer;
@@ -66,7 +64,7 @@ main.content {
    background: var(--color-background);
    color: var(--color-text);
    box-shadow: var(--shadow-elevation-medium);
-   row-gap: var(--padding-m-l);
+   /* gap: var(--padding-m-l); */
    position: relative;
    block-size: 100%;
    pointer-events: none;
@@ -88,7 +86,7 @@ main.content {
    max-width: 100%;
    height: auto;
    max-height: var(--card-portrait-max-height);
-   object-fit: contain;
+   object-fit: cover;
    transition: opacity var(--card-transition), transform var(--card-transition);
 }
 
@@ -150,11 +148,9 @@ main.content {
 }
 
 .stats {
-   position: relative;
    display: grid;
    justify-content: center;
    z-index: 1;
-   text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
 }
 
@@ -162,7 +158,6 @@ main.content {
    width: var(--padding-l-xl);
    height: var(--padding-l-xl);
    fill: currentcolor;
-   margin-inline: auto;
 }
 
 .back {
@@ -193,8 +188,7 @@ main.content {
    overflow: visible;
    z-index: 0;
    display: grid;
-   justify-content: center;
-   align-items: center;
+   place-items: center;
    background: transparent;
    opacity: 0;
    visibility: hidden;
@@ -203,19 +197,36 @@ main.content {
 }
 
 .background>img {
+   position: absolute;
+   inset-block-start: 0;
+   inset-inline-start: 0;
+   z-index: 0;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   border-radius: var(--card-radius);
+}
+
+.background-content {
    position: relative;
    z-index: 1;
-   display: block;
-   width: 100%;
-   object-fit: contain;
-   transform-origin: center center;
+   place-self: end center;
+   margin-block-end: var(--padding-2xs-xs);
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: var(--padding-2xs-xs);
+   padding: var(--padding-2xs-xs) var(--padding-s-m);
+   border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
+   border-radius: 1rem;
+   background-color: color-mix(in srgb, var(--base-color) 88%, transparent);
+   backdrop-filter: var(--backdrop-blur);
 }
 
 .background svg {
    width: var(--padding-l-xl);
    height: var(--padding-l-xl);
    fill: currentcolor;
-   margin-inline: auto;
 }
 
 .game-stat {
