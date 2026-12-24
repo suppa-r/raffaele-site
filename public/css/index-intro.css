@@ -8,7 +8,7 @@
    --card-front-active-transform: scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
-   --card-background-active-transform: scale(1);
+   --card-background-active-transform: scale(1.4);
 }
 
 .wrapper {
@@ -185,10 +185,10 @@ main.content {
    block-size: 100%;
    block-size: 100cqb;
    min-block-size: 0;
-   overflow: visible;
    z-index: 0;
    display: grid;
-   place-items: center;
+   grid-template-rows: minmax(0, 1fr) auto;
+   gap: var(--padding-s-m);
    background: transparent;
    opacity: 0;
    visibility: hidden;
@@ -197,9 +197,7 @@ main.content {
 }
 
 .background>img {
-   position: absolute;
-   inset-block-start: 0;
-   inset-inline-start: 0;
+   position: relative;
    z-index: 0;
    width: 100%;
    height: 100%;
@@ -210,17 +208,11 @@ main.content {
 .background-content {
    position: relative;
    z-index: 1;
-   place-self: end center;
-   margin-block-end: var(--padding-2xs-xs);
    display: flex;
    flex-direction: column;
+   justify-content: center;
    align-items: center;
-   gap: var(--padding-2xs-xs);
-   padding: var(--padding-2xs-xs) var(--padding-s-m);
-   border: 1px solid color-mix(in srgb, var(--text-color) 18%, transparent);
-   border-radius: 1rem;
-   background-color: color-mix(in srgb, var(--base-color) 88%, transparent);
-   backdrop-filter: var(--backdrop-blur);
+   gap: var(--padding-s-m);
 }
 
 .background svg {
