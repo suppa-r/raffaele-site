@@ -181,6 +181,7 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .fancy-quote,
+.fancy-quote-small,
 .fancy-quote-author {
     padding-block: 0;
     font-family: var(--secondary-font);
@@ -189,6 +190,11 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .fancy-quote {
+    margin-block: var(--padding-2xs-xs);
+    font-size: var(--fs-1);
+}
+
+.fancy-quote-small {
     margin-block: var(--padding-s-m);
     font-size: var(--fs-0);
 }
@@ -241,7 +247,7 @@ footer {
     }
 
     .fancy-quote {
-        font-size: var(--fs-2);
+        font-size: var(--fs-1);
     }
 
     .fancy-quote-author {
@@ -252,6 +258,11 @@ footer {
     .text-break {
         display: inline-block !important;
         white-space: normal;
+    }
+
+    .intro-single-line,
+    .intro-single-line .text-break {
+        white-space: nowrap;
     }
 
     .wrapper-gradient-text {

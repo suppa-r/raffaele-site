@@ -222,7 +222,7 @@ main.content {
 }
 
 .game-stat {
-   font-size: var(--fs-1);
+   font-size: clamp(var(--fs-0), calc(var(--fs-0) + 0.5vw), var(--fs-1));
    font-weight: 400;
    text-align: center;
    white-space: nowrap;
