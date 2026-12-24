@@ -8,7 +8,7 @@
    --card-front-active-transform: scale(0.86);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(0.6);
-   --card-background-active-transform: scale(1.4);
+   --card-background-active-transform: scale(1.2);
 }
 
 .wrapper {
@@ -64,7 +64,7 @@ main.content {
    background: var(--color-background);
    color: var(--color-text);
    box-shadow: var(--shadow-elevation-medium);
-   /* gap: var(--padding-m-l); */
+   gap: var(--padding-xs-s);
    position: relative;
    block-size: 100%;
    pointer-events: none;
@@ -188,7 +188,6 @@ main.content {
    z-index: 0;
    display: grid;
    grid-template-rows: minmax(0, 1fr) auto;
-   gap: var(--padding-s-m);
    background: transparent;
    opacity: 0;
    visibility: hidden;
@@ -212,7 +211,7 @@ main.content {
    flex-direction: column;
    justify-content: center;
    align-items: center;
-   gap: var(--padding-s-m);
+   gap: var(--padding-xs-s);
 }
 
 .background svg {
@@ -222,7 +221,7 @@ main.content {
 }
 
 .game-stat {
-   font-size: clamp(var(--fs-0), calc(var(--fs-0) + 0.5vw), var(--fs-1));
+   font-size: clamp(var(--fs-0), calc(var(--fs-0) + 0.25vw), var(--fs-1));
    font-weight: 400;
    text-align: center;
    white-space: nowrap;
