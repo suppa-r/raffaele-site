@@ -427,6 +427,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 }
 
 .img-container-intro p,
+.img-container-early p,
 .img-container-ryerson p {
   color: var(--text-color);
   position: relative;
@@ -440,17 +441,15 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 }
 
 .img-container-intro p,
-.img-container-early p {
-  font-size: var(--fs-01);
-}
-
 .img-container-early p,
-.img-container-ryerson p {
-  transform: translateY(var(--padding-l-xl));
-}
-
-.img-container-ryerson p {
-  font-size: var(--fs-0);
+.img-container-ryerson {
+  max-inline-size: 100%;
+  margin-inline: auto;
+  white-space: nowrap;
+  text-wrap: balance;
+  word-spacing: normal;
+  font-size: var(--fs-01);
+  /* transform: translateY(var(--padding-l-xl)); */
 }
 
 .small {
@@ -459,13 +458,6 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   line-height: 1.35;
 }
 
-.prose {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-}
-
-.prose,
 .section-container-early {
   max-inline-size: min(100%, 70ch);
   padding-inline: var(--padding-3xs-2xs);
@@ -489,28 +481,11 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   margin-block: var(--padding-s-m);
 }
 
-.prose p,
 .section-container-intro>p,
 .section-container-early>p,
 .section-container-ryerson>p {
   overflow-wrap: nowrap;
   hyphens: none;
-}
-
-@media (width <48rem) {
-  .img-container-intro p,
-  .img-container-early p,
-  .img-container-ryerson p {
-    max-inline-size: 90%;
-    margin-inline: auto;
-    line-height: 1.2;
-    text-wrap: balance;
-  }
-}
-
-.prose>*+*,
-.prose p .line+.line {
-  margin-block-start: var(--prose-flow, var(--padding-2xs-xs));
 }
 
 /* ========================================================
@@ -716,13 +691,15 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     grid-template-columns: 21.875rem minmax(0, 1fr);
   }
 
-  .img-container-intro p {
-    white-space: nowrap;
-  }
-
   .img-container-intro p,
-  .img-container-early p {
+  .img-container-early p,
+  .img-container-ryerson p {
     font-size: var(--fs-0);
+    max-inline-size: 100%;
+    margin-inline: auto;
+    white-space: nowrap;
+    text-wrap: balance;
+    word-spacing: normal;
   }
 
   .back-to-top svg {

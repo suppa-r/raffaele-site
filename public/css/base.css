@@ -77,6 +77,28 @@ main>p {
     margin-inline: auto;
 }
 
+.prose {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    max-inline-size: min(100%, 70ch);
+    padding-inline: var(--padding-3xs-2xs);
+}
+
+.prose p {
+    overflow-wrap: nowrap;
+    hyphens: none;
+}
+
+.prose>*+*,
+.prose p .line+.line {
+    margin-block-start: var(--prose-flow, var(--padding-2xs-xs));
+}
+
+.prose>*+* {
+    padding-block: 0;
+}
+
 /* ============================================
    ACCESSIBILITY VISUALLY HIDDEN UTILITY
    ============================================ */

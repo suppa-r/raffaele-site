@@ -110,15 +110,6 @@ main {
     flex: 1;
 }
 
-.prose>*+*,
-.prose p .line+.line {
-    margin-block-start: var(--prose-flow, var(--space-2xs-xs));
-}
-
-.prose>*+* {
-    padding-block: 0;
-}
-
 .wrapper-gradient-text {
     display: grid;
     place-content: center;
