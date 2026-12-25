@@ -112,7 +112,7 @@ main {
 
 .prose>*+*,
 .prose p .line+.line {
-    margin-block-start: var(--prose-flow, var(--space-3xs-2xs));
+    margin-block-start: var(--prose-flow, var(--space-2xs-xs));
 }
 
 .prose>*+* {
@@ -175,13 +175,12 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .text-break {
-    display: block !important;
+    display: block;
     padding-inline-start: var(--padding-xs);
-    white-space: normal;
+    white-space: nowrap;
 }
 
 .fancy-quote,
-.fancy-quote-small,
 .fancy-quote-author {
     padding-block: 0;
     font-family: var(--secondary-font);
@@ -190,16 +189,14 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .fancy-quote {
+    display: block;
     margin-block: var(--padding-3xs-2xs);
     font-size: var(--fs-1);
-}
-
-.fancy-quote-small {
-    margin-block: var(--padding-3xs-2xs);
-    font-size: var(--fs-0);
+    white-space: nowrap;
 }
 
 .fancy-quote-author {
+    font-size: var(--fs-01);
     display: inline-block;
     padding-inline-start: var(--padding-xs-s);
 }
@@ -208,9 +205,8 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
     font-size: var(--fs-01);
 }
 
-.intro-single-line {
-    letter-spacing: 0.03em;
-    white-space: normal;
+.intro-quote-line {
+    display: block;
 }
 
 .intro-single-line .text-break,
@@ -218,9 +214,12 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
     padding-inline-start: 0.2em;
 }
 
-.large {
-    font-family: var(--secondary-font);
-    font-size: var(--fs-2);
+.intro-single-line {
+    letter-spacing: 0.03em;
+}
+
+.intro-single-line .fancy-quote-author {
+    display: block;
 }
 
 
@@ -247,6 +246,7 @@ footer {
     }
 
     .fancy-quote {
+        display: inline-block;
         font-size: var(--fs-1);
     }
 
@@ -256,8 +256,16 @@ footer {
     }
 
     .text-break {
-        display: inline-block !important;
+        display: inline-block;
         white-space: normal;
+    }
+
+    .intro-quote-line {
+        display: inline;
+    }
+
+    .intro-single-line .fancy-quote-author {
+        display: inline-block;
     }
 
     .intro-single-line,
