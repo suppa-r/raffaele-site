@@ -1,17 +1,9 @@
-body[data-page="intro-1"] {
-  font-size: var(--fs-0);
-  font-family: var(--primary-font);
-  font-style: var(--primary-font-style);
-  font-weight: var(--primary-font-weight);
-}
-
 body[data-page="intro-1"] nav {
   block-size: 0;
   inline-size: 100%;
   min-inline-size: 0;
   z-index: 3000;
   pointer-events: all;
-  font-size: var(--fs-0);
 }
 
 body[data-page="intro-1"] .nav-links {
@@ -41,12 +33,6 @@ body[data-page="intro-1"] .nav-links.open {
   visibility: visible;
   pointer-events: auto;
   transition-delay: 0s;
-}
-
-body[data-page="intro-1"] .nav-links.closing {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
 }
 
 body[data-page="intro-1"] .nav-item {
@@ -90,17 +76,11 @@ body[data-page="intro-1"] .nav-item a span {
 }
 
 body[data-page="intro-1"] .nav-item svg {
-  height: var(--padding-l);
-  width: var(--padding-l);
+  height: var(--padding-m-l);
+  width: var(--padding-m-l);
   object-fit: cover;
   border-radius: 50%;
   fill: var(--text-color);
-}
-
-@media (width >=48rem) and (width <75rem) {
-  body[data-page="intro-1"] nav {
-    font-size: clamp(1rem, 1.5vw, 1.125rem);
-  }
 }
 
 @media (width >=100rem) {
@@ -110,7 +90,6 @@ body[data-page="intro-1"] .nav-item svg {
     align-self: center;
     display: grid;
     align-items: center;
-    font-size: var(--fs-0);
   }
 
   body[data-page="intro-1"] .nav-links {
@@ -121,13 +100,17 @@ body[data-page="intro-1"] .nav-item svg {
     flex-flow: row nowrap;
     justify-content: center;
     padding-inline-end: clamp(0.20rem, 4.2vw - 2.086rem, var(--space-m));
-    gap: var(--space-m-l);
+    gap: var(--space-s-m);
     padding-block: 0;
   }
 
   body[data-page="intro-1"] .nav-item {
     inline-size: auto;
     min-inline-size: max-content;
+  }
+
+  body[data-page="intro-1"] .nav-close-item {
+    padding-inline-start: var(--padding-l-xl);
   }
 
   body[data-page="intro-1"] .nav-item a,
@@ -156,8 +139,8 @@ body[data-page="intro-1"] .nav-item svg {
 
   body[data-page="intro-1"] .nav-item svg {
     flex-shrink: 0;
-    width: clamp(1.125rem, 2.1vw, 1.5rem);
-    height: clamp(1.125rem, 2.1vw, 1.5rem);
+    width: var(--padding-s-m);
+    height: var(--padding-s-m);
   }
 }
 
