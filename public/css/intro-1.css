@@ -651,6 +651,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
 @media (width >=48rem) {
   header {
+    padding-inline-start: var(--padding-2xs-xs);
     font-size: var(--fs-0);
   }
 
