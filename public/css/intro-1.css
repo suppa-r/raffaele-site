@@ -434,7 +434,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   z-index: 1000;
   font-weight: 700;
   paint-order: stroke fill;
-  -webkit-text-stroke: 0.018em color-mix(in srgb, var(--base-color) 88%, transparent);
+  -webkit-text-stroke: 0.018em color-mix(in srgb, var(--text-color) 88%, transparent);
   text-shadow:
     0 1px 2px var(--base-color),
     0 0 1px var(--base-color);
@@ -449,7 +449,6 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   text-wrap: balance;
   word-spacing: normal;
   font-size: var(--fs-01);
-  /* transform: translateY(var(--padding-l-xl)); */
 }
 
 .small {
@@ -461,9 +460,6 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 .section-container-early {
   max-inline-size: min(100%, 70ch);
   padding-inline: var(--padding-3xs-2xs);
-}
-
-.section-container-early {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -696,11 +692,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .img-container-early p,
   .img-container-ryerson p {
     font-size: var(--fs-0);
-    max-inline-size: 100%;
-    margin-inline: auto;
-    white-space: nowrap;
-    text-wrap: balance;
-    word-spacing: normal;
   }
 
   .back-to-top svg {
