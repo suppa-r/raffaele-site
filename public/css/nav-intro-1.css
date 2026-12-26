@@ -4,7 +4,7 @@ body[data-page="intro-1"] nav {
   min-inline-size: 0;
   z-index: 3000;
   pointer-events: all;
-  font-size: var(--fs-0);
+  font-size: var(--fs-1);
 }
 
 body[data-page="intro-1"] .nav-links {
@@ -41,7 +41,7 @@ body[data-page="intro-1"] .nav-item {
   display: flex;
   align-items: center;
   flex: 0 0 auto;
-  inline-size: min(100vw, var(--padding-7xl-8xl));
+  inline-size: min(100vw, var(--padding-9xl-10xl));
   position: relative;
   pointer-events: all;
 }
@@ -92,6 +92,7 @@ body[data-page="intro-1"] .nav-item svg {
     align-self: center;
     display: grid;
     align-items: center;
+    font-size: var(--fs-0);
   }
 
   body[data-page="intro-1"] .nav-links {
