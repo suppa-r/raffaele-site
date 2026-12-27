@@ -427,8 +427,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 }
 
 .img-container-intro p,
-.img-container-early p,
-.img-container-ryerson p {
+.img-container-early p .img-container-ryerson p {
   color: var(--text-color);
   position: relative;
   z-index: 1000;
@@ -442,13 +441,21 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 
 .img-container-intro p,
 .img-container-early p,
-.img-container-ryerson {
+.img-container-ryerson p {
   max-inline-size: 100%;
   margin-inline: auto;
   white-space: nowrap;
   text-wrap: balance;
   word-spacing: normal;
   font-size: var(--fs-01);
+}
+
+.img-container-ryerson-text-1,
+.img-container-ryerson-text-2 {
+  display: grid;
+  justify-self: center;
+  gap: var(--padding-s-m);
+  font-size: var(--fs-0);
 }
 
 .small {
@@ -480,7 +487,7 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
 }
 
 .section-container-early>.img-container-early,
-.section-container-early>.img-container-ryerson {
+.section-container-ryerson>.img-container-ryerson {
   margin-block: var(--padding-s-m);
 }
 
@@ -679,7 +686,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     align-items: center;
   }
 
-  main>section[id]> :is(.section-container-intro, .section-container-early, .section-container-ryerson) {
+  main>section[id]> :is(.section-container-intro, .section-container-early) {
     align-self: stretch;
   }
 
@@ -695,6 +702,14 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .section-container-ryerson,
   .section-container-architecture {
     grid-template-columns: 21.875rem minmax(0, 1fr);
+  }
+
+  .img-container-ryerson-text-1,
+  .img-container-ryerson-text-2 {
+    display: grid;
+    justify-self: center;
+    gap: var(--padding-s-m);
+    font-size: var(--fs-0);
   }
 
   .img-container-intro p,
