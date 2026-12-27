@@ -78,9 +78,7 @@ main>p {
 }
 
 .prose {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-content: center;
+    align-items: center;
     max-inline-size: min(100%, 70ch);
     padding-inline: var(--padding-3xs-2xs);
 }
