@@ -457,6 +457,13 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   line-height: 1.35;
 }
 
+.design {
+  font-size: var(--fs-1);
+  font-weight: 700;
+  font-style: italic;
+  padding-inline: var(--padding-2xs-xs);
+}
+
 .section-container-early {
   max-inline-size: min(100%, 70ch);
   padding-inline: var(--padding-3xs-2xs);
@@ -483,6 +490,8 @@ main>section[id]:has(> :is(.section-container, .section-container-intro, .sectio
   overflow-wrap: nowrap;
   hyphens: none;
 }
+
+
 
 /* ========================================================
                          footer
