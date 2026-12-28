@@ -149,6 +149,7 @@ main.content {
 .stats {
    display: grid;
    justify-content: center;
+   align-items: center;
    z-index: 1;
    transition: opacity 180ms ease, visibility 180ms ease;
 }
@@ -166,8 +167,6 @@ main.content {
    display: grid;
    justify-content: center;
    align-items: center;
-   gap: var(--padding-2xs-xs);
-   text-align: center;
    border-radius: var(--card-radius);
    background: var(--base-color);
    color: var(--text-color);
@@ -185,9 +184,8 @@ main.content {
    block-size: 100cqb;
    min-block-size: 0;
    z-index: 0;
-   display: flex;
-   flex-direction: column;
-   justify-content: space-evenly;
+   display: grid;
+   justify-content: center;
    align-items: center;
    background: transparent;
    opacity: 0;
@@ -201,7 +199,6 @@ main.content {
    z-index: 0;
    width: 100%;
    height: auto;
-   max-height: 65%;
    object-fit: contain;
    border-radius: var(--card-radius);
 }
@@ -209,17 +206,17 @@ main.content {
 .background-content {
    position: relative;
    z-index: 1;
-   display: flex;
-   flex-direction: column;
+   display: grid;
    justify-content: center;
    align-items: center;
-   gap: var(--padding-xs-s);
+   margin-inline: auto;
 }
 
 .background svg {
    width: var(--padding-l-xl);
    height: var(--padding-l-xl);
    fill: currentcolor;
+   margin-inline: auto;
 }
 
 .game-stat {
