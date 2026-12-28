@@ -235,7 +235,7 @@ main {
   text-align: center;
   position: relative;
   overflow: hidden;
-  padding-inline: 0.2em;
+  padding-inline: 0.3em;
 }
 
 main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact) {
@@ -371,7 +371,7 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
-  inline-size: min(clamp(200px, 35vw, 300px), 100%);
+  inline-size: min(clamp(190px, 30vw, 300px), 100%);
   aspect-ratio: 1;
   overflow: hidden;
   margin-inline: auto;
