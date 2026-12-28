@@ -444,6 +444,7 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   line-height: 1.5;
   margin-block-end: 0;
   padding-block: 0;
+  white-space: normal;
 }
 
 .design {
