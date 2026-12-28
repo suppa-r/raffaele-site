@@ -61,6 +61,7 @@ main.content {
    justify-content: center;
    align-items: center;
    gap: var(--padding-2xs-xs);
+   padding-block-end: calc(var(--padding-l-xl) + var(--padding-2xs-xs));
    border-radius: var(--card-radius);
    background: var(--base-color);
    color: var(--text-color);
@@ -146,17 +147,15 @@ main.content {
 }
 
 .stats {
-   display: grid;
-   justify-content: center;
-   align-items: center;
+   position: absolute;
+   inset-block-end: var(--padding-2xs-xs);
+   inset-inline-start: 50%;
    z-index: 1;
-   transition: opacity 180ms ease, visibility 180ms ease;
-}
-
-.stats svg {
    width: var(--padding-l-xl);
    height: var(--padding-l-xl);
    fill: currentcolor;
+   transform: translateX(-50%);
+   transition: opacity 180ms ease, visibility 180ms ease;
 }
 
 .back {
@@ -198,7 +197,7 @@ main.content {
    z-index: 0;
    width: 100%;
    height: auto;
-   object-fit: contain;
+   object-fit: cover;
    border-radius: var(--card-radius);
 }
 
@@ -209,6 +208,7 @@ main.content {
    justify-content: center;
    align-items: center;
    margin-inline: auto;
+   gap: var(--padding-3xs-2xs);
 }
 
 .background svg {
