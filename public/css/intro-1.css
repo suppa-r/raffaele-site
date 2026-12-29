@@ -67,7 +67,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--padding-2xs-xs);
+  gap: var(--padding-xs-s);
 }
 
 .logo {
@@ -228,6 +228,7 @@ main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact
   display: grid;
   grid-auto-flow: row;
   align-self: stretch;
+  justify-items: center;
   min-height: 0;
 }
 
@@ -313,38 +314,7 @@ html.intro-1-nav-closing main>section[id] {
   pointer-events: none;
 }
 
-.section-container,
-.section-container-intro,
-.section-container-early,
-.section-container-ryerson,
-.section-container-revit,
-.section-container-stuff,
-.section-container-contact {
-  display: grid;
-  place-items: center;
-  inline-size: 100%;
-  margin-inline: auto;
-  overflow-y: auto;
-  overscroll-behavior-y: none;
-  scrollbar-gutter: stable;
-  min-block-size: 0;
-  position: relative;
-  scrollbar-width: thin;
-  scrollbar-color: var(--text-color) var(--base-color);
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.section-container-early,
-.section-container-ryerson {
-  max-inline-size: min(100%, 70ch);
-  padding-inline: var(--padding-3xs-2xs);
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: var(--padding-2xs-xs);
-}
-
+.section-container-intro>*:not(.img-container-intro),
 .section-container-early>*:not(.img-container-early),
 .section-container-ryerson>*:not(.img-container-ryerson) {
   flex: 0 0 auto;
@@ -357,18 +327,61 @@ html.intro-1-nav-closing main>section[id] {
   hyphens: none;
 }
 
-.section-container::-webkit-scrollbar {
-  width: 0.05rem;
+main>section[id]> :is(.section-container,
+  .section-container-intro,
+  .section-container-early,
+  .section-container-ryerson,
+  .section-container-revit,
+  .section-container-architecture,
+  .section-container-stuff,
+  .section-container-contact) {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-color) var(--base-color);
+  overflow-y: auto;
+  overscroll-behavior-y: none;
 }
 
-.section-container::-webkit-scrollbar-track {
-  background: var(--base-color);
+.section-container-intro {
+  display: grid;
+  place-items: safe center;
+  min-block-size: 0;
 }
 
-.section-container::-webkit-scrollbar-thumb {
-  border: 0.08rem solid var(--base-color);
+main>section[id]> :is(.section-container,
+  .section-container-intro,
+  .section-container-early,
+  .section-container-ryerson,
+  .section-container-revit,
+  .section-container-architecture,
+  .section-container-stuff,
+  .section-container-contact)::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+main>section[id]> :is(.section-container,
+  .section-container-intro,
+  .section-container-early,
+  .section-container-ryerson,
+  .section-container-revit,
+  .section-container-architecture,
+  .section-container-stuff,
+  .section-container-contact)::-webkit-scrollbar-thumb {
+  border: 2px solid var(--base-color);
   border-radius: 999px;
   background: var(--text-color);
+}
+
+main>section[id]> :is(.section-container,
+  .section-container-intro,
+  .section-container-early,
+  .section-container-ryerson,
+  .section-container-revit,
+  .section-container-architecture,
+  .section-container-stuff,
+  .section-container-contact)::-webkit-scrollbar-track {
+  background: var(--base-color);
 }
 
 main>section[id]:has(> .section-container.has-more-content)::after {
@@ -393,6 +406,7 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
 .img-container-ryerson {
   position: relative;
   display: grid;
+  justify-content: center;
   align-items: center;
   border-radius: 50%;
   isolation: isolate;
@@ -443,11 +457,7 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   text-shadow:
     0 1px 2px var(--base-color),
     0 0 1px var(--base-color);
-}
 
-.img-container-intro p,
-.img-container-early p,
-.img-container-ryerson p {
   max-inline-size: 100%;
   margin-inline: auto;
   white-space: nowrap;
@@ -475,6 +485,8 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   font-style: italic;
   padding-inline: var(--padding-2xs-xs);
 }
+
+
 
 
 
