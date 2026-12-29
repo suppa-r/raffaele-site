@@ -5,7 +5,7 @@
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1;
    --card-inline-size: clamp(18rem, 50vw, 32rem);
-   --card-portrait-max-height: 35svh;
+   --card-portrait-max-height: var(--card-inline-size);
    --card-front-active-transform: scale(1);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(1);
