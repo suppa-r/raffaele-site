@@ -4,7 +4,8 @@
    --card-ease: cubic-bezier(0.22, 1, 0.36, 1);
    --card-transition: 250ms var(--card-ease);
    --card-active-scale: 1;
-   --card-portrait-max-height: 50svh;
+   --card-inline-size: clamp(18rem, 50vw, 32rem);
+   --card-portrait-max-height: 35svh;
    --card-front-active-transform: scale(1);
    --card-portrait-active-opacity: 0;
    --card-portrait-active-transform: scale(1);
@@ -23,15 +24,15 @@
 
 main.content {
    display: grid;
-   justify-content: center;
-   align-items: center;
+   place-items: center;
    inline-size: 100%;
 }
 
 .game {
    position: relative;
    display: block;
-   inline-size: min(100%, clamp(16rem, 42vw, 28rem));
+   inline-size: min(100%, var(--card-inline-size));
+   aspect-ratio: 1;
    border-radius: var(--card-radius);
    text-decoration: none;
    cursor: pointer;
@@ -39,7 +40,6 @@ main.content {
    isolation: isolate;
    transform-origin: center;
    transition: transform var(--card-transition);
-   margin-inline: auto;
 }
 
 @media (hover: none) and (pointer: coarse) {
@@ -56,37 +56,53 @@ main.content {
    }
 }
 
+.front,
+.back {
+   position: absolute;
+   inset: 0;
+   inline-size: 100%;
+   block-size: 100%;
+   transform-origin: center;
+}
+
 .front {
-   display: grid;
-   justify-content: center;
-   align-items: center;
-   gap: var(--padding-2xs-xs);
-   padding-block-end: calc(var(--padding-l-xl) + var(--padding-2xs-xs));
    border-radius: var(--card-radius);
    background: var(--base-color);
    color: var(--text-color);
-   position: relative;
-   block-size: 100%;
    pointer-events: none;
    transition: transform var(--card-transition);
+   gap: var(--padding-l-xl);
 }
 
-.game .front picture {
+.front>.img-genius {
+   position: relative;
    display: grid;
-   justify-content: center;
-   align-items: center;
-   position: relative;
+   align-items: self-end;
+   isolation: isolate;
+   box-sizing: border-box;
+   inline-size: min(clamp(200px, 35vw, 350px), 100%);
+   aspect-ratio: 1/1;
+   margin-inline: auto;
+   text-align: center;
+   box-shadow: 0 0 0.02rem var(--text-color);
    z-index: 1;
+   max-height: var(--card-portrait-max-height);
+
+   transition: opacity var(--card-transition), transform var(--card-transition);
+   font-size: var(--fs-1);
 }
 
-.game .front picture img {
-   position: relative;
-   z-index: 1;
-   display: block;
-   height: auto;
-   max-height: var(--card-portrait-max-height);
-   object-fit: contain;
-   transition: opacity var(--card-transition), transform var(--card-transition);
+.img-genius::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background-image: url("../images/genius.png");
+   background-repeat: no-repeat;
+   background-size: cover;
+   background-position: center;
+   opacity: 1;
+   z-index: -10;
+   object-fit: cover;
 }
 
 .game .front h1 {
@@ -100,11 +116,7 @@ main.content {
    font-size: var(--fs-1);
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
-}
-
-.game .front h1 span:first-of-type,
-.game .front h1 span:nth-of-type(2) {
-   position: relative;
+   margin-block-start: var(--padding-l-xl)
 }
 
 .game .front h1 span:first-of-type,
@@ -146,21 +158,14 @@ main.content {
    }
 }
 
-.stats {
-   position: absolute;
-   inset-block-end: var(--padding-2xs-xs);
-   inset-inline-start: 50%;
-   z-index: 1;
+.front svg {
    width: var(--padding-l-xl);
    height: var(--padding-l-xl);
    fill: currentcolor;
-   transform: translateX(-50%);
-   transition: opacity 180ms ease, visibility 180ms ease;
+   margin-inline: auto;
 }
 
 .back {
-   position: absolute;
-   inset: 0;
    z-index: 20;
    display: grid;
    justify-content: center;
@@ -168,7 +173,6 @@ main.content {
    border-radius: var(--card-radius);
    background: var(--base-color);
    color: var(--text-color);
-   transform-origin: center;
    container-type: size;
    opacity: 0;
    transform: translate(0);
@@ -178,7 +182,6 @@ main.content {
 .background {
    position: relative;
    inline-size: 100%;
-   block-size: 100%;
    block-size: 100cqb;
    min-block-size: 0;
    z-index: 0;
@@ -208,8 +211,8 @@ main.content {
    justify-content: center;
    align-items: center;
    margin-inline: auto;
-   gap: var(--padding-3xs-2xs);
 }
+
 
 .background svg {
    width: var(--padding-l-xl);
@@ -224,6 +227,8 @@ main.content {
    text-align: center;
    white-space: nowrap;
 }
+
+
 
 /* ========================================================
                         footer

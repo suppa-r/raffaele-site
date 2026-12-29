@@ -484,9 +484,37 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   padding-inline: var(--padding-2xs-xs);
 }
 
+.img-genius {
+  position: relative;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: min(clamp(190px, 30vw, 300px), 100%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  margin-inline: auto;
+  text-align: center;
+  box-shadow: 0 0 0.02rem var(--text-color);
+  margin-block: var(--padding-s-m);
+}
 
+.img-genius::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.75;
+  z-index: -10;
+}
 
-
+.img-genius::before {
+  background-image: url("../images/great escape.jpg");
+}
 
 /* ========================================================
                          footer
