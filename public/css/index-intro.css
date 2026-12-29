@@ -29,6 +29,7 @@ main.content {
 }
 
 .game {
+   margin-inline: auto;
    position: relative;
    display: block;
    inline-size: min(100%, var(--card-inline-size));
@@ -71,7 +72,6 @@ main.content {
    color: var(--text-color);
    pointer-events: none;
    transition: transform var(--card-transition);
-   gap: var(--padding-l-xl);
 }
 
 .front>.img-genius {
@@ -96,7 +96,7 @@ main.content {
    content: "";
    position: absolute;
    inset: 0;
-   background-image: url("../images/genius.png");
+   background-image: url("../images/genius-1-desktop.png");
    background-repeat: no-repeat;
    background-size: cover;
    background-position: center;
@@ -116,7 +116,7 @@ main.content {
    font-size: var(--fs-1);
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
-   margin-block-start: var(--padding-l-xl)
+   margin-block-start: var(--padding-s-m);
 }
 
 .game .front h1 span:first-of-type,
@@ -163,6 +163,7 @@ main.content {
    height: var(--padding-l-xl);
    fill: currentcolor;
    margin-inline: auto;
+   margin-block-start: var(--padding-s-m);
 }
 
 .back {
@@ -186,6 +187,7 @@ main.content {
    min-block-size: 0;
    z-index: 0;
    display: grid;
+   grid-template-rows: minmax(0, 1fr) auto;
    justify-content: center;
    align-items: center;
    background: transparent;
@@ -199,7 +201,7 @@ main.content {
    position: relative;
    z-index: 0;
    width: 100%;
-   height: auto;
+   height: 100%;
    object-fit: cover;
    border-radius: var(--card-radius);
 }
@@ -208,9 +210,7 @@ main.content {
    position: relative;
    z-index: 1;
    display: grid;
-   justify-content: center;
-   align-items: center;
-   margin-inline: auto;
+   place-items: center;
 }
 
 
@@ -218,7 +218,6 @@ main.content {
    width: var(--padding-l-xl);
    height: var(--padding-l-xl);
    fill: currentcolor;
-   margin-inline: auto;
 }
 
 .game-stat {
