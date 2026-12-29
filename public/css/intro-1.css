@@ -204,7 +204,7 @@ html.intro-1-nav-title-visible body:has(.intro-1-page-title-trigger[aria-expande
   opacity: 1;
 }
 
-.intro-1-nav-open.intro-1-nav-title-visible .intro-1-page-title {
+.intro-1-nav-open.intro-1-nav-title-visible .intro-1-page-title:not(.intro-1-page-title-trigger) {
   visibility: visible;
   opacity: 1;
 }
@@ -466,12 +466,10 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   font-size: var(--fs-01);
 }
 
-.img-container-ryerson-text-1,
-.img-container-ryerson-text-2 {
+.container-ryerson-text-1,
+.container-ryerson-text-2 {
   display: grid;
   justify-self: center;
-  gap: var(--padding-s-m);
-  font-size: var(--fs-0);
 }
 
 .small {
@@ -690,15 +688,26 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   .section-container-ryerson {
     display: grid;
-    grid-template-columns: 21.875rem minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    max-inline-size: var(--max-inline-size);
+    min-block-size: 0;
+    place-self: stretch center;
   }
 
-  .img-container-ryerson-text-1,
-  .img-container-ryerson-text-2 {
-    display: grid;
+  .section-container,
+  .section-container-intro,
+  .section-container-early {
+    align-items: center;
+    inline-size: 100%;
+    max-inline-size: var(--max-inline-size);
     justify-self: center;
-    gap: var(--padding-s-m);
+  }
+
+  .container-ryerson-text-1,
+  .container-ryerson-text-2 {
     font-size: var(--fs-0);
   }
 
@@ -715,7 +724,12 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   }
 }
 
+
 @media (width >=48rem) and (width <64rem) {
+  main {
+    grid-auto-flow: row;
+  }
+
   body[data-page="intro-1"] header.site-header {
     padding-inline: clamp(0.25rem, 1vw, 1rem);
     font-size: var(--fs-01);
@@ -724,5 +738,12 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   html.intro-1-nav-open body[data-page="intro-1"] header.site-header .header-inner {
     font-size: var(--fs-01);
     justify-content: flex-start;
+  }
+}
+
+@media (width >=64rem) {
+  .section-container-ryerson {
+    grid-template-columns: 21.875rem minmax(0, 1fr);
+    align-items: center;
   }
 }
