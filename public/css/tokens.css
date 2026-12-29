@@ -482,7 +482,7 @@
    /* Fluid from 320px to 1920px */
    --letter-spacing-normal: 0rem;
    --letter-spacing-small: clamp(0.012rem, calc(0.0114rem + 0.003vw), 0.015rem);
-   --letter-spacing-wide: clamp(0.06375rem, calc(0.0595rem + 0.02125vw), 0.085rem);
+   --letter-spacing-wide: clamp(0.0765rem, calc(0.0714rem + 0.0255vw), 0.102rem);
    --letter-spacing-display: clamp(-0.02125rem, calc(-0.0215rem + 0.00125vw), -0.02rem);
    --word-spacing-normal: normal;
    --word-spacing-header: clamp(0.017rem, calc(0.01615rem + 0.00425vw), 0.02125rem);

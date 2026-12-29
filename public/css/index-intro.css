@@ -77,18 +77,21 @@ main.content {
 .front>.img-genius {
    position: relative;
    display: grid;
-   align-items: self-end;
+   align-items: end;
    isolation: isolate;
    box-sizing: border-box;
    inline-size: min(clamp(200px, 35vw, 350px), 100%);
    aspect-ratio: 1/1;
    margin-inline: auto;
-   text-align: center;
+   text-align: left;
    box-shadow: 0 0 0.02rem var(--text-color);
    z-index: 1;
    max-height: var(--card-portrait-max-height);
-
    transition: opacity var(--card-transition), transform var(--card-transition);
+}
+
+.front>.img-genius p {
+   margin-block-end: 0;
    font-size: var(--fs-1);
 }
 
@@ -113,10 +116,11 @@ main.content {
    position: relative;
    z-index: 1;
    margin: 0;
-   font-size: var(--fs-1);
+   font-size: var(--fs-2);
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
-   margin-block-start: var(--padding-s-m);
+   margin-block-start: var(--padding-m-l);
+   letter-spacing: 0.3em;
 }
 
 .game .front h1 span:first-of-type,
@@ -159,11 +163,11 @@ main.content {
 }
 
 .front svg {
-   width: var(--padding-l-xl);
-   height: var(--padding-l-xl);
+   width: var(--padding-m-l);
+   height: var(--padding-m-l);
    fill: currentcolor;
    margin-inline: auto;
-   margin-block-start: var(--padding-s-m);
+   margin-block-start: 0;
 }
 
 .back {
@@ -176,8 +180,9 @@ main.content {
    color: var(--text-color);
    container-type: size;
    opacity: 0;
+   visibility: hidden;
    transform: translate(0);
-   transition: opacity 180ms ease, transform var(--card-transition);
+   transition: opacity 180ms ease, visibility 0s linear 180ms, transform var(--card-transition);
 }
 
 .background {
@@ -187,7 +192,7 @@ main.content {
    min-block-size: 0;
    z-index: 0;
    display: grid;
-   grid-template-rows: minmax(0, 1fr) auto;
+   grid-template-rows: minmax(0, 1fr) 1fr;
    justify-content: center;
    align-items: center;
    background: transparent;
@@ -211,12 +216,13 @@ main.content {
    z-index: 1;
    display: grid;
    place-items: center;
+   gap: var(--padding-s-m);
 }
 
 
 .background svg {
-   width: var(--padding-l-xl);
-   height: var(--padding-l-xl);
+   width: var(--padding-m-l);
+   height: var(--padding-m-l);
    fill: currentcolor;
 }
 
@@ -226,8 +232,6 @@ main.content {
    text-align: center;
    white-space: nowrap;
 }
-
-
 
 /* ========================================================
                         footer
@@ -258,7 +262,9 @@ footer {
 
 .game:is(.is-revealed, :hover, :focus-visible) .back {
    opacity: 1;
+   visibility: visible;
    transform: translate(0);
+   transition-delay: 0s;
 }
 
 .game:is(.is-revealed, :hover, :focus-visible) .game-stat {
@@ -314,7 +320,20 @@ footer {
 }
 
 @media (width >=48rem) {
+   .front>.img-genius p {
+      margin-block-end: var(--padding-s);
+      font-size: var(--fs-1);
+   }
+
    .game-stat {
       font-size: var(--fs-2);
+   }
+
+   .front svg {
+      width: var(--padding-m-l);
+      height: var(--padding-m-l);
+      fill: currentcolor;
+      margin-inline: auto;
+      margin-block-start: var(--padding-s);
    }
 }
