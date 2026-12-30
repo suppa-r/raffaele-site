@@ -449,16 +449,32 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   color: var(--text-color);
   position: relative;
   z-index: 1000;
-  font-weight: 400;
+  font-weight: 100;
   paint-order: stroke fill;
-  -webkit-text-stroke: 0.012em color-mix(in srgb, var(--base-color) 75%, transparent);
-  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--text-color) 65%, transparent);
+  -webkit-text-stroke: 0.016em color-mix(in srgb, var(--base-color) 100%, transparent);
+  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--base-color) 80%, transparent);
   max-inline-size: 90%;
   margin-inline: auto;
   text-wrap: balance;
   word-spacing: normal;
   font-size: var(--fs-0);
   white-space: normal;
+}
+
+.img-container-ryerson {
+  color: var(--text-color);
+  align-content: start;
+  -webkit-text-stroke: 0.016em color-mix(in srgb, var(--text-color) 100%, transparent);
+  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--text-color) 80%, transparent);
+}
+
+.img-container-ryerson p {
+  color: var(--text-color);
+}
+
+.img-container-ryerson p:first-child {
+  align-items: start;
+  padding-block-start: var(--padding-s-m);
 }
 
 .container-ryerson-text-1,
