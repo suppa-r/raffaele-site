@@ -451,8 +451,8 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   z-index: 1000;
   font-weight: 400;
   paint-order: stroke fill;
-  -webkit-text-stroke: 0.012em color-mix(in srgb, var(--text-color) 75%, transparent);
-  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--base-color) 65%, transparent);
+  -webkit-text-stroke: 0.012em color-mix(in srgb, var(--base-color) 75%, transparent);
+  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--text-color) 65%, transparent);
   max-inline-size: 90%;
   margin-inline: auto;
   text-wrap: balance;
