@@ -459,22 +459,19 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   word-spacing: normal;
   font-size: var(--fs-0);
   white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .img-container-ryerson {
   color: var(--text-color);
   align-content: start;
-  -webkit-text-stroke: 0.016em color-mix(in srgb, var(--text-color) 100%, transparent);
-  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--text-color) 80%, transparent);
-}
-
-.img-container-ryerson p {
-  color: var(--text-color);
+  max-inline-size: 95%;
 }
 
 .img-container-ryerson p:first-child {
   align-items: start;
-  padding-block-start: var(--padding-s-m);
+  padding-block: 0;
+  margin-block-start: var(--padding-m);
 }
 
 .container-ryerson-text-1,
@@ -754,8 +751,17 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .img-container-early p,
   .img-container-ryerson p {
     font-size: var(--fs-0);
-    max-inline-size: 90%;
+    max-inline-size: 100%;
     white-space: normal;
+  }
+
+  .img-container-ryerson {
+    align-items: center;
+    padding-block-end: var(--padding-m);
+  }
+
+  .img-container-ryerson p:last-child {
+    padding-block-end: var(--padding-m);
   }
 }
 
