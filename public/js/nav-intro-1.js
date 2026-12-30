@@ -8,7 +8,16 @@
   const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
   const reducedMotionQuery = window.matchMedia(REDUCED_MOTION_QUERY);
   const NAV_ITEM_SELECTOR = ".nav-item";
-  const SECTION_CONTAINER_SELECTOR = ".section-container";
+  const SECTION_CONTAINER_SELECTOR = [
+    ".section-container",
+    ".section-container-intro",
+    ".section-container-early",
+    ".section-container-ryerson",
+    ".section-container-revit",
+    ".section-container-architecture",
+    ".section-container-stuff",
+    ".section-container-contact",
+  ].join(", ");
   const mobileQuery = window.matchMedia("(width < 48rem)");
 
   let menuButton = null;

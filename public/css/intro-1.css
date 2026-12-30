@@ -378,7 +378,11 @@ main>section[id]> :is(.section-container,
   background: var(--base-color);
 }
 
-main>section[id]:has(> .section-container.has-more-content)::after {
+main>section[id]:has(> .has-more-content) {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+main>section[id]:has(> .has-more-content)::after {
   content: "scroll to read more";
   display: block;
   inline-size: 100%;
@@ -391,7 +395,7 @@ main>section[id]:has(> .section-container.has-more-content)::after {
   text-wrap: balance;
 }
 
-main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
+main>section[id]:has(> .has-more-content.at-bottom)::after {
   visibility: hidden;
 }
 
