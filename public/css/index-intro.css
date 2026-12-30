@@ -67,6 +67,10 @@ main.content {
 }
 
 .front {
+   display: grid;
+   grid-template-rows: repeat(2, minmax(0, 1fr));
+   place-items: center;
+   container-type: size;
    border-radius: var(--card-radius);
    background: var(--base-color);
    color: var(--text-color);
@@ -80,19 +84,29 @@ main.content {
    align-items: end;
    isolation: isolate;
    box-sizing: border-box;
-   inline-size: min(clamp(200px, 35vw, 350px), 100%);
+   inline-size: min(clamp(200px, 35vw, 350px), 50cqb);
    aspect-ratio: 1/1;
    margin-inline: auto;
    text-align: left;
-   box-shadow: 0 0 0.02rem var(--text-color);
+   box-shadow: none;
+   border: none;
+   outline: none;
    z-index: 1;
-   max-height: var(--card-portrait-max-height);
+   max-block-size: min(var(--card-portrait-max-height), 50cqb);
    transition: opacity var(--card-transition), transform var(--card-transition);
 }
 
 .front>.img-genius p {
    margin-block-end: 0;
    font-size: var(--fs-1);
+   white-space: nowrap;
+}
+
+.front-content {
+   display: grid;
+   justify-items: center;
+   align-content: center;
+   row-gap: var(--padding-l-xl);
 }
 
 .img-genius::before {
@@ -119,7 +133,6 @@ main.content {
    font-size: var(--fs-2);
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
-   margin-block-start: var(--padding-m-l);
    letter-spacing: 0.3em;
 }
 
@@ -163,16 +176,16 @@ main.content {
 }
 
 .front svg {
-   width: var(--padding-m-l);
-   height: var(--padding-m-l);
+   width: var(--padding-l-xl);
+   height: var(--padding-l-xl);
    fill: currentcolor;
    margin-inline: auto;
-   margin-block-start: 0;
 }
 
 .back {
    z-index: 20;
    display: grid;
+   grid-template-rows: repeat(2, minmax(0, 1fr));
    justify-content: center;
    align-items: center;
    border-radius: var(--card-radius);
@@ -181,25 +194,13 @@ main.content {
    container-type: size;
    opacity: 0;
    visibility: hidden;
-   transform: translate(0);
+   transform: scale(0.92);
    transition: opacity 180ms ease, visibility 0s linear 180ms, transform var(--card-transition);
 }
 
 .background {
-   position: relative;
-   inline-size: 100%;
-   block-size: 100cqb;
-   min-block-size: 0;
-   z-index: 0;
-   display: grid;
-   grid-template-rows: minmax(0, 1fr) 1fr;
-   justify-content: center;
-   align-items: center;
-   background: transparent;
-   opacity: 0;
+   display: contents;
    visibility: hidden;
-   transform: scale(0.92, 0.92);
-   transition: opacity 180ms ease, visibility 0s linear 180ms, transform var(--card-transition);
 }
 
 .background>img {
@@ -207,23 +208,27 @@ main.content {
    z-index: 0;
    width: 100%;
    height: 100%;
-   object-fit: cover;
+   object-fit: contain;
    border-radius: var(--card-radius);
+   border: none;
+   outline: none;
+   box-shadow: none;
 }
 
 .background-content {
    position: relative;
    z-index: 1;
    display: grid;
-   place-items: center;
-   gap: var(--padding-s-m);
+   justify-content: center;
+   align-items: center;
+   row-gap: var(--padding-m-l);
 }
 
-
 .background svg {
-   width: var(--padding-m-l);
-   height: var(--padding-m-l);
+   width: var(--padding-l-xl);
+   height: var(--padding-l-xl);
    fill: currentcolor;
+   margin-inline: auto;
 }
 
 .game-stat {
@@ -263,7 +268,7 @@ footer {
 .game:is(.is-revealed, :hover, :focus-visible) .back {
    opacity: 1;
    visibility: visible;
-   transform: translate(0);
+   transform: var(--card-background-active-transform);
    transition-delay: 0s;
 }
 
@@ -272,10 +277,7 @@ footer {
 }
 
 .game:is(.is-revealed, :hover, :focus-visible) .background {
-   opacity: 1;
    visibility: visible;
-   transform: var(--card-background-active-transform);
-   transition-delay: 0s;
 }
 
 @keyframes fade {
@@ -327,13 +329,5 @@ footer {
 
    .game-stat {
       font-size: var(--fs-2);
-   }
-
-   .front svg {
-      width: var(--padding-m-l);
-      height: var(--padding-m-l);
-      fill: currentcolor;
-      margin-inline: auto;
-      margin-block-start: var(--padding-s);
    }
 }
