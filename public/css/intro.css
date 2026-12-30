@@ -3,6 +3,7 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     grid-template-rows: auto 1fr auto;
+    font-size: var(--fs-0);
 }
 
 /* ========================================================
@@ -22,7 +23,6 @@ header {
     padding-block: var(--padding-2xs-xs);
     letter-spacing: var(--letter-spacing-small);
     word-spacing: var(--word-spacing-header);
-    font-size: var(--fs-01);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -63,7 +63,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--padding-xs-s);
+    gap: var(--padding-2xs-xs);
 }
 
 .logo {
@@ -168,7 +168,7 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 .text-break {
     display: block;
     padding-inline-start: var(--padding-xs);
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .fancy-quote {
@@ -195,6 +195,7 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 
 .intro-quote-line {
     display: block;
+    white-space: normal;
 }
 
 .intro-single-line .text-break,

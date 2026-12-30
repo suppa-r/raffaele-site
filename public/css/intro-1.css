@@ -13,6 +13,7 @@
   justify-content: center;
   align-items: center;
   grid-template-rows: auto minmax(0, 1fr) auto;
+  font-size: var(--fs-0);
 }
 
 /* ========================================================
@@ -32,7 +33,6 @@ header {
   padding-block: var(--padding-2xs-xs);
   letter-spacing: var(--letter-spacing-small);
   word-spacing: var(--word-spacing-header);
-  font-size: var(--fs-01);
 }
 
 header::before {
@@ -67,7 +67,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--padding-xs-s);
+  gap: var(--padding-2xs-xs);
 }
 
 .logo {
@@ -321,12 +321,6 @@ html.intro-1-nav-closing main>section[id] {
   margin-block: 0;
 }
 
-.section-container-early>p,
-.section-container-ryerson>p {
-  overflow-wrap: nowrap;
-  hyphens: none;
-}
-
 main>section[id]> :is(.section-container,
   .section-container-intro,
   .section-container-early,
@@ -457,13 +451,12 @@ main>section[id]:has(> .section-container.has-more-content.at-bottom)::after {
   text-shadow:
     0 1px 2px var(--base-color),
     0 0 1px var(--base-color);
-
   max-inline-size: 100%;
   margin-inline: auto;
-  white-space: nowrap;
   text-wrap: balance;
   word-spacing: normal;
-  font-size: var(--fs-01);
+  font-size: var(--fs-0);
+  white-space: normal;
 }
 
 .container-ryerson-text-1,
@@ -585,7 +578,7 @@ footer {
 
 .back-to-top svg {
   display: block;
-  width: 35%;
+  width: var(--padding-m-l);
   height: auto;
   margin-inline: auto;
 }
@@ -745,10 +738,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     font-size: var(--fs-0);
     max-inline-size: 90%;
     white-space: normal;
-  }
-
-  .back-to-top svg {
-    width: 50%;
   }
 }
 

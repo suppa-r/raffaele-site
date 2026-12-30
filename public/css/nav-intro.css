@@ -260,7 +260,8 @@ Animation keyframes
 
   100% {
     transform: translateY(0);
-    background-color: color-mix(in srgb, var(--text-color) 65%, var(--base-color));
+    /* background-color: color-mix(in srgb, var(--text-color) 65%, var(--base-color)); */
+    background-color: var(--text-color);
   }
 }
 
@@ -277,7 +278,7 @@ Animation keyframes
 
   100% {
     transform: translateY(0);
-    background-color: color-mix(in srgb, var(--text-color) 45%, var(--base-color));
+    background-color: var(--text-color);
   }
 }
 
@@ -289,19 +290,19 @@ Animation keyframes
 
   100% {
     transform: translateY(0);
-    background-color: color-mix(in srgb, var(--text-color) 25%, var(--base-color));
+    background-color: var(--text-color);
   }
 }
 
 @keyframes animate-out-top-bar {
   0% {
     transform: translateY(0);
-    background-color: color-mix(in srgb, var(--text-color) 25%, var(--base-color));
+    background-color: var(--text-color);
   }
 
   60% {
     transform: translateY(5px);
-    background-color: color-mix(in srgb, var(--text-color) 35%, var(--base-color));
+    background-color: var(--text-color);
   }
 
   100% {
@@ -313,12 +314,12 @@ Animation keyframes
 @keyframes animate-out-bottom-bar {
   0% {
     transform: translateY(0);
-    background-color: color-mix(in srgb, var(--text-color) 20%, var(--base-color));
+    background-color: var(--text-color);
   }
 
   60% {
     transform: translateY(-5px);
-    background-color: color-mix(in srgb, var(--text-color) 45%, var(--base-color));
+    background-color: var(--text-color);
   }
 
   100% {
@@ -330,7 +331,7 @@ Animation keyframes
 @keyframes animate-out-middle-bar {
   0% {
     transform: translateY(0);
-    background-color: color-mix(in srgb, var(--text-color) 15%, var(--base-color));
+    background-color: var(--text-color);
   }
 
   100% {

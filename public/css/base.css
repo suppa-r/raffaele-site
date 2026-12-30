@@ -31,6 +31,7 @@ body {
     -webkit-font-smoothing: auto;
     text-rendering: auto;
     hyphens: auto;
+    line-height: 1.5;
 }
 
 .secondary-text {
@@ -79,21 +80,25 @@ main>p {
 .prose {
     align-items: center;
     max-inline-size: min(100%, 70ch);
-    padding-inline: var(--padding-3xs-2xs);
+    padding-inline: var(--padding-2xs-xs);
 }
 
 .prose p {
-    overflow-wrap: nowrap;
-    hyphens: none;
+    white-space: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    text-wrap: pretty;
+    padding-block-start: var(--padding-4xs-3xs);
+
 }
 
-.prose>*+*,
-.prose p .line+.line {
-    margin-block-start: var(--prose-flow, var(--padding-3xs-2xs));
-}
-
-.prose>*+* {
-    padding-block: 0;
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+    text-wrap: balance;
 }
 
 /* ============================================
