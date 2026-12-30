@@ -317,7 +317,6 @@ html.intro-1-nav-closing main>section[id] {
 .section-container-intro>*:not(.img-container-intro),
 .section-container-early>*:not(.img-container-early),
 .section-container-ryerson>*:not(.img-container-ryerson) {
-  flex: 0 0 auto;
   margin-block: 0;
 }
 
@@ -404,8 +403,7 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
 .img-container-ryerson {
   position: relative;
   display: grid;
-  justify-content: center;
-  align-items: center;
+  align-content: center;
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
@@ -446,16 +444,16 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
 .img-container-intro p,
 .img-container-early p,
 .img-container-ryerson p {
+  display: grid;
+  align-items: center;
   color: var(--text-color);
   position: relative;
   z-index: 1000;
-  font-weight: 700;
+  font-weight: 400;
   paint-order: stroke fill;
-  -webkit-text-stroke: 0.018em color-mix(in srgb, var(--text-color) 88%, transparent);
-  text-shadow:
-    0 1px 2px var(--base-color),
-    0 0 1px var(--base-color);
-  max-inline-size: 100%;
+  -webkit-text-stroke: 0.012em color-mix(in srgb, var(--text-color) 75%, transparent);
+  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--base-color) 65%, transparent);
+  max-inline-size: 90%;
   margin-inline: auto;
   text-wrap: balance;
   word-spacing: normal;
