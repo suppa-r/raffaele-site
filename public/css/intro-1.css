@@ -440,8 +440,8 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-  opacity: 0.75;
-  z-index: -10;
+  opacity: 0.6;
+  z-index: -1000;
 }
 
 .img-container-intro::before {
@@ -463,8 +463,8 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   position: relative;
   z-index: 1000;
   paint-order: stroke fill;
-  -webkit-text-stroke: 0.016em color-mix(in srgb, var(--base-color) 100%, transparent);
-  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--base-color) 80%, transparent);
+  -webkit-text-stroke: 0.016em color-mix(in srgb, var(--text-color) 100%, transparent);
+  text-shadow: 0 1px 1.5px color-mix(in srgb, var(--text-color) 80%, transparent);
   max-inline-size: 95%;
   margin-inline: auto;
   text-wrap: balance;
@@ -472,6 +472,8 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   font-size: var(--fs-0);
   white-space: normal;
   overflow-wrap: break-word;
+  padding-block: 0;
+  margin-block: 0;
 }
 
 .container-ryerson-text-1 {
@@ -576,7 +578,7 @@ footer {
 
 .back-to-top svg {
   display: block;
-  width: var(--space-m);
+  width: var(--space-s);
   height: auto;
   margin-inline: auto;
 }
@@ -683,8 +685,8 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
   .img-container-intro p,
   .img-container-early p,
   .img-container-ryerson p {
-    -webkit-text-stroke: 0.006em color-mix(in srgb, var(--base-color) 100%, transparent);
-    text-shadow: 0 0 0.5px color-mix(in srgb, var(--base-color) 80%, transparent);
+    -webkit-text-stroke: 0.006em color-mix(in srgb, var(--text-color) 100%, transparent);
+    text-shadow: 0 0 0.5px color-mix(in srgb, var(--text-color) 80%, transparent);
   }
 }
 
@@ -736,9 +738,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     place-self: stretch center;
   }
 
-  .section-container,
-  .section-container-intro,
-  .section-container-early {
+  .section-container {
     align-items: center;
     inline-size: 100%;
     max-inline-size: var(--max-inline-size);
