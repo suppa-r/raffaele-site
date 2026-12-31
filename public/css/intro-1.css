@@ -78,7 +78,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: var(--space-xs);
 }
 
 .logo {
@@ -676,6 +676,15 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   .back-to-top:hover .back-to-top-inner {
     animation: none;
+  }
+}
+
+@media (width <48rem) {
+  .img-container-intro p,
+  .img-container-early p,
+  .img-container-ryerson p {
+    -webkit-text-stroke: 0.006em color-mix(in srgb, var(--base-color) 100%, transparent);
+    text-shadow: 0 0 0.5px color-mix(in srgb, var(--base-color) 80%, transparent);
   }
 }
 
