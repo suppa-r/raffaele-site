@@ -366,6 +366,8 @@ Animation keyframes
   body[data-page="intro"] .nav-links li a {
     font-size: var(--fs-2);
     white-space: nowrap;
+    inline-size: fit-content;
+    block-size: fit-content;
   }
 
   /* the li-anchored line below replaces the mobile a-anchored line */

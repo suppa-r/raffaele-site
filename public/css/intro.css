@@ -23,6 +23,8 @@ header {
     padding-block: var(--padding-2xs-xs);
     letter-spacing: var(--letter-spacing-small);
     word-spacing: var(--word-spacing-header);
+    font-size: var(--fs-01);
+    padding-inline: var(--padding-2xs);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -63,7 +65,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--padding-2xs-xs);
+    gap: var(--padding-4xs);
 }
 
 .logo {
@@ -230,8 +232,15 @@ footer {
 
 @media (width >=48rem) {
     header {
+        padding-inline: var(--padding-l);
         justify-content: space-between;
         font-size: var(--fs-0);
+    }
+
+    .header-inner {
+        display: flex;
+        align-items: center;
+        gap: var(--padding-xs);
     }
 
     .fancy-quote {

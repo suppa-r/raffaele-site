@@ -3,7 +3,6 @@ body[data-page="intro-1"] nav {
   inline-size: 100%;
   min-inline-size: 0;
   z-index: 3000;
-  pointer-events: all;
   font-size: var(--fs-1);
 }
 
@@ -39,11 +38,11 @@ body[data-page="intro-1"] .nav-links.open {
 body[data-page="intro-1"] .nav-item {
   list-style: none;
   display: flex;
+  justify-content: space-between;
   align-items: center;
   flex: 0 0 auto;
-  inline-size: min(100vw, var(--padding-7xl-8xl));
+  inline-size: min(100vw, var(--padding-8xl-9xl));
   position: relative;
-  pointer-events: all;
 }
 
 body[data-page="intro-1"] .nav-item a,
@@ -77,9 +76,13 @@ body[data-page="intro-1"] .nav-item a span {
   text-align: end;
 }
 
+body[data-page="intro-1"] .nav-close-item {
+  font-size: var(--fs-01);
+}
+
 body[data-page="intro-1"] .nav-item svg {
-  height: var(--padding-l);
-  width: var(--padding-l);
+  block-size: var(--padding-l);
+  inline-size: var(--padding-l);
   object-fit: cover;
   border-radius: 50%;
   fill: var(--text-color);
@@ -97,14 +100,12 @@ body[data-page="intro-1"] .nav-item svg {
 
   body[data-page="intro-1"] .nav-links {
     position: static;
-    inset: auto;
     block-size: auto;
     overflow: visible;
     flex-flow: row nowrap;
     justify-content: center;
     padding-inline-end: clamp(0.20rem, 4.2vw - 2.086rem, var(--space-m));
     gap: var(--space-s-m);
-    padding-block: 0;
   }
 
   body[data-page="intro-1"] .nav-item {
@@ -113,7 +114,7 @@ body[data-page="intro-1"] .nav-item svg {
   }
 
   body[data-page="intro-1"] .nav-close-item {
-    padding-inline-start: var(--padding-l-xl);
+    padding-inline-start: var(--padding-m-l);
   }
 
   body[data-page="intro-1"] .nav-item a,
@@ -142,8 +143,8 @@ body[data-page="intro-1"] .nav-item svg {
 
   body[data-page="intro-1"] .nav-item svg {
     flex-shrink: 0;
-    width: var(--padding-m);
-    height: var(--padding-m);
+    inline-size: var(--padding-m);
+    block-size: var(--padding-m);
   }
 }
 

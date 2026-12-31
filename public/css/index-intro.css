@@ -69,7 +69,8 @@ main.content {
 .front {
    display: grid;
    grid-template-rows: repeat(2, minmax(0, 1fr));
-   place-items: center;
+   justify-content: center;
+   align-items: center;
    container-type: size;
    border-radius: var(--card-radius);
    background: var(--base-color);
@@ -104,8 +105,8 @@ main.content {
 
 .front-content {
    display: grid;
-   justify-items: center;
-   align-content: center;
+   justify-content: center;
+   align-items: center;
    row-gap: var(--padding-l-xl);
 }
 
@@ -139,6 +140,7 @@ main.content {
 .game .front h1 span:first-of-type,
 .game .front h1 span:nth-of-type(2) {
    position: relative;
+   white-space: nowrap;
 }
 
 .game .front h1 span:first-of-type {
