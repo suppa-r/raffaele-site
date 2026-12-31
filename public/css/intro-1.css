@@ -314,6 +314,9 @@ html.intro-1-nav-closing main>section[id] {
   pointer-events: none;
 }
 
+/* .section-container-* zero-margin rule is only needed if
+you want to explicitly keep those children marginless against other styles. */
+
 .section-container-intro>*:not(.img-container-intro),
 .section-container-early>*:not(.img-container-early),
 .section-container-ryerson>*:not(.img-container-ryerson) {
@@ -403,7 +406,8 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
 .img-container-ryerson {
   position: relative;
   display: grid;
-  align-content: center;
+  justify-content: center;
+  align-items: center;
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
@@ -444,16 +448,13 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
 .img-container-intro p,
 .img-container-early p,
 .img-container-ryerson p {
-  display: grid;
-  align-items: center;
   color: var(--text-color);
   position: relative;
   z-index: 1000;
-  font-weight: 100;
   paint-order: stroke fill;
   -webkit-text-stroke: 0.016em color-mix(in srgb, var(--base-color) 100%, transparent);
   text-shadow: 0 1px 1.5px color-mix(in srgb, var(--base-color) 80%, transparent);
-  max-inline-size: 90%;
+  max-inline-size: 95%;
   margin-inline: auto;
   text-wrap: balance;
   word-spacing: normal;
@@ -462,21 +463,13 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   overflow-wrap: break-word;
 }
 
-.img-container-ryerson {
-  color: var(--text-color);
-  align-content: start;
-  max-inline-size: 95%;
-}
-
-.img-container-ryerson p:first-child {
+/* .img-container-ryerson p:first-child {
   align-items: start;
   padding-block: 0;
   margin-block-start: var(--padding-m);
-}
+} */
 
-.container-ryerson-text-1,
-.container-ryerson-text-2 {
-  display: grid;
+.container-ryerson-text-1 {
   justify-self: center;
 }
 
@@ -742,8 +735,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     justify-self: center;
   }
 
-  .container-ryerson-text-1,
-  .container-ryerson-text-2 {
+  .container-ryerson-text-1 {
     font-size: var(--fs-0);
   }
 
@@ -753,15 +745,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     font-size: var(--fs-0);
     max-inline-size: 100%;
     white-space: normal;
-  }
-
-  .img-container-ryerson {
-    align-items: center;
-    padding-block-end: var(--padding-m);
-  }
-
-  .img-container-ryerson p:last-child {
-    padding-block-end: var(--padding-m);
   }
 }
 
