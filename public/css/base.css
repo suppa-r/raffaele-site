@@ -1,7 +1,7 @@
 :root {
     /* Shared page layout */
     --max-inline-size: min(95vw, calc(30rem + 50vw), 160rem);
-    --page-inline-padding: clamp(var(--padding-s), 2vw, var(--padding-l));
+    --page-inline-padding: clamp(var(--space-s), 2vw, var(--space-l));
     --scroll-offset: max(3rem, env(safe-area-inset-top, 0px));
 }
 
@@ -44,7 +44,7 @@ body {
     position: relative;
     min-block-size: 100vh;
     min-block-size: 100svh;
-    padding-block: max(var(--padding-3xs-2xs), env(safe-area-inset-top, 0px)) max(var(--padding-3xs-2xs), env(safe-area-inset-bottom, 0px));
+    padding-block: max(var(--space-3xs-2xs), env(safe-area-inset-top, 0px)) max(var(--space-3xs-2xs), env(safe-area-inset-bottom, 0px));
     isolation: isolate;
     overflow: hidden;
 }
@@ -78,7 +78,7 @@ main>h6 {
 
 .prose {
     max-inline-size: min(100%, 70ch);
-    padding-inline: var(--padding-2xs-xs);
+    padding-inline: var(--space-2xs);
     text-align: center;
 }
 
@@ -87,7 +87,7 @@ main>h6 {
     overflow-wrap: break-word;
     hyphens: auto;
     text-wrap: pretty;
-    padding-block-start: var(--padding-4xs-3xs);
+    padding-block-start: var(--space-4xs-3xs);
 
 }
 

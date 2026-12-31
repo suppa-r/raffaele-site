@@ -75,7 +75,7 @@ body[data-page="intro"] nav ul {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: var(--padding-xl-2xl);
+  gap: var(--space-xl);
 }
 
 body[data-page="intro"] .nav-links {
@@ -90,8 +90,8 @@ body[data-page="intro"] .nav-links li {
   flex: 0 0 auto;
   inline-size: 60vw;
   aspect-ratio: 5 / 2;
-  margin: 0 var(--padding-xs-s);
-  padding: 0 var(--padding-xs-s);
+  margin: 0 var(--space-xs);
+  padding: 0 var(--space-xs);
   border-radius: 50%;
   text-align: center;
 }
@@ -152,7 +152,7 @@ body[data-page="intro"] .slide-in-nav-item-delay-1-reverse {
 
 body[data-page="intro"] .open-overlay {
   z-index: 100;
-  width: var(--space-s-m);
+  width: var(--space-s);
   display: block;
   cursor: pointer;
   background: transparent;
@@ -260,7 +260,6 @@ Animation keyframes
 
   100% {
     transform: translateY(0);
-    /* background-color: color-mix(in srgb, var(--text-color) 65%, var(--base-color)); */
     background-color: var(--text-color);
   }
 }
@@ -359,8 +358,8 @@ Animation keyframes
     position: relative;
     flex: 0 1 clamp(18rem, 30vw, 24rem);
     min-inline-size: 18rem;
-    margin: var(--padding-xs-s);
-    padding: var(--padding-xs-s) var(--padding-m-l);
+    margin: var(--space-s);
+    padding: var(--space-s) var(--space-m);
   }
 
   body[data-page="intro"] .nav-links li a {
@@ -417,7 +416,7 @@ Animation keyframes
   }
 
   body[data-page="intro"] .nav-links li:hover a::after {
-    transform: translate(-50%, var(--padding-xs-s));
+    transform: translate(-50%, var(--space-xs));
     opacity: 1;
   }
 }

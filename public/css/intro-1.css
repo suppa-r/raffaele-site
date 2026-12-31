@@ -3,8 +3,8 @@
   --intro-nav-fade-in-duration: 0.4s;
   --intro-nav-fade-in-delay: 0.2s;
   --profile-title-inline-size: clamp(18rem, 42vw, 36rem);
-  --back-to-top-width: var(--padding-2xl-3xl);
-  --back-to-top-height: var(--padding-2xl-3xl);
+  --back-to-top-width: var(--padding-2xl);
+  --back-to-top-height: var(--padding-2xl);
 }
 
 .wrapper {
@@ -30,7 +30,7 @@ header {
   isolation: isolate;
   line-height: 1;
   background: transparent;
-  padding-block: var(--padding-2xs-xs);
+  padding-block: var(--space-2xs);
   letter-spacing: var(--letter-spacing-small);
   word-spacing: var(--word-spacing-header);
 }
@@ -45,7 +45,7 @@ header::before {
   box-sizing: border-box;
   z-index: 0;
   opacity: 1;
-  border-radius: var(--padding-xl-2xl);
+  border-radius: var(--padding-xl);
   background: var(--gradient-header);
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
@@ -67,7 +67,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--padding-2xs-xs);
+  gap: var(--padding-2xs);
 }
 
 .logo {
@@ -83,8 +83,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   display: block;
   object-fit: cover;
   background-color: var(--base-color);
-  width: var(--padding-m-l);
-  height: var(--padding-m-l);
+  width: var(--space-m);
+  height: var(--space-m);
   border-radius: 50%;
   overflow: hidden;
   box-shadow: 0 0 0.5rem var(--text-color);
@@ -98,7 +98,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .header-title span {
-  margin-inline-end: var(--padding-3xs-2xs);
+  margin-inline-end: var(--space-3xs);
   color: var(--text-span);
 }
 
@@ -138,8 +138,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .intro-1-page-title svg {
-  width: var(--padding-xl-2xl);
-  height: var(--padding-xl-2xl);
+  width: var(--space-xl);
+  height: var(--space-xl);
   fill: currentcolor;
 }
 
@@ -156,7 +156,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
   display: block;
   padding-inline-start: 0;
   font-size: var(--fs-3);
-  padding-block-start: var(--stack-gap, var(--padding-4xs-3xs));
+  padding-block-start: var(--stack-gap, var(--space-4xs));
 }
 
 ::view-transition-old(intro1-page-title) {
@@ -240,7 +240,7 @@ main {
 }
 
 main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact) {
-  gap: var(--padding-xs-s);
+  gap: var(--space-xs);
   position: absolute;
   inset-block: 0;
   inset-inline: 0.1em;
@@ -254,7 +254,7 @@ main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact
   width: 100%;
   display: grid;
   place-items: center;
-  padding-block-start: var(--padding-s-m);
+  padding-block-start: var(--space-s);
 }
 
 .profile-title {
@@ -268,7 +268,7 @@ main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
   background-size: 200% 100%;
-  border-radius: var(--padding-l-xl);
+  border-radius: var(--space-l);
   display: block;
   z-index: 1000;
   isolation: isolate;
@@ -284,7 +284,7 @@ main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact
   white-space: nowrap;
   text-align: center;
   color: var(--text-color);
-  border-radius: var(--padding-l-xl);
+  border-radius: var(--space-l);
   box-shadow: 0 0 0.5rem var(--text-color);
   display: block;
   inline-size: 100%;
@@ -293,7 +293,7 @@ main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact
   font-kerning: normal;
   margin-inline: auto;
   isolation: isolate;
-  padding-block: var(--padding-2xs);
+  padding-block: var(--space-2xs);
 }
 
 main>section[id]:target .profile-title {
@@ -388,7 +388,7 @@ main>section[id]:has(> .has-more-content)::after {
   content: "scroll to read more";
   display: block;
   inline-size: 100%;
-  padding-block-end: var(--padding-xs-s);
+  padding-block-end: var(--space-xs);
   color: var(--text-color);
   background: transparent;
   line-height: 1;
@@ -417,7 +417,7 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   margin-inline: auto;
   text-align: center;
   box-shadow: 0 0 0.02rem var(--text-color);
-  margin-block: var(--padding-s-m);
+  margin-block: var(--space-s);
 }
 
 .img-container-intro::before,
@@ -463,12 +463,6 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   overflow-wrap: break-word;
 }
 
-/* .img-container-ryerson p:first-child {
-  align-items: start;
-  padding-block: 0;
-  margin-block-start: var(--padding-m);
-} */
-
 .container-ryerson-text-1 {
   justify-self: center;
 }
@@ -482,7 +476,7 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   font-size: var(--fs-1);
   font-weight: 700;
   font-style: italic;
-  padding-inline: var(--padding-2xs-xs);
+  padding-inline: var(--space-2xs);
 }
 
 .img-genius {
@@ -499,22 +493,7 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   margin-inline: auto;
   text-align: center;
   box-shadow: 0 0 0.02rem var(--text-color);
-  margin-block: var(--padding-s-m);
-}
-
-.img-genius::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-position: center;
-  opacity: 0.75;
-  z-index: -10;
-}
-
-.img-genius::before {
-  background-image: url("../images/great escape.jpg");
+  margin-block: var(--space-s);
 }
 
 /* ========================================================
@@ -586,7 +565,7 @@ footer {
 
 .back-to-top svg {
   display: block;
-  width: var(--padding-m-l);
+  width: var(--space-m);
   height: auto;
   margin-inline: auto;
 }
@@ -679,7 +658,7 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
 @media (width >=48rem) {
   header {
-    padding-inline-start: var(--padding-2xs-xs);
+    padding-inline-start: var(--space-2xs);
     font-size: var(--fs-0);
   }
 
@@ -709,10 +688,9 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   .intro-1-page-title-trigger .title-emphasis {
     display: inline-block;
-    padding-inline-start: var(--padding-3xs-2xs);
-    font-family: var(--secondary-font);
+    padding-inline-start: var(--space-3xs);
+    font-family: var(--secondary-text);
     font-size: var(--fs-3);
-    font-style: var(--secondary-font-style);
   }
 
   .section-container-ryerson {

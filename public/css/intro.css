@@ -20,11 +20,11 @@ header {
     isolation: isolate;
     line-height: 1;
     background: transparent;
-    padding-block: var(--padding-2xs-xs);
+    padding-block: var(--space-xs);
     letter-spacing: var(--letter-spacing-small);
     word-spacing: var(--word-spacing-header);
     font-size: var(--fs-01);
-    padding-inline: var(--padding-2xs);
+    padding-inline: var(--space-2xs);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -44,7 +44,7 @@ header::before {
     box-sizing: border-box;
     z-index: 0;
     opacity: 1;
-    border-radius: var(--padding-xl-2xl);
+    border-radius: var(--space-xl);
     background: var(--gradient-header);
     -webkit-backdrop-filter: var(--backdrop-blur);
     backdrop-filter: var(--backdrop-blur);
@@ -65,7 +65,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--padding-4xs);
+    gap: var(--space-4xs);
 }
 
 .logo {
@@ -81,8 +81,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
     display: block;
     object-fit: cover;
     background-color: var(--base-color);
-    width: var(--padding-m-l);
-    height: var(--padding-m-l);
+    width: var(--space-m);
+    height: var(--space-m);
     border-radius: 50%;
     overflow: hidden;
     box-shadow: 0 0 0.5rem var(--text-color);
@@ -96,7 +96,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 }
 
 .header-title span {
-    margin-inline-end: var(--padding-3xs-2xs);
+    margin-inline-end: var(--space-3xs);
     color: var(--text-span);
 }
 /* ========================================================
@@ -112,19 +112,21 @@ main {
     flex: 1;
 }
 
+body[data-page="intro"] main.prose {
+    max-inline-size: var(--max-inline-size);
+}
+
 .wrapper-gradient-text {
     display: grid;
     place-content: center;
     justify-content: center;
     text-align: center;
-    font-family: var(--secondary-font);
     font-size: var(--fs-4);
-    font-weight: var(--secondary-font-weight);
     letter-spacing: var(--letter-spacing-small);
     white-space: nowrap;
     margin-inline: auto;
     width: fit-content;
-    margin-block-end: var(--padding-s-m);
+    margin-block-end: var(--space-s);
 }
 
 .text-layer {
@@ -169,15 +171,14 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 
 .text-break {
     display: block;
-    padding-inline-start: var(--padding-xs);
+    padding-inline-start: var(--space-xs);
     white-space: normal;
 }
 
 .fancy-quote {
     display: block;
-    margin-block: var(--padding-3xs-2xs);
+    margin-block: var(--space-3xs);
     padding-block: 0;
-    font-family: var(--secondary-font);
     font-size: var(--fs-1);
     font-style: italic;
     font-weight: 400;
@@ -185,10 +186,9 @@ body[data-page="intro"] .wrapper-gradient-text .text-layer {
 }
 
 .fancy-quote-author {
-    font-family: var(--primary-font);
     font-size: var(--fs-01);
     display: inline-block;
-    padding-inline-start: var(--padding-xs-s);
+    padding-inline-start: var(--space-2xs);
 }
 
 .fancy-small {
@@ -232,7 +232,7 @@ footer {
 
 @media (width >=48rem) {
     header {
-        padding-inline: var(--padding-l);
+        padding-inline: var(--space-l);
         justify-content: space-between;
         font-size: var(--fs-0);
     }
@@ -240,7 +240,7 @@ footer {
     .header-inner {
         display: flex;
         align-items: center;
-        gap: var(--padding-xs);
+        gap: var(--space-xs);
     }
 
     .fancy-quote {
@@ -249,7 +249,7 @@ footer {
     }
 
     .fancy-quote-author {
-        padding-inline-start: var(--padding-xs);
+        padding-inline-start: var(--space-xs);
     }
 
     .text-break {
@@ -267,11 +267,18 @@ footer {
 
     .intro-single-line,
     .intro-single-line .text-break {
-        white-space: nowrap;
+        white-space: normal;
     }
 
     .wrapper-gradient-text {
         font-size: var(--fs-3);
+    }
+}
+
+@media (width >=72rem) {
+    .intro-single-line,
+    .intro-single-line .text-break {
+        white-space: nowrap;
     }
 }
 

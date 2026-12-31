@@ -38,6 +38,39 @@ function initHomeTitleAnimation() {
   title.replaceChildren(accessibleText, letters);
 }
 
+function initIndexIntroTitleAnimation() {
+  const heading = document.querySelector(".game .front h1");
+  const gsapLib = window.gsap;
+  if (
+    !heading ||
+    heading.dataset.titleAnimationInitialized === "true" ||
+    !gsapLib ||
+    window.matchMedia(REDUCED_MOTION_QUERY).matches
+  ) {
+    return;
+  }
+
+  const words = heading.querySelectorAll(":scope > span");
+  if (words.length !== 2) return;
+
+  gsapLib.fromTo(
+    words,
+    {
+      x: (index) => (index === 0 ? "-100vw" : "100vw"),
+      opacity: 0,
+    },
+    {
+      x: 0,
+      opacity: 1,
+      duration: 1.8,
+      delay: 0.25,
+      stagger: 0.05,
+      ease: "power3.out",
+    },
+  );
+  heading.dataset.titleAnimationInitialized = "true";
+}
+
 function bindGameClickNavigation() {
   const games = document.querySelectorAll(".game");
   if (!games.length) return;
@@ -433,6 +466,7 @@ function initNavigationInterception() {
 
 function initMainPage() {
   initHomeTitleAnimation();
+  initIndexIntroTitleAnimation();
   bindGameClickNavigation();
   bindWhimsyButtonTouchPlayback();
   initNavigationInterception();

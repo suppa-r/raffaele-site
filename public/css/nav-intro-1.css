@@ -41,7 +41,7 @@ body[data-page="intro-1"] .nav-item {
   justify-content: space-between;
   align-items: center;
   flex: 0 0 auto;
-  inline-size: min(100vw, var(--padding-8xl-9xl));
+  inline-size: min(100vw, var(--space-8xl));
   position: relative;
 }
 
@@ -56,7 +56,7 @@ body[data-page="intro-1"] .nav-item .nav-close {
 }
 
 body[data-page="intro-1"] .nav-item a {
-  padding-block-end: var(--padding-2xs);
+  padding-block-end: var(--space-2xs);
   text-decoration: none;
 }
 
@@ -65,7 +65,7 @@ body[data-page="intro-1"] .nav-item .nav-close {
   text-align: center;
   margin: 0;
   padding: 0;
-  padding-block-end: var(--padding-2xs);
+  padding-block-end: var(--space-2xs);
   border: 0;
   color: inherit;
   background-color: transparent;
@@ -81,8 +81,8 @@ body[data-page="intro-1"] .nav-close-item {
 }
 
 body[data-page="intro-1"] .nav-item svg {
-  block-size: var(--padding-l);
-  inline-size: var(--padding-l);
+  block-size: var(--space-l);
+  inline-size: var(--space-l);
   object-fit: cover;
   border-radius: 50%;
   fill: var(--text-color);
@@ -105,7 +105,7 @@ body[data-page="intro-1"] .nav-item svg {
     flex-flow: row nowrap;
     justify-content: center;
     padding-inline-end: clamp(0.20rem, 4.2vw - 2.086rem, var(--space-m));
-    gap: var(--space-s-m);
+    gap: var(--space-s);
   }
 
   body[data-page="intro-1"] .nav-item {
@@ -114,14 +114,14 @@ body[data-page="intro-1"] .nav-item svg {
   }
 
   body[data-page="intro-1"] .nav-close-item {
-    padding-inline-start: var(--padding-m-l);
+    padding-inline-start: var(--space-m);
   }
 
   body[data-page="intro-1"] .nav-item a,
   body[data-page="intro-1"] .nav-item .nav-close {
     min-block-size: 1.5rem;
-    gap: clamp(0.30rem, 1vw - 0.125rem, var(--padding-3xs));
-    padding-block: clamp(0.300rem, 0.7vw - 0.110rem, var(--padding-3xs));
+    gap: clamp(0.30rem, 1vw - 0.125rem, var(--space-3xs));
+    padding-block: clamp(0.300rem, 0.7vw - 0.110rem, var(--space-3xs));
     letter-spacing: normal;
     white-space: nowrap;
     background-image:
@@ -143,8 +143,8 @@ body[data-page="intro-1"] .nav-item svg {
 
   body[data-page="intro-1"] .nav-item svg {
     flex-shrink: 0;
-    inline-size: var(--padding-m);
-    block-size: var(--padding-m);
+    inline-size: var(--space-m);
+    block-size: var(--space-m);
   }
 }
 

@@ -25,7 +25,7 @@
   display: grid;
   place-items: center;
   justify-self: center;
-  padding: var(--padding-l-xl);
+  padding: var(--space-l);
   border-radius: 50%;
   text-decoration: none;
   color: var(--text-color);
@@ -65,8 +65,8 @@
 
 .btn[data-btn-type="whimsical"] svg {
   display: block;
-  width: var(--padding-l-xl);
-  height: var(--padding-l-xl);
+  width: var(--space-l);
+  height: var(--space-l);
   color: var(--text-color);
   pointer-events: none;
   transition: transform 0.3s ease;
