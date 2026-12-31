@@ -24,13 +24,17 @@ header {
     letter-spacing: var(--letter-spacing-small);
     word-spacing: var(--word-spacing-header);
     font-size: var(--fs-01);
-    padding-inline: var(--space-2xs);
+    padding-inline: var(--space-xs);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-    html.js-intro-anim body[data-page="intro"] header {
+    html.js-intro-anim body[data-page="intro"] header:not(.intro-header-revealed) {
         opacity: 0;
         transform: translateY(-18vh);
+    }
+
+    html.js-intro-anim body[data-page="intro"] header.intro-header-entering {
+        animation: intro-header-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
     }
 }
 
@@ -65,7 +69,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--space-4xs);
+    gap: var(--space-2xs);
 }
 
 .logo {
@@ -156,6 +160,18 @@ body[data-page="intro"] main.prose {
 
     100% {
         text-shadow: 0 24px 5px var(--shadow-color-primary), 0 10px 10px var(--shadow-color-secondary), 0 5px 5px var(--shadow-color-tertiary)
+    }
+}
+
+@keyframes intro-header-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-18vh);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
 

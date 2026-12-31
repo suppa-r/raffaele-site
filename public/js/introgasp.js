@@ -31,8 +31,6 @@ const INTRO_PARAGRAPH_BEAT_GROWTH = 0.012;
 const INTRO_PARAGRAPH_DURATION = 0.85;
 const INTRO_PARAGRAPH_DURATION_GROWTH = 0.035;
 const INTRO_LINE_STAGGER = 0.12;
-const INTRO_HEADER_REVEAL_DURATION = 0.9;
-const INTRO_HEADER_REVEAL_DELAY = 0.05;
 
 if (typeof document !== "undefined") {
   document.documentElement.classList.add("js-intro-anim");
@@ -48,6 +46,31 @@ function isIntroPage() {
 
 function isClassicIntroPage() {
   return isIntroPage() && hasElements(WRAPPER_GRADIENT_TARGET);
+}
+
+function animateIntroHeader() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  document.querySelectorAll(INTRO_HEADER_TARGET).forEach((header) => {
+    header.classList.remove("intro-header-revealed", "intro-header-entering");
+
+    requestAnimationFrame(() => {
+      const handleAnimationEnd = (event) => {
+        if (event.target !== header || event.animationName !== "intro-header-enter") {
+          return;
+        }
+
+        header.removeEventListener("animationend", handleAnimationEnd);
+        header.classList.remove("intro-header-entering");
+        header.classList.add("intro-header-revealed");
+      };
+
+      header.addEventListener("animationend", handleAnimationEnd);
+      header.classList.add("intro-header-entering");
+    });
+  });
 }
 
 function initializeLenis() {
@@ -130,6 +153,10 @@ function initializeAnimations({ animateHeader = true } = {}) {
 
   const gsapLib = typeof window !== "undefined" ? window.gsap : null;
   resetIntroAnimationState({ animateHeader });
+  if (animateHeader) {
+    animateIntroHeader();
+  }
+
   if (
     !gsapLib ||
     typeof SplitType === "undefined" ||
@@ -150,18 +177,6 @@ function initializeAnimations({ animateHeader = true } = {}) {
     lineClass: "line",
   });
   splitViewportWidth = window.innerWidth;
-
-  if (animateHeader && hasElements(INTRO_HEADER_TARGET)) {
-    gsapLib.set(INTRO_HEADER_TARGET, { y: "-18vh", opacity: 0 });
-    gsapLib.to(INTRO_HEADER_TARGET, {
-      y: 0,
-      opacity: 1,
-      duration: INTRO_HEADER_REVEAL_DURATION,
-      ease: "power3.out",
-      delay: INTRO_HEADER_REVEAL_DELAY,
-      overwrite: "auto",
-    });
-  }
 
   splitInstance.lines.forEach((line) => {
     const content = line.innerHTML;

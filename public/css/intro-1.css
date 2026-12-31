@@ -35,6 +35,17 @@ header {
   word-spacing: var(--word-spacing-header);
 }
 
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html.js-intro-anim body[data-page="intro-1"] header:not(.intro-header-revealed) {
+    opacity: 0;
+    transform: translateY(-18vh);
+  }
+
+  html.js-intro-anim body[data-page="intro-1"] header.intro-header-entering {
+    animation: intro-header-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+}
+
 header::before {
   content: "";
   position: absolute;
@@ -45,7 +56,7 @@ header::before {
   box-sizing: border-box;
   z-index: 0;
   opacity: 1;
-  border-radius: var(--padding-xl);
+  border-radius: var(--space-xl);
   background: var(--gradient-header);
   -webkit-backdrop-filter: var(--backdrop-blur);
   backdrop-filter: var(--backdrop-blur);
@@ -67,7 +78,7 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--padding-2xs);
+  gap: var(--space-2xs);
 }
 
 .logo {
@@ -621,6 +632,18 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes intro-header-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-18vh);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

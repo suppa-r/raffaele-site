@@ -3,14 +3,11 @@
  * Standalone entrance animations for intro-1.html
  * Uses centralized animation constants from animation-constants.js
  */
-const INTRO1_NAV_ITEMS_TARGET = window.ANIMATION_CONSTANTS.INTRO1.selectors.navItems;
 const INTRO1_FOOTER_ENTRIES_TARGET = window.ANIMATION_CONSTANTS.INTRO1.selectors.footerEntries;
 const INTRO1_TITLE_WORDS_TARGET = window.ANIMATION_CONSTANTS.INTRO1.selectors.titleWords;
 const INTRO1_TITLE_EMPHASIS_TARGET = window.ANIMATION_CONSTANTS.INTRO1.selectors.titleEmphasis;
 const INTRO1_PROFILE_TITLE_SPAN_TARGET = window.ANIMATION_CONSTANTS.INTRO1.selectors.profileTitleSpan;
 
-const INTRO1_NAV_REVEAL_DURATION = window.ANIMATION_CONSTANTS.INTRO1.timing.navRevealDuration;
-const INTRO1_NAV_REVEAL_DELAY = window.ANIMATION_CONSTANTS.INTRO1.timing.navRevealDelay;
 const INTRO1_FOOTER_REVEAL_DURATION = window.ANIMATION_CONSTANTS.INTRO1.timing.footerRevealDuration;
 const INTRO1_FOOTER_REVEAL_STAGGER = window.ANIMATION_CONSTANTS.INTRO1.timing.footerRevealStagger;
 const INTRO1_FOOTER_REVEAL_DELAY = window.ANIMATION_CONSTANTS.INTRO1.timing.footerRevealDelay;
@@ -22,9 +19,12 @@ const INTRO1_TITLE_EMPHASIS_DURATION = window.ANIMATION_CONSTANTS.INTRO1.timing.
 const INTRO1_TITLE_EMPHASIS_OVERLAP = window.ANIMATION_CONSTANTS.INTRO1.timing.titleEmphasisOverlap;
 const INTRO1_TITLE_EASE = window.ANIMATION_CONSTANTS.EASING.standard;
 const INTRO1_PROFILE_TITLE_REVEAL_DURATION = window.ANIMATION_CONSTANTS.INTRO1.timing.profileTitleRevealDuration;
+const INTRO1_HEADER_TARGET = "body[data-page='intro-1'] header";
 
 let intro1InitState = "idle";
 let intro1TitleSplit = null;
+
+document.documentElement.classList.add("js-intro-anim");
 
 function intro1IsPage() {
   return !!document.querySelector("body[data-page='intro-1']");
@@ -34,11 +34,35 @@ function intro1HasElements(selector) {
   return !!document.querySelector(selector);
 }
 
+function intro1AnimateHeader() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  document.querySelectorAll(INTRO1_HEADER_TARGET).forEach((header) => {
+    header.classList.remove("intro-header-revealed", "intro-header-entering");
+
+    requestAnimationFrame(() => {
+      const handleAnimationEnd = (event) => {
+        if (event.target !== header || event.animationName !== "intro-header-enter") {
+          return;
+        }
+
+        header.removeEventListener("animationend", handleAnimationEnd);
+        header.classList.remove("intro-header-entering");
+        header.classList.add("intro-header-revealed");
+      };
+
+      header.addEventListener("animationend", handleAnimationEnd);
+      header.classList.add("intro-header-entering");
+    });
+  });
+}
+
 function intro1ResetState() {
   const gsapLib = typeof window !== "undefined" ? window.gsap : null;
   if (gsapLib) {
     [
-      INTRO1_NAV_ITEMS_TARGET,
       INTRO1_FOOTER_ENTRIES_TARGET,
       INTRO1_TITLE_WORDS_TARGET,
       INTRO1_TITLE_EMPHASIS_TARGET,
@@ -47,7 +71,7 @@ function intro1ResetState() {
 
   document
     .querySelectorAll(
-      `${INTRO1_NAV_ITEMS_TARGET}, ${INTRO1_FOOTER_ENTRIES_TARGET}, ${INTRO1_TITLE_WORDS_TARGET}, ${INTRO1_TITLE_EMPHASIS_TARGET}`,
+      `${INTRO1_FOOTER_ENTRIES_TARGET}, ${INTRO1_TITLE_WORDS_TARGET}, ${INTRO1_TITLE_EMPHASIS_TARGET}`,
     )
     .forEach((element) => {
       element.style.opacity = "";
@@ -58,12 +82,6 @@ function intro1ResetState() {
 function intro1HideContent() {
   const gsapLib = typeof window !== "undefined" ? window.gsap : null;
   if (gsapLib) {
-    if (intro1HasElements(INTRO1_NAV_ITEMS_TARGET)) {
-      gsapLib.set(INTRO1_NAV_ITEMS_TARGET, {
-        opacity: 0,
-        y: "-18vh",
-      });
-    }
     if (intro1HasElements(INTRO1_FOOTER_ENTRIES_TARGET)) {
       gsapLib.set(INTRO1_FOOTER_ENTRIES_TARGET, { y: 16, opacity: 0 });
     }
@@ -85,27 +103,17 @@ function intro1HideContent() {
 
   document
     .querySelectorAll(
-      `${INTRO1_NAV_ITEMS_TARGET}, ${INTRO1_FOOTER_ENTRIES_TARGET}, ${INTRO1_TITLE_WORDS_TARGET}, ${INTRO1_TITLE_EMPHASIS_TARGET}`,
+      `${INTRO1_FOOTER_ENTRIES_TARGET}, ${INTRO1_TITLE_WORDS_TARGET}, ${INTRO1_TITLE_EMPHASIS_TARGET}`,
     )
     .forEach((el) => {
       el.style.opacity = "0";
       el.style.transform = "translateX(35vw)";
     });
-
-  if (intro1HasElements(INTRO1_NAV_ITEMS_TARGET)) {
-    document.querySelectorAll(INTRO1_NAV_ITEMS_TARGET).forEach((el) => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(-18vh)";
-    });
-  }
 }
 
 function intro1RevealContent() {
   const gsapLib = typeof window !== "undefined" ? window.gsap : null;
   if (gsapLib) {
-    if (intro1HasElements(INTRO1_NAV_ITEMS_TARGET)) {
-      gsapLib.set(INTRO1_NAV_ITEMS_TARGET, { x: 0, y: 0, opacity: 1 });
-    }
     if (intro1HasElements(INTRO1_FOOTER_ENTRIES_TARGET)) {
       gsapLib.set(INTRO1_FOOTER_ENTRIES_TARGET, { y: 0, opacity: 1 });
     }
@@ -124,7 +132,7 @@ function intro1RevealContent() {
 
   document
     .querySelectorAll(
-      `${INTRO1_NAV_ITEMS_TARGET}, ${INTRO1_FOOTER_ENTRIES_TARGET}, ${INTRO1_TITLE_WORDS_TARGET}, ${INTRO1_TITLE_EMPHASIS_TARGET}`,
+      `${INTRO1_FOOTER_ENTRIES_TARGET}, ${INTRO1_TITLE_WORDS_TARGET}, ${INTRO1_TITLE_EMPHASIS_TARGET}`,
     )
     .forEach((el) => {
       el.style.opacity = "1";
@@ -193,6 +201,7 @@ function intro1AnimateTitle() {
 
 function intro1InitializeAnimations() {
   const gsapLib = typeof window !== "undefined" ? window.gsap : null;
+  intro1AnimateHeader();
 
   if (
     !gsapLib ||
@@ -200,25 +209,6 @@ function intro1InitializeAnimations() {
   ) {
     intro1RevealContent();
     return;
-  }
-
-  if (intro1HasElements(INTRO1_NAV_ITEMS_TARGET)) {
-    gsapLib.fromTo(
-      INTRO1_NAV_ITEMS_TARGET,
-      {
-        opacity: 0,
-        y: "-18vh",
-      },
-      {
-        x: 0,
-        y: 0,
-        opacity: 1,
-        duration: INTRO1_NAV_REVEAL_DURATION,
-        ease: "power3.out",
-        delay: INTRO1_NAV_REVEAL_DELAY,
-        overwrite: "auto",
-      },
-    );
   }
 
   if (intro1HasElements(INTRO1_FOOTER_ENTRIES_TARGET)) {

@@ -38,15 +38,12 @@ window.ANIMATION_CONSTANTS = {
   INTRO1: {
     pageSelector: ".intro-1-page-title",
     selectors: {
-      navItems: "header",
       footerEntries: "footer.footer > *:not(.theme-selector-container)",
       titleWords: ".intro-1-page-title-trigger .word",
       titleEmphasis: ".title-emphasis",
       profileTitleSpan: ".profile-title span",
     },
     timing: {
-      navRevealDuration: 0.9,
-      navRevealDelay: 0.05,
       footerRevealDuration: 0.6,
       footerRevealStagger: 0.1,
       footerRevealDelay: 1.8,
