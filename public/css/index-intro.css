@@ -61,7 +61,7 @@ main.content {
 
 .front {
    display: grid;
-   grid-template-rows: repeat(2, minmax(0, 1fr));
+   grid-template-rows: minmax(0, 4fr) minmax(0, 1fr);
    justify-content: center;
    align-items: center;
    container-type: size;
@@ -77,15 +77,27 @@ main.content {
    align-items: end;
    isolation: isolate;
    box-sizing: border-box;
-   inline-size: min(clamp(200px, 35vw, 350px), 50cqb);
-   aspect-ratio: 1/1;
+   inline-size: min(80cqb, 100cqi);
+   aspect-ratio: 1;
    margin-inline: auto;
-   text-align: left;
    box-shadow: none;
    border: none;
    outline: none;
    z-index: 1;
-   max-block-size: min(var(--card-portrait-max-height), 50cqb);
+   max-block-size: min(var(--card-portrait-max-height), 60cqb);
+}
+
+.img-genius::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background-image: url("../images/genius-desktop-1.png");
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: center;
+   opacity: 1;
+   z-index: -10;
+   object-fit: contain;
    transition: opacity var(--card-transition);
 }
 
@@ -93,29 +105,17 @@ main.content {
    margin-block-end: 0;
    font-size: var(--fs-1);
    white-space: nowrap;
+   text-align: left;
 }
 
 .front-content {
    display: grid;
    justify-content: center;
    align-items: center;
-   row-gap: var(--space-l);
+   row-gap: var(--space-3xs);
 }
 
-.img-genius::before {
-   content: "";
-   position: absolute;
-   inset: 0;
-   background-image: url("../images/genius-1-desktop.png");
-   background-repeat: no-repeat;
-   background-size: cover;
-   background-position: center;
-   opacity: 1;
-   z-index: -10;
-   object-fit: cover;
-}
-
-.game .front h1 {
+.name {
    display: grid;
    grid-template-columns: auto auto;
    justify-content: center;
@@ -129,17 +129,17 @@ main.content {
    letter-spacing: 0.3em;
 }
 
-.game .front h1 span:first-of-type,
-.game .front h1 span:nth-of-type(2) {
+.name span:first-of-type,
+.name span:nth-of-type(2) {
    position: relative;
    white-space: nowrap;
 }
 
-.game .front h1 span:first-of-type {
+.name span:first-of-type {
    opacity: 1;
 }
 
-.game .front h1 span:nth-of-type(2) {
+.name span:nth-of-type(2) {
    opacity: 1;
 }
 
@@ -192,8 +192,8 @@ main.content {
 }
 
 .background svg {
-   width: var(--space-l);
-   height: var(--space-l);
+   width: var(--space-xl);
+   height: var(--space-xl);
    fill: currentcolor;
    margin-inline: auto;
 }
@@ -214,7 +214,7 @@ footer {
    justify-items: end;
 }
 
-.game:is(.is-revealed, :hover, :focus-visible) .front picture img {
+.game:is(.is-revealed, :hover, :focus-visible) .front>.img-genius::before {
    opacity: var(--card-portrait-active-opacity);
 }
 
@@ -256,10 +256,9 @@ footer {
 @media (prefers-reduced-motion: reduce) {
    .game,
    .front,
-   .game .front picture,
-   .game .front picture img,
-   .game .front h1,
-   .game .front h1 span,
+   .game .front>.img-genius::before,
+   .name,
+   .name span,
    .stats,
    .back,
    .background,
@@ -267,7 +266,7 @@ footer {
       transition: none;
    }
 
-   .game .front h1 span {
+   .name span {
       opacity: 1;
       animation: none;
       transform: none;
