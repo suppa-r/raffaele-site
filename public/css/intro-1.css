@@ -421,7 +421,7 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   border-radius: 50%;
   isolation: isolate;
   box-sizing: border-box;
-  inline-size: min(clamp(190px, 30vw, 300px), 100%);
+  inline-size: min(clamp(230px, 65vw, 360px), 100%);
   aspect-ratio: 1;
   overflow: hidden;
   margin-inline: auto;
@@ -662,20 +662,6 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
 
   .back-to-top:hover .back-to-top-inner {
     animation: none;
-  }
-}
-
-@media (width <48rem) {
-  .img-container-intro,
-  .img-container-early,
-  .img-container-ryerson {
-    inline-size: min(clamp(230px, 75vw, 360px), 100%);
-  }
-
-  .img-container-intro p,
-  .img-container-early p,
-  .img-container-ryerson p {
-    hyphens: none;
   }
 }
 
