@@ -98,13 +98,14 @@ main.content {
    transition: opacity var(--card-transition);
 }
 
-.img-container-intro p {
+.front>.img-genius p {
    position: absolute;
    inset-inline-start: var(--space-s);
    inset-block-end: var(--space-xs);
    z-index: 1;
    margin: 0;
    text-align: left;
+   font-size: var(--fs-1);
 }
 
 .front-content {
@@ -275,11 +276,6 @@ footer {
 }
 
 @media (width >=48rem) {
-   .front>.img-genius p {
-      margin-block-end: var(--space-s);
-      font-size: var(--fs-1);
-   }
-
    .game-stat {
       font-size: var(--fs-2);
    }

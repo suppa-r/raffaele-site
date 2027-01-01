@@ -234,7 +234,7 @@ html.intro-1-nav-title-visible body:has(.intro-1-page-title-trigger[aria-expande
 ======================================================== */
 
 main,
-main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact) {
+main>section[id] {
   display: grid;
   grid-auto-flow: row;
   align-self: stretch;
@@ -249,7 +249,7 @@ main {
   padding-inline: 0.3em;
 }
 
-main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact) {
+main>section[id] {
   gap: var(--space-xs);
   position: absolute;
   inset-block: 0;
@@ -290,18 +290,13 @@ main>section[id]:where(#intro, #early, #ryerson, #architecture, #stuff, #contact
   z-index: 1000;
   user-select: none;
   pointer-events: none;
-  font-size: var(--fs-1);
-  white-space: nowrap;
-  text-align: center;
   color: var(--text-color);
   border-radius: var(--space-l);
   box-shadow: 0 0 0.5rem var(--text-color);
   display: block;
   inline-size: 100%;
-  max-inline-size: 100%;
   font-variant-ligatures: none;
   font-kerning: normal;
-  margin-inline: auto;
   isolation: isolate;
   padding-block: var(--space-2xs);
 }
@@ -333,14 +328,7 @@ you want to explicitly keep those children marginless against other styles. */
   margin-block: 0;
 }
 
-main>section[id]> :is(.section-container,
-  .section-container-intro,
-  .section-container-early,
-  .section-container-ryerson,
-  .section-container-revit,
-  .section-container-architecture,
-  .section-container-stuff,
-  .section-container-contact) {
+main>section[id]> :is(.section-container, .section-container-ryerson) {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
   scrollbar-color: var(--text-color) var(--base-color);
@@ -348,45 +336,18 @@ main>section[id]> :is(.section-container,
   overscroll-behavior-y: none;
 }
 
-.section-container-intro {
-  display: grid;
-  place-items: safe center;
-  min-block-size: 0;
-}
-
-main>section[id]> :is(.section-container,
-  .section-container-intro,
-  .section-container-early,
-  .section-container-ryerson,
-  .section-container-revit,
-  .section-container-architecture,
-  .section-container-stuff,
-  .section-container-contact)::-webkit-scrollbar {
+main>section[id]> :is(.section-container, .section-container-ryerson)::-webkit-scrollbar {
   width: 4px;
   height: 4px;
 }
 
-main>section[id]> :is(.section-container,
-  .section-container-intro,
-  .section-container-early,
-  .section-container-ryerson,
-  .section-container-revit,
-  .section-container-architecture,
-  .section-container-stuff,
-  .section-container-contact)::-webkit-scrollbar-thumb {
+main>section[id]> :is(.section-container, .section-container-ryerson)::-webkit-scrollbar-thumb {
   border: 2px solid var(--base-color);
   border-radius: 999px;
   background: var(--text-color);
 }
 
-main>section[id]> :is(.section-container,
-  .section-container-intro,
-  .section-container-early,
-  .section-container-ryerson,
-  .section-container-revit,
-  .section-container-architecture,
-  .section-container-stuff,
-  .section-container-contact)::-webkit-scrollbar-track {
+main>section[id]> :is(.section-container, .section-container-ryerson)::-webkit-scrollbar-track {
   background: var(--base-color);
 }
 
@@ -409,6 +370,12 @@ main>section[id]:has(> .has-more-content)::after {
 
 main>section[id]:has(> .has-more-content.at-bottom)::after {
   visibility: hidden;
+}
+
+.section-container-intro {
+  display: grid;
+  place-items: safe center;
+  min-block-size: 0;
 }
 
 .img-container-intro,
