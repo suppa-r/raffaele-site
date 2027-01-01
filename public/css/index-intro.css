@@ -3,7 +3,7 @@
    --card-radius: 6em;
    --card-ease: cubic-bezier(0.22, 1, 0.36, 1);
    --card-transition: 250ms var(--card-ease);
-   --card-inline-size: clamp(18rem, 50vw, 32rem);
+   --card-inline-size: clamp(19rem, 52vw, 34rem);
    --card-portrait-max-height: var(--card-inline-size);
    --card-portrait-active-opacity: 0;
 }
@@ -111,8 +111,9 @@ main.content {
 .front-content {
    display: grid;
    justify-content: center;
-   align-items: center;
-   row-gap: var(--space-3xs);
+   align-items: start;
+   overflow: hidden;
+   margin-block-end: var(--space-s);
 }
 
 .name {
@@ -123,7 +124,7 @@ main.content {
    position: relative;
    z-index: 1;
    margin: 0;
-   font-size: var(--fs-2);
+   font-size: var(--fs-1);
    text-align: center;
    transition: opacity 180ms ease, visibility 180ms ease;
    letter-spacing: 0.3em;
@@ -144,8 +145,8 @@ main.content {
 }
 
 .front svg {
-   width: var(--space-l);
-   height: var(--space-l);
+   width: var(--space-xl);
+   height: var(--space-xl);
    fill: currentcolor;
    margin-inline: auto;
 }
@@ -156,6 +157,7 @@ main.content {
    grid-template-rows: repeat(2, minmax(0, 1fr));
    justify-content: center;
    align-items: center;
+   overflow: hidden;
    border-radius: var(--card-radius);
    background: var(--base-color);
    color: var(--text-color);
@@ -187,8 +189,8 @@ main.content {
    z-index: 1;
    display: grid;
    justify-content: center;
-   align-items: center;
-   row-gap: var(--space-m);
+   align-items: start;
+   row-gap: var(--space-s);
 }
 
 .background svg {
