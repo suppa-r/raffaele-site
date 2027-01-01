@@ -3,119 +3,118 @@
          SPACING SIZES
 ========================================================== */
 
-   /* Space 5xs: 2px → 3px */
-   --space-5xs: clamp(0.125rem, 0.1033rem + 0.1087vw, 0.1875rem);
+
    /* Space 4xs: 3px → 4px */
    --space-4xs: clamp(0.1875rem, 0.1658rem + 0.1087vw, 0.25rem);
    /* Space 3xs: 4px → 5px */
    --space-3xs: clamp(0.25rem, 0.2283rem + 0.1087vw, 0.3125rem);
-   /* Space 2xs: 8px → 9px */
-   --space-2xs: clamp(0.5rem, 0.4783rem + 0.1087vw, 0.5625rem);
-   /* Space xs: 12px → 14px */
-   --space-xs: clamp(0.75rem, 0.7065rem + 0.2174vw, 0.875rem);
-   /* Space s: 16px → 18px */
-   --space-s: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
-   /* Space m: 24px → 27px */
-   --space-m: clamp(1.5rem, 1.4348rem + 0.3261vw, 1.6875rem);
-   /* Space l: 32px → 36px */
-   --space-l: clamp(2rem, 1.913rem + 0.4348vw, 2.25rem);
-   /* Space xl: 48px → 54px */
-   --space-xl: clamp(3rem, 2.8696rem + 0.6522vw, 3.375rem);
-   /* Space 2xl: 64px → 72px */
-   --space-2xl: clamp(4rem, 3.8261rem + 0.8696vw, 4.5rem);
-   /* Space 3xl: 80px → 90px */
-   --space-3xl: clamp(5rem, 4.7826rem + 1.087vw, 5.625rem);
-   /* Space 4xl: 96px → 108px */
-   --space-4xl: clamp(6rem, 5.7391rem + 1.3043vw, 6.75rem);
-   /* Space 5xl: 112px → 126px */
-   --space-5xl: clamp(7rem, 6.6957rem + 1.5217vw, 7.875rem);
-   /* Space 6xl: 128px → 144px */
-   --space-6xl: clamp(8rem, 7.6522rem + 1.7391vw, 9rem);
-   /* Space 7xl: 144px → 162px */
-   --space-7xl: clamp(9rem, 8.6087rem + 1.9565vw, 10.125rem);
-   /* Space 8xl: 160px → 180px */
-   --space-8xl: clamp(10rem, 9.5652rem + 2.1739vw, 11.25rem);
-   /* Space 9xl: 176px → 198px */
-   --space-9xl: clamp(11rem, 10.5217rem + 2.3913vw, 12.375rem);
-   /* Space 10xl: 192px → 216px */
-   --space-10xl: clamp(12rem, 11.4783rem + 2.6087vw, 13.5rem);
-   /* Space 11xl: 208px → 234px */
-   --space-11xl: clamp(13rem, 12.4348rem + 2.8261vw, 14.625rem);
-   /* Space 12xl: 208px → 234px */
-   --space-12xl: clamp(13rem, 12.4348rem + 2.8261vw, 14.625rem);
-   /* Space 13xl: 224px → 252px */
-   --space-13xl: clamp(14rem, 13.3913rem + 3.0435vw, 15.75rem);
-   /* Space 14xl: 240px → 270px */
-   --space-14xl: clamp(15rem, 14.3478rem + 3.2609vw, 16.875rem);
-   /* Space 15xl: 256px → 288px */
-   --space-15xl: clamp(16rem, 15.3043rem + 3.4783vw, 18rem);
+   /* Space 2xs: 9px → 10px */
+   --space-2xs: clamp(0.5625rem, 0.5408rem + 0.1087vw, 0.625rem);
+   /* Space xs: 13px → 15px */
+   --space-xs: clamp(0.8125rem, 0.769rem + 0.2174vw, 0.9375rem);
+   /* Space s: 17px → 20px */
+   --space-s: clamp(1.0625rem, 0.9973rem + 0.3261vw, 1.25rem);
+   /* Space m: 26px → 30px */
+   --space-m: clamp(1.625rem, 1.538rem + 0.4348vw, 1.875rem);
+   /* Space l: 34px → 40px */
+   --space-l: clamp(2.125rem, 1.9946rem + 0.6522vw, 2.5rem);
+   /* Space xl: 51px → 60px */
+   --space-xl: clamp(3.1875rem, 2.9918rem + 0.9783vw, 3.75rem);
+   /* Space 2xl: 68px → 80px */
+   --space-2xl: clamp(4.25rem, 3.9891rem + 1.3043vw, 5rem);
+   /* Space 3xl: 85px → 100px */
+   --space-3xl: clamp(5.3125rem, 4.9864rem + 1.6304vw, 6.25rem);
+   /* Space 4xl: 102px → 120px */
+   --space-4xl: clamp(6.375rem, 5.9837rem + 1.9565vw, 7.5rem);
+   /* Space 5xl: 119px → 140px */
+   --space-5xl: clamp(7.4375rem, 6.981rem + 2.2826vw, 8.75rem);
+   /* Space 6xl: 136px → 160px */
+   --space-6xl: clamp(8.5rem, 7.9783rem + 2.6087vw, 10rem);
+   /* Space 7xl: 153px → 180px */
+   --space-7xl: clamp(9.5625rem, 8.9755rem + 2.9348vw, 11.25rem);
+   /* Space 8xl: 170px → 200px */
+   --space-8xl: clamp(10.625rem, 9.9728rem + 3.2609vw, 12.5rem);
+   /* Space 9xl: 187px → 220px */
+   --space-9xl: clamp(11.6875rem, 10.9701rem + 3.587vw, 13.75rem);
+   /* Space 10xl: 204px → 240px */
+   --space-10xl: clamp(12.75rem, 11.9674rem + 3.913vw, 15rem);
+   /* Space 11xl: 221px → 260px */
+   --space-11xl: clamp(13.8125rem, 12.9647rem + 4.2391vw, 16.25rem);
+   /* Space 12xl: 238px → 280px */
+   --space-12xl: clamp(14.875rem, 13.962rem + 4.5652vw, 17.5rem);
+   /* Space 13xl: 255px → 300px */
+   --space-13xl: clamp(15.9375rem, 14.9592rem + 4.8913vw, 18.75rem);
+   /* Space 14xl: 272px → 320px */
+   --space-14xl: clamp(17rem, 15.9565rem + 5.2174vw, 20rem);
 
    /* One-up pairs */
-   /* Space 5xs-4xs: 2px → 4px */
-   --space-5xs-4xs: clamp(0.125rem, 0.0815rem + 0.2174vw, 0.25rem);
+
    /* Space 4xs-3xs: 3px → 5px */
    --space-4xs-3xs: clamp(0.1875rem, 0.144rem + 0.2174vw, 0.3125rem);
-   /* Space 3xs-2xs: 4px → 9px */
-   --space-3xs-2xs: clamp(0.25rem, 0.1413rem + 0.5435vw, 0.5625rem);
-   /* Space 2xs-xs: 8px → 14px */
-   --space-2xs-xs: clamp(0.5rem, 0.3696rem + 0.6522vw, 0.875rem);
-   /* Space xs-s: 12px → 18px */
-   --space-xs-s: clamp(0.75rem, 0.6196rem + 0.6522vw, 1.125rem);
-   /* Space s-m: 16px → 27px */
-   --space-s-m: clamp(1rem, 0.7609rem + 1.1957vw, 1.6875rem);
-   /* Space m-l: 24px → 36px */
-   --space-m-l: clamp(1.5rem, 1.2391rem + 1.3043vw, 2.25rem);
-   /* Space l-xl: 32px → 54px */
-   --space-l-xl: clamp(2rem, 1.5217rem + 2.3913vw, 3.375rem);
-   /* Space xl-2xl: 48px → 72px */
-   --space-xl-2xl: clamp(3rem, 2.4783rem + 2.6087vw, 4.5rem);
-   /* Space 2xl-3xl: 64px → 90px */
-   --space-2xl-3xl: clamp(4rem, 3.4348rem + 2.8261vw, 5.625rem);
-   /* Space 3xl-4xl: 80px → 108px */
-   --space-3xl-4xl: clamp(5rem, 4.3913rem + 3.0435vw, 6.75rem);
-   /* Space 4xl-5xl: 96px → 126px */
-   --space-4xl-5xl: clamp(6rem, 5.3478rem + 3.2609vw, 7.875rem);
-   /* Space 5xl-6xl: 112px → 144px */
-   --space-5xl-6xl: clamp(7rem, 6.3043rem + 3.4783vw, 9rem);
-   /* Space 6xl-7xl: 128px → 162px */
-   --space-6xl-7xl: clamp(8rem, 7.2609rem + 3.6957vw, 10.125rem);
-   /* Space 7xl-8xl: 144px → 180px */
-   --space-7xl-8xl: clamp(9rem, 8.2174rem + 3.913vw, 11.25rem);
-   /* Space 8xl-9xl: 160px → 198px */
-   --space-8xl-9xl: clamp(10rem, 9.1739rem + 4.1304vw, 12.375rem);
-   /* Space 9xl-10xl: 176px → 216px */
-   --space-9xl-10xl: clamp(11rem, 10.1304rem + 4.3478vw, 13.5rem);
-   /* Space 10xl-11xl: 192px → 234px */
-   --space-10xl-11xl: clamp(12rem, 11.087rem + 4.5652vw, 14.625rem);
-   /* Space 11xl-12xl: 208px → 234px */
-   --space-11xl-12xl: clamp(13rem, 12.4348rem + 2.8261vw, 14.625rem);
-   /* Space 12xl-13xl: 208px → 252px */
-   --space-12xl-13xl: clamp(13rem, 12.0435rem + 4.7826vw, 15.75rem);
-   /* Space 13xl-14xl: 224px → 270px */
-   --space-13xl-14xl: clamp(14rem, 13rem + 5vw, 16.875rem);
-   /* Space 14xl-15xl: 240px → 288px */
-   --space-14xl-15xl: clamp(15rem, 13.9565rem + 5.2174vw, 18rem);
+   /* Space 3xs-2xs: 4px → 10px */
+   --space-3xs-2xs: clamp(0.25rem, 0.1196rem + 0.6522vw, 0.625rem);
+   /* Space 2xs-xs: 9px → 15px */
+   --space-2xs-xs: clamp(0.5625rem, 0.4321rem + 0.6522vw, 0.9375rem);
+   /* Space xs-s: 13px → 20px */
+   --space-xs-s: clamp(0.8125rem, 0.6603rem + 0.7609vw, 1.25rem);
+   /* Space s-m: 17px → 30px */
+   --space-s-m: clamp(1.0625rem, 0.7799rem + 1.413vw, 1.875rem);
+   /* Space m-l: 26px → 40px */
+   --space-m-l: clamp(1.625rem, 1.3207rem + 1.5217vw, 2.5rem);
+   /* Space l-xl: 34px → 60px */
+   --space-l-xl: clamp(2.125rem, 1.5598rem + 2.8261vw, 3.75rem);
+   /* Space xl-2xl: 51px → 80px */
+   --space-xl-2xl: clamp(3.1875rem, 2.5571rem + 3.1522vw, 5rem);
+   /* Space 2xl-3xl: 68px → 100px */
+   --space-2xl-3xl: clamp(4.25rem, 3.5543rem + 3.4783vw, 6.25rem);
+   /* Space 3xl-4xl: 85px → 120px */
+   --space-3xl-4xl: clamp(5.3125rem, 4.5516rem + 3.8043vw, 7.5rem);
+   /* Space 4xl-5xl: 102px → 140px */
+   --space-4xl-5xl: clamp(6.375rem, 5.5489rem + 4.1304vw, 8.75rem);
+   /* Space 5xl-6xl: 119px → 160px */
+   --space-5xl-6xl: clamp(7.4375rem, 6.5462rem + 4.4565vw, 10rem);
+   /* Space 6xl-7xl: 136px → 180px */
+   --space-6xl-7xl: clamp(8.5rem, 7.5435rem + 4.7826vw, 11.25rem);
+   /* Space 7xl-8xl: 153px → 200px */
+   --space-7xl-8xl: clamp(9.5625rem, 8.5408rem + 5.1087vw, 12.5rem);
+   /* Space 8xl-9xl: 170px → 220px */
+   --space-8xl-9xl: clamp(10.625rem, 9.538rem + 5.4348vw, 13.75rem);
+   /* Space 9xl-10xl: 187px → 240px */
+   --space-9xl-10xl: clamp(11.6875rem, 10.5353rem + 5.7609vw, 15rem);
+   /* Space 10xl-11xl: 204px → 260px */
+   --space-10xl-11xl: clamp(12.75rem, 11.5326rem + 6.087vw, 16.25rem);
+   /* Space 11xl-12xl: 221px → 280px */
+   --space-11xl-12xl: clamp(13.8125rem, 12.5299rem + 6.413vw, 17.5rem);
+   /* Space 12xl-13xl: 238px → 300px */
+   --space-12xl-13xl: clamp(14.875rem, 13.5272rem + 6.7391vw, 18.75rem);
+   /* Space 13xl-14xl: 255px → 320px */
+   --space-13xl-14xl: clamp(15.9375rem, 14.5245rem + 7.0652vw, 20rem);
 
    /* =======================================================
            FONT SIZES
-========================================================== */
+ /* ======================================================= */
 
-   /* Step -1: 12.8px → 13.5034px */
-   --fs-01: clamp(0.8rem, 0.7847rem + 0.0765vw, 0.844rem);
-   /* Step 0: 16px → 18px */
-   --fs-0: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
-   /* Step 1: 20px → 23.994px */
-   --fs-1: clamp(1.25rem, 1.1632rem + 0.4341vw, 1.4996rem);
-   /* Step 2: 25px → 31.984px */
-   --fs-2: clamp(1.5625rem, 1.4107rem + 0.7591vw, 1.999rem);
-   /* Step 3: 31.25px → 42.6347px */
-   --fs-3: clamp(1.9531rem, 1.7056rem + 1.2375vw, 2.6647rem);
-   /* Step 4: 39.0625px → 56.832px */
-   --fs-4: clamp(2.4414rem, 2.0551rem + 1.9315vw, 3.552rem);
-   /* Step 5: 48.8281px → 75.7571px */
-   --fs-5: clamp(3.0518rem, 2.4663rem + 2.9271vw, 4.7348rem);
-   /* Step 6: 61.0352px → 100.9842px */
-   --fs-6: clamp(3.8147rem, 2.9462rem + 4.3423vw, 6.3115rem);
+   /* Step -2: 13.4321px → 12.8px */
+   --step-02: clamp(0.8rem, 0.8532rem + -0.0687vw, 0.8395rem);
+   /* Step -1: 15.1111px → 16px */
+   --step-01: clamp(0.9444rem, 0.9251rem + 0.0966vw, 1rem);
+   /* Step 0: 17px → 20px */
+   --step-0: clamp(1.0625rem, 0.9973rem + 0.3261vw, 1.25rem);
+   /* Step 1: 19.125px → 25px */
+   --step-1: clamp(1.1953rem, 1.0676rem + 0.6386vw, 1.5625rem);
+   /* Step 2: 21.5156px → 31.25px */
+   --step-2: clamp(1.3447rem, 1.1331rem + 1.0581vw, 1.9531rem);
+   /* Step 3: 24.2051px → 39.0625px */
+   --step-3: clamp(1.5128rem, 1.1898rem + 1.6149vw, 2.4414rem);
+   /* Step 4: 27.2307px → 48.8281px */
+   --step-4: clamp(1.7019rem, 1.2324rem + 2.3475vw, 3.0518rem);
+   /* Step 5: 30.6346px → 61.0352px */
+   --step-5: clamp(1.9147rem, 1.2538rem + 3.3044vw, 3.8147rem);
+   /* Step 6: 34.4639px → 76.2939px */
+   --step-6: clamp(2.154rem, 1.2446rem + 4.5467vw, 4.7684rem);
+   /* Step 7: 38.7719px → 95.3674px */
+   --step-7: clamp(2.4232rem, 1.1929rem + 6.1517vw, 5.9605rem);
+
 
 
    /* =======================================================
