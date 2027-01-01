@@ -12,7 +12,7 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --base-color: #0a0a0a;
-  --text-color: #faf8f8;
+  --text-color: #e6e3e3;
   --text-span: rgb(133, 180, 204);
   --focus-ring-color: #cccccccc;
   --clr-warn-1: #2a2520;
@@ -28,7 +28,7 @@
       rgb(255 255 255 / 18%));
   --gradient: linear-gradient(90deg,
       rgb(65 122 150),
-      rgb(250 248 248),
+      var(--text-color),
       rgb(65 122 150));
   --linear-gradient-image: rgba(255, 255, 255, 0.100);
   --body-grid-line: rgba(113, 113, 113, 0.25);
@@ -66,7 +66,7 @@
 @supports (color: oklch(0% 0 0deg)) {
   [data-theme="dark"] {
     --base-color: oklch(0% 0 0deg);
-    --text-color: oklch(97.015% 0.0001 271.152deg);
+    --text-color: oklch(91.817% 0.00326 17.217deg);
     --text-span: oklch(74.493% 0.0608 230.813deg);
     --focus-ring-color: oklch(84.522% 0.0001 271.152deg);
     --clr-warn-1: oklch(26.825% 0.0117 67.237deg);
