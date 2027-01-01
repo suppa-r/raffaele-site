@@ -73,15 +73,29 @@ main.content {
 .front>.img-genius {
    position: relative;
    isolation: isolate;
+   grid-area: 1;
+   z-index: 1;
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   justify-content: flex-end;
+   gap: var(--space-3xs);
    box-sizing: border-box;
    inline-size: min(80cqb, 100cqi);
    aspect-ratio: 1;
-   margin-inline: auto;
-   box-shadow: none;
-   border: none;
-   outline: none;
-   z-index: 1;
    max-block-size: min(var(--card-portrait-max-height), 60cqb);
+   padding:0;
+}
+
+.front>.img-genius p {
+   position: relative;
+   z-index: 1;
+   margin: 0;
+   text-align: left;
+   font-size: var(--fs-01);
+   font-weight: 500;
+   white-space: nowrap;
+   color: var(--text-color);
 }
 
 .img-genius::before {
@@ -98,17 +112,8 @@ main.content {
    transition: opacity var(--card-transition);
 }
 
-.front>.img-genius p {
-   position: absolute;
-   inset-inline-start: var(--space-s);
-   inset-block-end: var(--space-xs);
-   z-index: 1;
-   margin: 0;
-   text-align: left;
-   font-size: var(--fs-1);
-}
-
 .front-content {
+   grid-area: 2;
    display: grid;
    place-items: start;
    overflow: hidden;
