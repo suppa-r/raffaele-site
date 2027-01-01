@@ -22,7 +22,7 @@ body[data-page="intro-1"] .nav-links {
   visibility: hidden;
   pointer-events: none;
   z-index: 4000;
-  gap: var(--padding-xs);
+  gap: var(--space-xs);
   transition:
     opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0.52s;
@@ -43,6 +43,14 @@ body[data-page="intro-1"] .nav-item {
   flex: 0 0 auto;
   inline-size: min(100vw, var(--space-8xl));
   position: relative;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  font-size: var(--fs-0);
+  transition: none;
 }
 
 body[data-page="intro-1"] .nav-item a,
@@ -95,7 +103,7 @@ body[data-page="intro-1"] .nav-item svg {
     align-self: center;
     display: grid;
     align-items: center;
-    font-size: var(--fs-0);
+    font-size: var(--fs-01);
   }
 
   body[data-page="intro-1"] .nav-links {
@@ -104,17 +112,18 @@ body[data-page="intro-1"] .nav-item svg {
     overflow: visible;
     flex-flow: row nowrap;
     justify-content: center;
-    padding-inline-end: clamp(0.20rem, 4.2vw - 2.086rem, var(--space-m));
-    gap: var(--space-s);
+    padding-inline-end: var(--space-2xs);
+    gap: var(--space-2xs);
   }
 
   body[data-page="intro-1"] .nav-item {
     inline-size: auto;
     min-inline-size: max-content;
+    font-size: inherit;
   }
 
   body[data-page="intro-1"] .nav-close-item {
-    padding-inline-start: var(--space-m);
+    padding-inline-start: var(--space-2xs);
   }
 
   body[data-page="intro-1"] .nav-item a,

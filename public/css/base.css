@@ -78,7 +78,7 @@ main>h6 {
 
 .prose {
     max-inline-size: min(100%, 70ch);
-    padding-inline: var(--space-2xs);
+    padding-inline: var(--page-inline-padding);
     text-align: center;
 }
 
@@ -87,7 +87,7 @@ main>h6 {
     overflow-wrap: break-word;
     hyphens: auto;
     text-wrap: pretty;
-    padding-block-start: var(--space-4xs-3xs);
+    padding-block-start: var(--space-3xs-2xs);
 
 }
 

@@ -95,25 +95,25 @@
  /* ======================================================= */
 
    /* Step -2: 13.4321px → 12.8px */
-   --step-02: clamp(0.8rem, 0.8532rem + -0.0687vw, 0.8395rem);
+   --fs-02: clamp(0.8rem, 0.8532rem + -0.0687vw, 0.8395rem);
    /* Step -1: 15.1111px → 16px */
-   --step-01: clamp(0.9444rem, 0.9251rem + 0.0966vw, 1rem);
+   --fs-01: clamp(0.9444rem, 0.9251rem + 0.0966vw, 1rem);
    /* Step 0: 17px → 20px */
-   --step-0: clamp(1.0625rem, 0.9973rem + 0.3261vw, 1.25rem);
+   --fs-0: clamp(1.0625rem, 0.9973rem + 0.3261vw, 1.25rem);
    /* Step 1: 19.125px → 25px */
-   --step-1: clamp(1.1953rem, 1.0676rem + 0.6386vw, 1.5625rem);
+   --fs-1: clamp(1.1953rem, 1.0676rem + 0.6386vw, 1.5625rem);
    /* Step 2: 21.5156px → 31.25px */
-   --step-2: clamp(1.3447rem, 1.1331rem + 1.0581vw, 1.9531rem);
+   --fs-2: clamp(1.3447rem, 1.1331rem + 1.0581vw, 1.9531rem);
    /* Step 3: 24.2051px → 39.0625px */
-   --step-3: clamp(1.5128rem, 1.1898rem + 1.6149vw, 2.4414rem);
+   --fs-3: clamp(1.5128rem, 1.1898rem + 1.6149vw, 2.4414rem);
    /* Step 4: 27.2307px → 48.8281px */
-   --step-4: clamp(1.7019rem, 1.2324rem + 2.3475vw, 3.0518rem);
+   --fs-4: clamp(1.7019rem, 1.2324rem + 2.3475vw, 3.0518rem);
    /* Step 5: 30.6346px → 61.0352px */
-   --step-5: clamp(1.9147rem, 1.2538rem + 3.3044vw, 3.8147rem);
+   --fs-5: clamp(1.9147rem, 1.2538rem + 3.3044vw, 3.8147rem);
    /* Step 6: 34.4639px → 76.2939px */
-   --step-6: clamp(2.154rem, 1.2446rem + 4.5467vw, 4.7684rem);
+   --fs-6: clamp(2.154rem, 1.2446rem + 4.5467vw, 4.7684rem);
    /* Step 7: 38.7719px → 95.3674px */
-   --step-7: clamp(2.4232rem, 1.1929rem + 6.1517vw, 5.9605rem);
+   --fs-7: clamp(2.4232rem, 1.1929rem + 6.1517vw, 5.9605rem);
 
 
 

@@ -62,8 +62,7 @@ main.content {
 .front {
    display: grid;
    grid-template-rows: minmax(0, 4fr) minmax(0, 1fr);
-   justify-content: center;
-   align-items: center;
+   place-items: center;
    container-type: size;
    border-radius: var(--card-radius);
    background: var(--base-color);
@@ -73,8 +72,6 @@ main.content {
 
 .front>.img-genius {
    position: relative;
-   display: grid;
-   align-items: end;
    isolation: isolate;
    box-sizing: border-box;
    inline-size: min(80cqb, 100cqi);
@@ -101,17 +98,18 @@ main.content {
    transition: opacity var(--card-transition);
 }
 
-.front>.img-genius p {
-   margin-block-end: 0;
-   font-size: var(--fs-1);
-   white-space: nowrap;
+.img-container-intro p {
+   position: absolute;
+   inset-inline-start: var(--space-s);
+   inset-block-end: var(--space-xs);
+   z-index: 1;
+   margin: 0;
    text-align: left;
 }
 
 .front-content {
    display: grid;
-   justify-content: center;
-   align-items: start;
+   place-items: start;
    overflow: hidden;
    margin-block-end: var(--space-s);
 }
@@ -119,8 +117,7 @@ main.content {
 .name {
    display: grid;
    grid-template-columns: auto auto;
-   justify-content: center;
-   align-items: center;
+   place-items: center;
    position: relative;
    z-index: 1;
    margin: 0;
@@ -155,8 +152,7 @@ main.content {
    z-index: 20;
    display: grid;
    grid-template-rows: repeat(2, minmax(0, 1fr));
-   justify-content: center;
-   align-items: center;
+   place-items: center;
    overflow: hidden;
    border-radius: var(--card-radius);
    background: var(--base-color);
@@ -188,8 +184,7 @@ main.content {
    position: relative;
    z-index: 1;
    display: grid;
-   justify-content: center;
-   align-items: start;
+   place-items: start;
    row-gap: var(--space-s);
 }
 
@@ -213,7 +208,7 @@ main.content {
 
 footer {
    display: grid;
-   justify-items: end;
+   place-items: end;
 }
 
 .game:is(.is-revealed, :hover, :focus-visible) .front>.img-genius::before {

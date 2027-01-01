@@ -414,6 +414,14 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
 .img-container-intro,
 .img-container-early,
 .img-container-ryerson {
+  --caption-justify-self: center;
+  --caption-align-self: center;
+  --caption-margin-block-start: 0;
+  --caption-margin-block-end: 0;
+  --caption-margin-inline-start: 0;
+  --caption-margin-inline-end: 0;
+  --caption-text-align: center;
+
   position: relative;
   display: grid;
   justify-content: center;
@@ -455,24 +463,34 @@ main>section[id]:has(> .has-more-content.at-bottom)::after {
   background-image: url("../images/great escape.jpg");
 }
 
+.img-container-intro {
+  --caption-justify-self: start;
+  --caption-align-self: end;
+  --caption-margin-inline-start: var(--space-s);
+  --caption-margin-block-end: var(--space-xs);
+  --caption-text-align: left;
+}
+
 .img-container-intro p,
 .img-container-early p,
 .img-container-ryerson p {
   color: var(--text-color);
   position: relative;
+  place-self: var(--caption-align-self) var(--caption-justify-self);
+  margin-block: var(--caption-margin-block-start) var(--caption-margin-block-end);
+  margin-inline: var(--caption-margin-inline-start) var(--caption-margin-inline-end);
   z-index: 1000;
   paint-order: stroke fill;
   -webkit-text-stroke: 0.006em color-mix(in srgb, var(--text-color) 100%, transparent);
   text-shadow: 0 0 0.5px color-mix(in srgb, var(--text-color) 80%, transparent);
   max-inline-size: 95%;
-  margin-inline: auto;
+  text-align: var(--caption-text-align);
   text-wrap: pretty;
   word-spacing: normal;
   font-size: var(--fs-0);
   white-space: normal;
   overflow-wrap: break-word;
   padding-block: 0;
-  margin-block: 0;
   hyphens: none;
 }
 
