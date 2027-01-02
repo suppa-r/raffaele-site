@@ -24,14 +24,18 @@ html {
 body {
     background-color: var(--base-color);
     color: var(--text-color);
-    font-family: var(--primary-font);
-    font-weight: var(--primary-font-weight);
-    font-style: var(--primary-font-style);
     font-size: var(--fs-0);
     -webkit-font-smoothing: auto;
     text-rendering: auto;
     hyphens: auto;
     line-height: 1.5;
+}
+
+body,
+.primary-text {
+    font-family: var(--primary-font);
+    font-weight: var(--primary-font-weight);
+    font-style: var(--primary-font-style);
 }
 
 .secondary-text {
