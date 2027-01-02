@@ -77,21 +77,20 @@ main.content {
    z-index: 1;
    display: flex;
    flex-direction: column;
-   align-items: flex-start;
+   align-items: flex-end;
    justify-content: flex-end;
-   gap: var(--space-3xs);
+   gap: var(--space-4xs);
    box-sizing: border-box;
    inline-size: min(80cqb, 100cqi);
    aspect-ratio: 1;
    max-block-size: min(var(--card-portrait-max-height), 60cqb);
-   padding:0;
+   padding: 0;
 }
 
 .front>.img-genius p {
    position: relative;
    z-index: 1;
    margin: 0;
-   text-align: left;
    font-size: var(--fs-01);
    font-weight: 500;
    white-space: nowrap;
@@ -281,6 +280,15 @@ footer {
 }
 
 @media (width >=48rem) {
+   .front>.img-genius {
+      align-items: flex-start;
+      justify-content: flex-end;
+   }
+
+   .front>.img-genius p {
+      font-size: var(--fs-0);
+   }
+
    .game-stat {
       font-size: var(--fs-2);
    }

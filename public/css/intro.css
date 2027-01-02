@@ -23,7 +23,6 @@ header {
     padding-block: var(--space-xs);
     letter-spacing: var(--letter-spacing-small);
     word-spacing: var(--word-spacing-header);
-    padding-inline: var(--space-2xs);
     font-size: var(--fs-01);
 }
 
@@ -248,7 +247,6 @@ footer {
 
 @media (width >=48rem) {
     header {
-        padding-inline: var(--space-l);
         justify-content: space-between;
         font-size: var(--fs-0);
     }
