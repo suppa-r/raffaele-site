@@ -77,7 +77,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  justify-content: flex-start;
+  gap: var(--space-4xs);
 }
 
 .logo {
@@ -655,9 +656,8 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     font-size: var(--fs-0);
   }
 
-  html.intro-1-nav-open body[data-page="intro-1"] .header-inner {
+  .back-to-top p {
     font-size: var(--fs-0);
-    justify-content: flex-start;
   }
 
   main {
@@ -726,24 +726,10 @@ html.intro-1-section-active:not(.intro-1-nav-open, .intro-1-nav-closing) .back-t
     padding-inline: clamp(0.25rem, 1vw, 1rem);
     font-size: var(--fs-01);
   }
-
-  html.intro-1-nav-open body[data-page="intro-1"] header.site-header .header-inner {
-    font-size: var(--fs-01);
-    justify-content: flex-start;
-  }
-
-  .back-to-top p {
-    font-size: var(--fs-0);
-  }
 }
 
 @media (width >=64rem) {
   .section-container-ryerson {
     grid-template-columns: 21.875rem minmax(0, 1fr);
-    align-items: center;
-  }
-
-  .back-to-top p {
-    font-size: var(--fs-0);
   }
 }

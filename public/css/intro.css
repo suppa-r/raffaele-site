@@ -68,7 +68,8 @@ body[data-page="intro-1"] header:has(.intro-1-page-title-trigger[aria-expanded="
 .header-inner {
     display: flex;
     align-items: center;
-    gap: var(--space-xs);
+    justify-content: flex-start;
+    gap: var(--space-4xs);
 }
 
 .logo {
